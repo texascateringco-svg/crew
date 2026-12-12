@@ -63,7 +63,7 @@ main{padding-block:20px 48px}
 .log label,.form label,.form .lab{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
 input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .empty{text-align:center;color:var(--soft);padding:32px 12px;border:1px dashed var(--line);border-radius:14px}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:18px;border-bottom:1px solid var(--line)}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;min-height:48px;color:var(--soft);font-weight:600;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:normal}
 @media(max-width:600px){.tabs button{font-size:13px}}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
@@ -115,6 +115,34 @@ textarea{min-height:auto;line-height:1.4}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tfoot tr{border:0}.money .big{font-size:36px}}
 </style>
 
+@media(min-width:760px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.jobbox{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.jobbox>.row{align-items:center}
+.prog{flex:1 1 80px;min-width:60px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.panel{margin-top:10px}
+.tick{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 8px;font:inherit;min-height:48px;cursor:pointer}
+.tick .box{flex:0 0 26px;height:26px;border:2px solid var(--soft);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.tick.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.tick.on b{text-decoration:line-through;opacity:.7}
+.tick .what{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tick .what span{color:var(--soft);font-size:14px}
+.tick .what .by{color:var(--goldink)}
+.tick .what .who{font-size:13px}
+.prow{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow input{width:100%}
+@media(min-width:600px){.prow{grid-template-columns:2fr 1.2fr 1.2fr auto;align-items:center}}
+.msg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--card)}
+.msg.boss{border-left:4px solid var(--gold)}
+.msg p{margin:4px 0 0;white-space:pre-wrap;word-wrap:break-word}
+.msg img,.thumb img{display:block;max-width:100%;height:auto;border-radius:8px;margin-top:8px}
+.thumb img{max-height:160px}
+.noteform textarea,.form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.noteform .row{margin-top:8px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+[hidden]{display:none!important}
+
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -160,6 +188,10 @@ en:{toT:'to',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','N
  zero:'No strikes. You see new open shifts a day early.',strikes:'Strikes: {n}',strikeLine:'{r} on {d}. Drops off {e}.',
  off:'You are off the open board until {d}. Text Damion if you have questions.',
  rules:'Cancel inside 48 hours is 1 strike, a no show is 2. 3 strikes in 60 days means 2 weeks off the open board. No fines.',
+ prep:'Prep list',prepN:'Prep list {a} of {b} done',notes:'Notes',notesN:'Notes ({n})',noPrep:'No prep list yet. Damion will add it here.',prepHint:'Tap each item when it is done. Everyone on this job sees it.',by:'By {t}',doneBy:'Done by {n} {t}',
+ noNotes:'No notes yet. Write here if you have a question for Damion.',writeNote:'Write a note to Damion and the team',addPhoto:'Add a photo',removePhoto:'Remove photo',sendNote:'Send note',noteSent:'Note sent',seePhoto:'See photo',photoAlt:'Photo from {n}',badPhoto:'That photo could not be added. Try another one.',
+ fbH:'Something went wrong, or an idea?',fbHint:'Tell Damion about a problem on a shift, or something in this app to fix. He reads every one. Nothing changes until he OKs it.',fbKind:'What is it about?',fbShift:'Problem on a shift',fbApp:'App problem or idea',fbWhich:'Which job?',fbNoJob:'Not a specific job',fbWhat:'What happened?',fbIdea:'What should we fix or add?',fbSend:'Send to Damion',fbSent:'Sent to Damion. Thank you.',fbMine:'What you sent',
+ fbSt_new:'Sent',fbSt_approved:'Damion approved a fix',fbSt_declined:'No change for now',fbSt_done:'Fixed',
  rs:{'Late cancel':'Late cancel','No show':'No show'},
  err:{'You can log hours on the day of the shift or after.':'You can log hours on the day of the shift or after.'}},
 es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],day:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],to:'al',hr:'hora',hrs:'horas',
@@ -179,6 +211,10 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
  zero:'Sin faltas. Ves los turnos abiertos nuevos un día antes.',strikes:'Faltas: {n}',strikeLine:'{r} el {d}. Se borra el {e}.',
  off:'No puedes tomar turnos abiertos hasta el {d}. Escríbele a Damion si tienes preguntas.',
  rules:'Cancelar con menos de 48 horas es 1 falta, no llegar son 2. 3 faltas en 60 días son 2 semanas sin turnos abiertos. Sin multas.',
+ prep:'Lista de preparación',prepN:'Preparación {a} de {b} lista',notes:'Notas',notesN:'Notas ({n})',noPrep:'Todavía no hay lista. Damion la va a poner aquí.',prepHint:'Toca cada cosa cuando esté lista. Todos en este trabajo lo ven.',by:'Para {t}',doneBy:'Lo hizo {n} {t}',
+ noNotes:'Todavía no hay notas. Escribe aquí si tienes una pregunta para Damion.',writeNote:'Escribe una nota para Damion y el equipo',addPhoto:'Agregar foto',removePhoto:'Quitar foto',sendNote:'Enviar nota',noteSent:'Nota enviada',seePhoto:'Ver foto',photoAlt:'Foto de {n}',badPhoto:'No se pudo agregar esa foto. Prueba con otra.',
+ fbH:'¿Algo salió mal, o tienes una idea?',fbHint:'Cuéntale a Damion de un problema en un turno, o algo de esta app que hay que arreglar. Él lee todo. Nada cambia hasta que él lo aprueba.',fbKind:'¿De qué se trata?',fbShift:'Problema en un turno',fbApp:'Problema o idea de la app',fbWhich:'¿Cuál trabajo?',fbNoJob:'Ningún trabajo en especial',fbWhat:'¿Qué pasó?',fbIdea:'¿Qué arreglamos o agregamos?',fbSend:'Enviar a Damion',fbSent:'Enviado a Damion. Gracias.',fbMine:'Lo que enviaste',
+ fbSt_new:'Enviado',fbSt_approved:'Damion aprobó un arreglo',fbSt_declined:'Sin cambio por ahora',fbSt_done:'Arreglado',
  rs:{'Late cancel':'Cancelación tarde','No show':'No llegó'},
  err:{'You can log hours on the day of the shift or after.':'Puedes registrar horas el día del turno o después.','Could not reach the schedule. Check your signal and try again.':'No pudimos conectar con el horario. Revisa tu señal e inténtalo de nuevo.',
   'This week is already paid. Ask Damion to fix it.':'Esta semana ya está pagada. Pídele a Damion que lo corrija.',
@@ -193,7 +229,10 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
   'This shift is not open to you yet.':'Este turno todavía no está abierto para ti.',
   'You already have 4 shifts that week. That is the most you can claim.':'Ya tienes 4 turnos esa semana. Es lo máximo que puedes tomar.',
   'Damion set this shift for you. Text him if you cannot make it.':'Damion te puso este turno. Escríbele si no puedes ir.',
-  'Dropping now counts as 1 strike.':'Dejarlo ahora cuenta como 1 falta.'}}};
+  'Dropping now counts as 1 strike.':'Dejarlo ahora cuenta como 1 falta.',
+  'Write a note or add a photo.':'Escribe una nota o agrega una foto.','That photo is too big. Try another one.':'Esa foto es muy grande. Prueba con otra.','Tell us what happened.':'Cuéntanos qué pasó.',
+  'You are not on this job.':'No estás en este trabajo.','That prep item was changed. Refresh the page.':'Esa cosa de la lista cambió. Recarga la página.','That photo was removed.':'Esa foto fue borrada.',
+  'You have a lot of reports waiting. Damion will answer them first.':'Tienes muchos reportes esperando. Damion los va a contestar primero.'}}};
 let lang=(()=>{try{const s=localStorage.getItem('tcc-crew-lang');if(s==='es'||s==='en')return s}catch(e){}return/^es/i.test(navigator.language||'')?'es':'en'})();
 const L=(k,v)=>{const w=(role==='crew'||role==='join'?WORDS[lang]:WORDS.en);let s=w[k]??WORDS.en[k];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const hfmt=h=>{const n=Math.round(h*100)/100;return n+' '+(n===1?L('hr'):L('hrs'))};
@@ -204,6 +243,7 @@ const maps=p=>(!p||/^the event$/i.test(p.trim()))?'':'<a class="maplink" href="h
 
 let db={workers:[],shifts:[],paid:{},strikes:[],signups:[],standing:{},board:{}},role='',view='',url='',today=ymd(new Date()),nowBase=0;
 let editJoin=null;
+let openPart=null,editPrep=null,photos={},pendingPic={},noteDraft={},fbKind='shift',fbJobs=[],newJob=null,newJobForm=false,showOld=false,fbReply=null;
 let tab='week',week=monday(new Date()),openLog=null,openClaim=null,editId=null,editCrew=null,busy=false,dirty=false,loadedAt=0,picks=[],last={};
 // Houston clock time in minutes, the same way the server counts it.
 const dn=s=>{const[a,b,c]=s.split('-').map(Number);return Math.round(Date.UTC(a,b-1,c)/864e5)};
@@ -262,6 +302,7 @@ function take(d){
   role=d.role;today=d.today||today;url=window.CREW_PAGE||d.url||url;loadedAt=Date.now();dirty=false;nowBase=stampM(d.now)||atM(today,'00:00');
   db.workers=d.crew.map(c=>({id:c.id,name:c.name,pay:c.pay,rate:+c.rate||0,code:c.code,active:c.active!=='no',gas:c.gas==='no'?'no':''}));
   db.shifts=d.shifts.map(s=>({id:s.id,wid:s.crewId||'',date:s.date,event:s.event,place:s.place,start:s.start,end:s.end,note:s.note,inAt:s.in,outAt:s.out,status:s.status||'',loggedAt:s.loggedAt||'',gas:s.gas||'',postedAt:s.postedAt||'',claimedAt:s.claimedAt||'',sq:s.sq||'',dropped:s.dropped||'',badge:s.badge||''}));
+  db.prep=d.prep||[];db.notes=d.notes||[];db.fb=d.feedback||[];
   db.strikes=d.strikes||[];db.signups=d.signups||[];db.board=d.board||{};db.standing={};(d.standing||[]).forEach(x=>db.standing[x.id]=x);
   db.paid={};d.paid.forEach(p=>{if(typeof p==='string')db.paid[p]={};else db.paid[p.key]={at:p.at||'',amount:p.amount===''||p.amount==null?null:+p.amount}});
   view=role==='admin'?'admin':d.me;
@@ -284,7 +325,7 @@ function load(quiet){
 function start(tok){TOK={k:tok.k||'',c:tok.c||'',j:tok.j?1:0};if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;sent='';if(TOK.j&&!TOK.k&&!TOK.c){role='join';view='join';if(window.onCrewHubData)window.onCrewHubData({});joinView();return Promise.resolve()}tab='week';week=monday(parse(today));openLog=openClaim=editId=editCrew=null;picks=[];app.innerHTML='<div class="empty">Loading your schedule</div>';return load()}
 window.crewHubStart=start;
 // Fresh numbers when someone comes back to the page later, unless they are typing.
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&role&&role!=='join'&&!busy&&!dirty&&!openLog&&!openClaim&&!editId&&!editCrew&&Date.now()-loadedAt>60000)load(true)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&role&&role!=='join'&&!busy&&!dirty&&!openLog&&!openClaim&&!editId&&!editCrew&&!editPrep&&!newJobForm&&!fbReply&&Date.now()-loadedAt>60000)load(true)});
 app.addEventListener('input',()=>{dirty=true});
 
 function pay(w,all){
@@ -331,6 +372,7 @@ function shiftCard(s,forCrew){
     if((live(s)&&s.date<=today)||ns)btns+='<button class="btn small ghost" type="button" data-act="noshow" data-id="'+esc(s.id)+'">'+(ns?'Undo no show':'No show')+'</button>';
     if(!req)btns+='<button class="btn small ghost" type="button" data-act="cancel" data-id="'+esc(s.id)+'">'+(cx?'Bring back':'Cancel shift')+'</button>';
     btns+='<button class="btn small ghost" type="button" data-act="del" data-id="'+esc(s.id)+'">Delete</button>';
+    if(!cx){const it=prepFor(jk(s.date,s.event)),nn=notesFor(jk(s.date,s.event)).length;btns+='<button class="btn small ghost" type="button" data-act="gojob" data-d="'+esc(s.date)+'" data-ti="'+esc(s.event)+'">Prep and notes'+(it.length?' '+it.filter(r=>r.done==='yes').length+'/'+it.length:'')+(nn?' · '+nn+' note'+(nn>1?'s':''):'')+'</button>'}
   }
   let form='';
   if(openLog===s.id){
@@ -338,7 +380,7 @@ function shiftCard(s,forCrew){
     form='<form class="log" data-id="'+id+'"><p class="hint full">'+(forCrew?L('logHint'):'Enter the times they really started and finished.')+'</p><div><label for="in-'+id+'">'+L('clockIn')+'</label><input type="time" id="in-'+id+'" value="'+esc(s.inAt||s.start)+'" required></div><div><label for="out-'+id+'">'+L('clockOut')+'</label><input type="time" id="out-'+id+'" value="'+esc(s.outAt||s.end)+'" required></div><div class="row full" style="margin:0"><button class="btn" type="submit">'+L('save')+'</button><button class="btn ghost" type="button" data-act="closelog">'+L('cancel')+'</button>'+(!forCrew&&logged?'<button class="btn ghost" type="button" data-act="clearhours" data-id="'+id+'">Clear hours</button>':'')+'</div></form>';
   }
   const timeLine=forCrew?L('arrive',{a:t12(s.start),b:t12(s.end)})+' · '+hfmt(h):esc(w.name)+' · '+t12(s.start)+' to '+t12(s.end)+' · '+hfmt(h);
-  return '<div class="shift'+(cx||ns?' off':'')+'" id="s-'+esc(s.id)+'"><div class="top"><div><h3>'+esc(s.event)+'</h3><div class="meta">'+timeLine+'</div>'+(s.place?'<div class="meta">'+esc(s.place)+' '+maps(s.place)+'</div>':'')+(s.note?'<div class="note">'+esc(s.note)+'</div>':'')+'</div><div class="amt">'+amt+'</div></div><div class="row">'+status+btns+'</div>'+form+'</div>';
+  return '<div class="shift'+(cx||ns?' off':'')+'" id="s-'+esc(s.id)+'"><div class="top"><div><h3>'+esc(s.event)+'</h3><div class="meta">'+timeLine+'</div>'+(s.place?'<div class="meta">'+esc(s.place)+' '+maps(s.place)+'</div>':'')+(s.note?'<div class="note">'+esc(s.note)+'</div>':'')+'</div><div class="amt">'+amt+'</div></div><div class="row">'+status+btns+'</div>'+form+(forCrew&&(live(s)||req)?jobBox(s.date,s.event,true):'')+'</div>';
 }
 function byDay(list,forCrew){
   if(!list.length)return '<div class="empty">'+(forCrew?L('none'):'No shifts this week. Add one above.')+'</div>';
@@ -359,6 +401,7 @@ function crewView(){
   h+=nav()+'<div class="money"><div><div class="lab">'+L('exp')+'</div><div class="big">'+money(p.exp)+'</div><div class="sub">'+L('sched',{h:hfmt(p.sched)})+'</div></div><div><div class="lab">'+L('earn')+'</div><div class="big">'+money(p.earn)+'</div><div class="sub">'+L('logged',{h:hfmt(p.logged)})+'</div></div>'+(pd?'<div class="paid">'+L('paid',{a:pd.amount!=null?money(pd.amount):''}).replace('  ',' ')+'</div>':'')+'</div>';
   h+='<p class="hint">'+rateLine+'. '+L('weekHint')+'</p>'+byDay(list,true);
   h+=boardBox();
+  h+=fbBox();
   h+='<p class="hint">'+L('home')+'</p>';
   app.innerHTML=h;
 }
@@ -379,6 +422,109 @@ function boardBox(){
   return h;
 }
 const pickBtns=(id,opts,vals,multi)=>'<input type="hidden" id="'+id+'" value="'+esc(vals.join(','))+'"><div class="picks" role="group">'+opts.map(o=>'<button type="button" class="pick" data-act="pick" data-f="'+id+'" data-v="'+esc(o[0])+'"'+(multi?' data-multi="1"':'')+' aria-pressed="'+vals.includes(o[0])+'">'+esc(o[1])+'</button>').join('')+'</div>';
+
+// ---------- Prep lists, notes and feedback ----------
+const norm=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+const jk=(d,t)=>d+'|'+norm(t);
+const prepFor=k=>db.prep.filter(r=>r.job===k).sort((a,b)=>(+a.sort||0)-(+b.sort||0));
+const notesFor=k=>db.notes.filter(n=>n.job===k).sort((a,b)=>a.at.localeCompare(b.at));
+const whenAt=s=>{const m=String(s||'').match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);if(!m)return'';return(m[1]===today?L('today'):dayName(m[1]))+' '+t12(m[2])};
+function jobBox(date,title,forCrew){
+  const k=jk(date,title),items=prepFor(k),notes=notesFor(k),done=items.filter(r=>r.done==='yes').length;
+  const op=openPart&&openPart.k===k?openPart.p:'';
+  const a=' data-d="'+esc(date)+'" data-ti="'+esc(title)+'"';
+  let h='<div class="jobbox"><div class="row">'+
+    '<button class="btn small '+(op==='prep'?'':'ghost')+'" type="button" data-act="jobpart" data-p="prep"'+a+' aria-expanded="'+(op==='prep')+'">'+(items.length?L('prepN',{a:done,b:items.length}):L('prep'))+'</button>'+
+    '<button class="btn small '+(op==='notes'?'':'ghost')+'" type="button" data-act="jobpart" data-p="notes"'+a+' aria-expanded="'+(op==='notes')+'">'+(notes.length?L('notesN',{n:notes.length}):L('notes'))+'</button>'+
+    (items.length?'<span class="prog" aria-hidden="true"><i style="width:'+Math.round(done/items.length*100)+'%"></i></span>':'')+'</div>';
+  if(op==='prep')h+=editPrep===k&&!forCrew?prepEditor(date,title,items):prepList(date,title,items,forCrew);
+  if(op==='notes')h+=noteList(date,title,notes,forCrew);
+  return h+'</div>';
+}
+function prepList(date,title,items,forCrew){
+  const a=' data-d="'+esc(date)+'" data-ti="'+esc(title)+'"';
+  let h='<div class="panel">';
+  if(!items.length)h+='<p class="hint">'+(forCrew?L('noPrep'):'No prep list yet. Tap Edit list to add what to prep, how much and by when.')+'</p>';
+  else h+='<p class="hint" style="margin:0 0 6px">'+L('prepHint')+'</p>'+items.map(r=>{const on=r.done==='yes';return '<button type="button" class="tick'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" data-act="tick" data-id="'+esc(r.id)+'"><span class="box" aria-hidden="true">'+(on?'&#10003;':'')+'</span><span class="what"><b>'+esc(r.item)+'</b>'+(r.qty?'<span>'+esc(r.qty)+'</span>':'')+(r.by?'<span class="by">'+L('by',{t:esc(r.by)})+'</span>':'')+(on?'<span class="who">'+L('doneBy',{n:esc(r.doneBy||''),t:esc(whenAt(r.doneAt))})+'</span>':'')+'</span></button>'}).join('');
+  if(!forCrew)h+='<div class="row"><button class="btn small gold" type="button" data-act="editprep"'+a+'>'+(items.length?'Edit list':'Make the list')+'</button></div>';
+  return h+'</div>';
+}
+const prow=r=>'<div class="prow" data-id="'+esc(r.id||'')+'"><input class="pi" maxlength="120" placeholder="What to prep" aria-label="What to prep" value="'+esc(r.item||'')+'"><input class="pq" maxlength="80" placeholder="How much" aria-label="How much" value="'+esc(r.qty||'')+'"><input class="pb" maxlength="60" placeholder="By when" aria-label="By when" value="'+esc(r.by||'')+'"><button class="btn small ghost" type="button" data-act="prowdel" aria-label="Remove this line">Remove</button></div>';
+function prepEditor(date,title,items){
+  return '<form class="panel prepform" data-d="'+esc(date)+'" data-ti="'+esc(title)+'"><p class="hint" style="margin:0 0 8px">One line per task: what to prep, how much, and by when. Ticks stay on lines you keep.</p><div class="prows">'+(items.length?items:[{},{},{}]).map(prow).join('')+'</div>'+
+    '<div class="row"><button class="btn small ghost" type="button" data-act="prowadd">Add a line</button></div><div class="row"><button class="btn" type="submit">Save list</button><button class="btn ghost" type="button" data-act="closeprep">Cancel</button></div></form>';
+}
+function noteList(date,title,notes,forCrew){
+  const a=' data-d="'+esc(date)+'" data-ti="'+esc(title)+'"',k=jk(date,title);
+  let h='<div class="panel">';
+  h+=notes.length?notes.map(n=>'<div class="msg'+(n.owner?' boss':'')+(n.mine?' mine':'')+'"><div class="hint" style="margin:0">'+esc(n.owner?'Damion':n.from)+' · '+esc(whenAt(n.at))+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(n.photo?(photos[n.id]?'<img src="'+esc(photos[n.id])+'" alt="'+esc(L('photoAlt',{n:n.owner?'Damion':n.from}))+'">':'<button class="btn small ghost" type="button" data-act="seephoto" data-id="'+esc(n.id)+'">'+L('seePhoto')+'</button>'):'')+(!forCrew?'<div class="row" style="margin-top:6px"><button class="btn small ghost" type="button" data-act="delnote" data-id="'+esc(n.id)+'">Delete</button></div>':'')+'</div>').join(''):'<p class="hint">'+(forCrew?L('noNotes'):'No notes yet. Write instructions here. Everyone on this job sees them and can reply.')+'</p>';
+  const pic=pendingPic[k];
+  h+='<form class="noteform"'+a+'><label class="hint" for="nt-'+esc(k)+'">'+(forCrew?L('writeNote'):'Note for everyone on this job')+'</label><textarea id="nt-'+esc(k)+'" rows="3" maxlength="1000">'+esc(noteDraft[k]||'')+'</textarea>'+
+    (pic?'<div class="thumb"><img src="'+esc(pic)+'" alt=""><button class="btn small ghost" type="button" data-act="droppic"'+a+'>'+L('removePhoto')+'</button></div>':'')+
+    '<div class="row"><label class="btn small ghost filebtn">'+L('addPhoto')+'<input type="file" accept="image/*" class="picin"'+a+'></label><button class="btn small gold" type="submit">'+L('sendNote')+'</button></div></form>';
+  return h+'</div>';
+}
+async function shrink(file){
+  const src=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(L('badPhoto')));i.src=src});
+    let max=1000,q=0.72,out='';
+    for(let n=0;n<7;n++){const sc=Math.min(1,max/Math.max(img.naturalWidth||1,img.naturalHeight||1)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((img.naturalWidth||1)*sc));c.height=Math.max(1,Math.round((img.naturalHeight||1)*sc));c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<=130000)return out;max=Math.round(max*0.8);q=Math.max(0.45,q-0.07)}
+    if(out.length<=135000)return out;throw new Error(L('badPhoto'));
+  }finally{URL.revokeObjectURL(src)}
+}
+// Crew: the feedback box under their schedule
+const FBK={shift:'fbShift',app:'fbApp'};
+function fbBox(){
+  const mine=db.shifts.filter(s=>s.wid===view&&(live(s)||s.status==='requested')&&dn(s.date)>=dn(today)-14).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  const seen={},jobs=[];mine.forEach(s=>{const k=jk(s.date,s.event);if(!seen[k]){seen[k]=1;jobs.push(s)}});
+  const kind=fbKind||'shift';
+  let h='<h2 class="sec">'+L('fbH')+'</h2><p class="hint">'+L('fbHint')+'</p><form class="form" id="fbform">'+
+    '<div class="full"><span class="lab">'+L('fbKind')+'</span>'+pickBtns('fb-k',[['shift',L('fbShift')],['app',L('fbApp')]],[kind],false)+'</div>';
+  h+='<div class="full" id="fb-jw"'+(kind==='shift'?'':' hidden')+'><label for="fb-j">'+L('fbWhich')+'</label><select id="fb-j"><option value="">'+L('fbNoJob')+'</option>'+jobs.map((s,i)=>'<option value="'+i+'">'+esc(dayName(s.date)+', '+s.event)+'</option>').join('')+'</select></div>';
+  h+='<div class="full"><label for="fb-t" id="fb-tl">'+(kind==='shift'?L('fbWhat'):L('fbIdea'))+'</label><textarea id="fb-t" rows="3" maxlength="1000"></textarea></div><div class="row full"><button class="btn" type="submit">'+L('fbSend')+'</button></div></form>';
+  fbJobs=jobs;
+  const list=db.fb.slice().sort((a,b)=>b.at.localeCompare(a.at));
+  if(list.length)h+='<div class="day">'+L('fbMine')+'</div>'+list.map(f=>'<div class="shift"><div class="meta" style="margin:0">'+esc(L(FBK[f.kind]||'fbApp'))+(f.title?' · '+esc(f.title):'')+' · '+esc(whenAt(f.at))+'</div><p class="note">'+esc(f.text)+'</p><div class="row"><span class="chip'+(f.status==='done'?' ok':f.status==='approved'?' due':'')+'">'+L('fbSt_'+(f.status||'new'))+'</span></div>'+(f.reply?'<div class="msg boss"><div class="hint" style="margin:0">Damion</div><p>'+esc(f.reply)+'</p></div>':'')+'</div>').join('');
+  return h;
+}
+// Owner: the Jobs tab
+function jobsTab(){
+  const from=dn(today)-(showOld?60:7),map={};
+  const touch=(d,t)=>{if(!d||!t||dn(d)<from)return null;const k=jk(d,t);if(!map[k])map[k]={k,date:d,title:t,crew:[],open:0};return map[k]};
+  db.shifts.filter(s=>s.status!=='canceled').forEach(s=>{const j=touch(s.date,s.event);if(!j)return;if(isOpen(s))j.open++;else if(live(s)||s.status==='requested'){const w=W(s.wid);if(w&&!j.crew.includes(w.name))j.crew.push(w.name)}});
+  db.prep.forEach(r=>{const d=r.job.split('|')[0];touch(d,r.title)});
+  db.notes.forEach(n=>{const d=n.job.split('|')[0];touch(d,n.title)});
+  if(newJob)touch(newJob.date,newJob.title);
+  const jobs=Object.values(map).sort((a,b)=>(a.date+a.title).localeCompare(b.date+b.title));
+  let h='<p class="hint" style="margin:0 0 12px">Each job has one prep list and one notes thread. Everyone on the job sees them on their own link, ticks items as they finish, and can reply with a photo. You get an email when crew write. A job is the event name and date from the Schedule tab.</p>';
+  h+=newJobForm?'<form class="form" id="newjob"><h3>Start a list for a job</h3><div><label for="nj-d">Date</label><input type="date" id="nj-d" required value="'+esc(today)+'"></div><div class="full"><label for="nj-t">Event name</label><input id="nj-t" required maxlength="120" list="evlist" placeholder="Same name as on the Schedule tab"></div><p class="hint full">Use the same event name you put on the shifts, so the crew on those shifts see it.</p><div class="row full"><button class="btn" type="submit">Start list</button><button class="btn ghost" type="button" data-act="closenewjob">Cancel</button></div></form>':'<div class="row" style="margin:0 0 12px"><button class="btn small gold" type="button" data-act="newjob">Start a list for a job</button></div>';
+  let lastD='';
+  h+=jobs.length?jobs.map(j=>{let c='';if(j.date!==lastD){c+='<div class="day">'+dayName(j.date)+(j.date===today?' · today':'')+'</div>';lastD=j.date}
+    return c+'<div class="shift" id="j-'+esc(j.k)+'"><h3>'+esc(j.title)+'</h3><div class="meta">'+(j.crew.length?esc(j.crew.join(', ')):'No crew on it yet')+(j.open?' · '+j.open+' open spot'+(j.open>1?'s':''):'')+'</div>'+jobBox(j.date,j.title,false)+'</div>'}).join(''):'<div class="empty">No jobs yet. Add shifts on the Schedule tab, or start a list above.</div>';
+  h+='<div class="row"><button class="btn small ghost" type="button" data-act="oldjobs">'+(showOld?'Hide older jobs':'Show older jobs')+'</button></div>';
+  return h;
+}
+// Owner: the Feedback tab
+function fbTab(){
+  const kind={shift:'Shift issue',app:'App issue or idea'},sort=l=>l.sort((a,b)=>b.at.localeCompare(a.at));
+  const fresh=sort(db.fb.filter(f=>f.status==='new')),ok=sort(db.fb.filter(f=>f.status==='approved')),closed=sort(db.fb.filter(f=>f.status==='done'||f.status==='declined'));
+  let h='<p class="hint" style="margin:0 0 12px">Crew send shift issues and app ideas from their link, and you get an email for each one. Nothing in the app changes on its own. Approve fix saves your yes, then ask Claude in your chat to make the approved fixes. Your reply shows on their page.</p>';
+  h+='<form class="form" id="ownfb"><h3>Add your own</h3><div class="full">'+pickBtns('of-k',[['app','App issue or idea'],['shift','Shift issue']],['app'],false)+'</div><div class="full"><label for="of-t">What should change?</label><textarea id="of-t" rows="2" maxlength="1000"></textarea></div><div class="row full"><button class="btn" type="submit">Save</button></div></form>';
+  const card=f=>{const id=esc(f.id);let c='<div class="shift'+(f.status==='declined'?' off':'')+'"><div class="chips" style="margin:0"><span class="chip'+(f.kind==='shift'?' due':'')+'">'+kind[f.kind]+'</span><span class="chip">'+esc(f.from)+' · '+esc(whenAt(f.at))+'</span>'+(f.title?'<span class="chip">'+esc(f.title)+'</span>':'')+'</div><p class="note" style="font-size:16px">'+esc(f.text)+'</p>';
+    if(f.reply)c+='<div class="msg boss"><div class="hint" style="margin:0">Your reply'+(f.repliedAt?' · '+esc(whenAt(f.repliedAt)):'')+'</div><p>'+esc(f.reply)+'</p></div>';
+    c+='<div class="row">';
+    if(f.status==='new')c+='<button class="btn small gold" type="button" data-act="fbset" data-s="approved" data-id="'+id+'">Approve fix</button><button class="btn small ghost" type="button" data-act="fbset" data-s="declined" data-id="'+id+'">Decline</button>';
+    if(f.status==='approved')c+='<button class="btn small gold" type="button" data-act="fbset" data-s="done" data-id="'+id+'">Mark fixed</button>';
+    if(f.status!=='new')c+='<button class="btn small ghost" type="button" data-act="fbset" data-s="new" data-id="'+id+'">Move back to new</button>';
+    c+='<button class="btn small ghost" type="button" data-act="fbreply" data-id="'+id+'">'+(f.reply?'Change reply':'Reply')+'</button></div>';
+    if(fbReply===f.id)c+='<form class="form fbreply" data-id="'+id+'" style="margin:10px 0 0"><div class="full"><label for="fr-'+id+'">Reply they will see</label><textarea id="fr-'+id+'" rows="2" maxlength="400">'+esc(f.reply)+'</textarea></div><div class="row full"><button class="btn small" type="submit">Save reply</button><button class="btn small ghost" type="button" data-act="fbreply" data-id="'+id+'">Cancel</button></div></form>';
+    return c+'</div>'};
+  h+='<div class="day">New ('+fresh.length+')</div>'+(fresh.length?fresh.map(card).join(''):'<div class="empty">Nothing new.</div>');
+  h+='<div class="day">Approved, waiting for the fix ('+ok.length+')</div>'+(ok.length?ok.map(card).join(''):'<div class="empty">No approved fixes waiting.</div>');
+  if(closed.length)h+='<div class="day">Fixed or declined ('+closed.length+')</div>'+closed.map(card).join('');
+  return h;
+}
 
 function weekTab(){
   let te=0,tr=0,ts=0,tl=0;
@@ -403,7 +549,7 @@ function schedTab(){
     const dflt=last.date&&inWeek({date:last.date},week)?last.date:(ymd(week)<=today&&today<=ymd(addDays(week,6))?today:ymd(week));
     h+='<form class="form" id="shiftform"><h3>'+(e?'Edit shift':'Add a shift')+'</h3>'+
     '<div class="full"><span class="lab" id="f-w-lab">'+(e?'Crew member':'Crew members (tap everyone working this event)')+'</span>'+pickBtns('f-w',pool.map(w=>[w.id,w.name]),picks,!e)+'</div>'+
-    '<div class="full"><label for="f-ev">Event</label><input id="f-ev" required maxlength="120" placeholder="Office lunch, Galleria" value="'+esc(e?e.event:(last.event||''))+'"></div>'+
+    '<div class="full"><label for="f-ev">Event</label><input id="f-ev" required maxlength="120" list="evlist" placeholder="Office lunch, Galleria" value="'+esc(e?e.event:(last.event||''))+'"></div>'+
     '<div><label for="f-d">Date</label><input type="date" id="f-d" required value="'+esc(e?e.date:dflt)+'"></div>'+
     '<div><label for="f-ss">Service starts</label><input type="time" id="f-ss" value=""></div>'+
     '<div><label for="f-se">Service ends</label><input type="time" id="f-se" value=""></div>'+
@@ -474,14 +620,16 @@ function joinTab(){
 }
 function adminView(){
   const waitN=db.shifts.filter(s=>s.status==='requested').length;
-  const newN=db.signups.filter(a=>a.status==='new').length;
-  const tabs=[['week','Weekly pay'],['sched','Schedule'],['board','Open board'+(waitN?' ('+waitN+')':'')],['crew','Crew'],['join','Sign-ups'+(newN?' ('+newN+')':'')]];
+  const newN=db.signups.filter(a=>a.status==='new').length,fbN=db.fb.filter(f=>f.status==='new').length;
+  const tabs=[['week','Weekly pay'],['sched','Schedule'],['board','Open board'+(waitN?' ('+waitN+')':'')],['jobs','Jobs'],['crew','Crew'],['join','Sign-ups'+(newN?' ('+newN+')':'')],['fb','Feedback'+(fbN?' ('+fbN+')':'')]];
   let h='<div class="tabs" role="tablist">'+tabs.map(t=>'<button type="button" role="tab" data-act="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
   if(tab==='week'||tab==='sched')h+=nav();
-  h+=tab==='week'?weekTab():tab==='sched'?schedTab():tab==='board'?boardTab():tab==='join'?joinTab():crewTab();
+  h+=tab==='week'?weekTab():tab==='sched'?schedTab():tab==='board'?boardTab():tab==='join'?joinTab():tab==='jobs'?jobsTab():tab==='fb'?fbTab():crewTab();
+  const evs=[...new Set(db.shifts.map(s=>s.event).concat(db.prep.map(r=>r.title),db.notes.map(n=>n.title)).filter(Boolean))].slice(0,200);
+  h+='<datalist id="evlist">'+evs.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>';
   app.innerHTML=h;
 }
-function render(){dirty=false;view==='join'?joinView():view==='admin'?adminView():crewView()}
+function render(){keepDrafts();dirty=false;view==='join'?joinView():view==='admin'?adminView():crewView()}
 
 const linkFor=w=>url+'?c='+encodeURIComponent(w.code);
 function smsLink(w,kind){
@@ -521,6 +669,7 @@ app.addEventListener('click',e=>{
     const f=b.dataset.f,hid=document.getElementById(f);let vals=hid.value?hid.value.split(','):[];const v=b.dataset.v;
     if(b.dataset.multi)vals=vals.includes(v)?vals.filter(x=>x!==v):[...vals,v];else vals=[v];
     hid.value=vals.join(',');if(f==='f-w')picks=vals;
+    if(f==='fb-k'){fbKind=vals[0];const jw=document.getElementById('fb-jw'),tl=document.getElementById('fb-tl');if(jw)jw.hidden=fbKind!=='shift';if(tl)tl.textContent=fbKind==='shift'?L('fbWhat'):L('fbIdea')}
     b.parentNode.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed',String(vals.includes(x.dataset.v))));dirty=true;return;
   }
   if(a==='place'){const i=document.getElementById('f-p');i.value=b.dataset.v;dirty=true;return}
@@ -531,6 +680,21 @@ app.addEventListener('click',e=>{
   if(a==='copyjoin'){if(PREVIEW){toast('In the preview there is no real link yet. Your real app copies it here.',4000);return}
     if(!url){toast('Open the owner page from your web app link once, then try again',4000);return}
     copy(joinLink(),'Sign-up link copied','join-link','Sign-up link');return}
+  if(a==='jobpart'){const k=jk(b.dataset.d,b.dataset.ti),p=b.dataset.p;openPart=openPart&&openPart.k===k&&openPart.p===p?null:{k,p};if(editPrep&&editPrep!==k)editPrep=null}
+  if(a==='tick'){const r=db.prep.find(x=>x.id===id);if(!r)return;act('tickPrep',{id,done:r.done!=='yes'},r.done==='yes'?(role==='crew'?(lang==='es'?'Desmarcado':'Unticked'):'Unticked'):(role==='crew'&&lang==='es'?'Listo':'Done'));return}
+  if(a==='editprep'){editPrep=jk(b.dataset.d,b.dataset.ti);openPart={k:editPrep,p:'prep'}}
+  if(a==='closeprep')editPrep=null;
+  if(a==='prowadd'){const box=b.closest('form').querySelector('.prows');box.insertAdjacentHTML('beforeend',prow({}));box.lastElementChild.querySelector('input').focus();dirty=true;return}
+  if(a==='prowdel'){b.closest('.prow').remove();dirty=true;return}
+  if(a==='seephoto'){call('photo',TOK,id).then(r=>{photos[id]=r.src;render()}).catch(x=>toast(errText(x),5000));return}
+  if(a==='delnote'){if(b.dataset.sure){act('delNote',{id},'Note deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete'}return}
+  if(a==='droppic'){delete pendingPic[jk(b.dataset.d,b.dataset.ti)]}
+  if(a==='newjob')newJobForm=true;
+  if(a==='closenewjob')newJobForm=false;
+  if(a==='oldjobs')showOld=!showOld;
+  if(a==='gojob'){const k=jk(b.dataset.d,b.dataset.ti);tab='jobs';newJob={date:b.dataset.d,title:b.dataset.ti};openPart={k,p:'prep'};editId=null;render();const el=document.getElementById('j-'+k);if(el)el.scrollIntoView({block:'start'});return}
+  if(a==='fbset'){act('fbSet',{id,status:b.dataset.s},'Saved');return}
+  if(a==='fbreply')fbReply=fbReply===id?null:id;
   if(a==='claim'){openClaim=id}
   if(a==='closeclaim')openClaim=null;
   if(a==='drop'){const s=db.shifts.find(x=>x.id===id);if(!s)return;const cost=dropCost(s);if(b.dataset.sure){act('drop',{id,ok:!!cost},L('dropped'))}else{b.dataset.sure=1;b.textContent=cost?L('dropLate'):L('dropFree')}return}
@@ -555,10 +719,13 @@ app.addEventListener('click',e=>{
     copy(linkFor(w),'Link for '+w.name+' copied','link-'+id,'Their link');return;
   }
   if(a==='copyweek'){copy(weekText(),'Week copied. Paste it in a text.','app-copy','This week');return}
-  render();
+  keepDrafts();render();
 });
+function keepDrafts(){app.querySelectorAll('.noteform').forEach(f=>{const t=f.querySelector('textarea');if(t)noteDraft[jk(f.dataset.d,f.dataset.ti)]=t.value})}
 app.addEventListener('change',e=>{
   const t=e.target;
+  if(t.classList.contains('picin')&&t.files&&t.files[0]){const k=jk(t.dataset.d,t.dataset.ti);keepDrafts();toast(role==='crew'&&lang==='es'?'Preparando foto':'Getting photo ready',8000);
+    shrink(t.files[0]).then(u=>{pendingPic[k]=u;toast(role==='crew'&&lang==='es'?'Foto lista':'Photo ready');render()}).catch(x=>{t.value='';toast(errText(x),5000)});return}
   if(t.id==='f-ss'&&t.value){document.getElementById('f-s').value=fromMins(mins(t.value)-60)}
   if(t.id==='f-se'&&t.value){document.getElementById('f-e').value=fromMins(mins(t.value)+30)}
 });
@@ -568,6 +735,20 @@ app.addEventListener('submit',e=>{
     const p={name:v('j-n'),phone:v('j-p'),email:v('j-e'),lang:v('j-l'),car:v('j-c'),foodCard:v('j-f'),days:v('j-d'),about:v('j-a'),website:v('j-w')};
     if(busy)return;busy=true;toast(lang==='es'?'Enviando':'Sending',8000);
     call('apply',p).then(()=>{sent=p.name.split(' ')[0];busy=false;toast(lang==='es'?'Enviado':'Sent');joinView();window.scrollTo({top:0})}).catch(e=>{busy=false;toast(errText(e),6000)});return}
+  if(f.classList.contains('prepform')){const items=[...f.querySelectorAll('.prow')].map(r=>({id:r.dataset.id||'',item:r.querySelector('.pi').value.trim(),qty:r.querySelector('.pq').value.trim(),by:r.querySelector('.pb').value.trim()})).filter(x=>x.item);
+    act('savePrep',{date:f.dataset.d,title:f.dataset.ti,items},items.length?'Prep list saved':'Prep list cleared').then(ok=>{if(ok){editPrep=null;render()}});return}
+  if(f.classList.contains('noteform')){const k=jk(f.dataset.d,f.dataset.ti),text=f.querySelector('textarea').value.trim(),pic=pendingPic[k]||'';
+    if(!text&&!pic){toast(errText('Write a note or add a photo.'),3000);return}
+    const ta=f.querySelector('textarea');ta.value='';delete noteDraft[k];
+    act('addNote',{date:f.dataset.d,title:f.dataset.ti,text,photo:pic},L('noteSent')).then(ok=>{if(ok){delete pendingPic[k];render()}else{ta.value=text;noteDraft[k]=text}});return}
+  if(f.id==='fbform'){const text=document.getElementById('fb-t').value.trim(),kind=fbKind||'shift',sel=document.getElementById('fb-j'),j=kind==='shift'&&sel&&sel.value!==''?fbJobs[+sel.value]:null;
+    if(text.length<3){toast(errText('Tell us what happened.'),3000);return}
+    act('feedback',{kind,text,date:j?j.date:'',title:j?j.event:''},L('fbSent'));return}
+  if(f.id==='ownfb'){const text=document.getElementById('of-t').value.trim();if(text.length<3){toast('Write a few words first',3000);return}
+    act('feedback',{kind:document.getElementById('of-k').value||'app',text},'Saved');return}
+  if(f.classList.contains('fbreply')){const id=f.dataset.id;act('fbSet',{id,reply:f.querySelector('textarea').value.trim()},'Reply saved').then(ok=>{if(ok){fbReply=null;render()}});return}
+  if(f.id==='newjob'){const d=document.getElementById('nj-d').value,t=document.getElementById('nj-t').value.trim();if(!d||!t){toast('Add the date and event name',3000);return}
+    newJob={date:d,title:t};newJobForm=false;const k=jk(d,t);editPrep=k;openPart={k,p:'prep'};render();const el=document.getElementById('j-'+k);if(el)el.scrollIntoView({block:'start'});return}
   if(f.id==='hireform'){const n=document.getElementById('h-n').value.trim(),r=document.getElementById('h-r').value;if(!n||r===''){toast('Add a name and a rate',3000);return}
     act('hire',{id:f.dataset.id,name:n,pay:document.getElementById('h-t').value,gas:document.getElementById('h-g').value,rate:r},n+' added. Copy their link on the Crew tab.').then(ok=>{if(ok){editJoin=null;render()}});return}
   if(f.classList.contains('claim')){const box=f.querySelector('input[type=checkbox]');if(!box.checked){toast(L('tick'),3000);box.focus();return}
