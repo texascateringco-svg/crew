@@ -5,6 +5,8 @@
 <title>TCC Crew Hub</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="apple-mobile-web-app-title" content="Crew Hub">
 <script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,7 +151,7 @@ en:{toT:'to',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','N
  logHint:'Put the times you really started and finished.',saved:'Hours saved: {h}',where:'Directions',arrive:'Be there {a} to {b}',
  home:'This is your personal link, so keep it to yourself. On iPhone, tap Share, then Add to Home Screen, so your schedule is one tap away.',
  saving:'Saving',prevWk:'Previous week',thisWk:'Back to this week',nextWk:'Next week',sub:'Texas Catering Co. schedule, hours and pay',
- openH:'Open shifts you can claim',openHint:'Damion OKs every claim. Up to {n} shifts a week. Claims for a week close Wednesday at 6 PM the week before.',
+ openH:'Open shifts you can claim',openHint:'Damion OKs every claim. Up to {n} shifts a week. Spots stay open until the shift starts.',
  openNone:'No open shifts for you right now. New ones go up when jobs get booked.',lateSee:'Because of a strike, new open shifts show up for you one day after they post.',gas:'Gas {a} if you drive there',badge:'Badge job. Damion sends your name.',claim:'Claim this shift',
  commit:'I\'m committing to this shift. If I can\'t make it, I\'ll cancel at least 48 hours ahead.',send:'Send my claim',tick:'Tick the box first',
  claimed:'Claim sent. Damion will OK it.',waiting:'Waiting for Damion\'s OK',drop:'Drop this shift',dropFree:'Tap again to drop. No strike.',
@@ -168,7 +170,7 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
  logHint:'Pon la hora real en que empezaste y terminaste.',saved:'Horas guardadas: {h}',where:'Cómo llegar',arrive:'Llega a las {a}, termina a las {b}',
  home:'Este es tu enlace personal, no lo compartas. En iPhone toca Compartir y luego Agregar a inicio, así tu horario queda a un toque.',
  saving:'Guardando',prevWk:'Semana anterior',thisWk:'Volver a esta semana',nextWk:'Semana siguiente',sub:'Texas Catering Co. horario, horas y pago',
- openH:'Turnos abiertos que puedes tomar',openHint:'Damion aprueba cada turno. Hasta {n} turnos por semana. Los turnos de cada semana se cierran el miércoles anterior a las 6 PM.',
+ openH:'Turnos abiertos que puedes tomar',openHint:'Damion aprueba cada turno. Hasta {n} turnos por semana. Los turnos quedan abiertos hasta que empiezan.',
  openNone:'Por ahora no hay turnos abiertos para ti. Se publican nuevos cuando se reservan trabajos.',lateSee:'Por tener una falta, los turnos abiertos nuevos te aparecen un día después de publicarse.',gas:'Gasolina {a} si llegas manejando',badge:'Requiere gafete. Damion manda tu nombre.',claim:'Tomar este turno',
  commit:'Me comprometo a este turno. Si no puedo ir, cancelo con al menos 48 horas de anticipación.',send:'Enviar',tick:'Marca la casilla primero',
  claimed:'Listo. Damion lo va a aprobar.',waiting:'Esperando la aprobación de Damion',drop:'Dejar este turno',dropFree:'Toca otra vez para dejarlo. Sin falta.',
@@ -187,7 +189,6 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
   'Someone claimed this shift first.':'Alguien más tomó este turno primero.',
   'This shift already started.':'Este turno ya empezó.',
   'This shift already started. Text Damion.':'Este turno ya empezó. Escríbele a Damion.',
-  'Claims for that week closed Wednesday at 6 PM. Text Damion if you can help.':'Los turnos de esa semana se cerraron el miércoles a las 6 PM. Escríbele a Damion si puedes ayudar.',
   'This shift is not open to you yet.':'Este turno todavía no está abierto para ti.',
   'You already have 4 shifts that week. That is the most you can claim.':'Ya tienes 4 turnos esa semana. Es lo máximo que puedes tomar.',
   'Damion set this shift for you. Text him if you cannot make it.':'Damion te puso este turno. Escríbele si no puedes ir.',
@@ -209,8 +210,6 @@ const atM=(d,t)=>dn(d)*1440+mins(t||'00:00');
 const stampM=s=>{const m=String(s||'').match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);return m?atM(m[1],m[2]):null};
 const nowM=()=>nowBase+Math.floor((Date.now()-loadedAt)/60000);
 const startM=s=>atM(s.date,s.start);
-const cutoffDay=date=>addDays(monday(parse(date)),-5);
-const cutoffM=date=>atM(ymd(cutoffDay(date)),'18:00');
 const isOpen=s=>!s.wid&&s.status!=='canceled';
 const dropCost=s=>{if(s.status==='requested')return 0;const st=startM(s),n=nowM();if(st-n>=2880)return 0;const c=stampM(s.claimedAt);if(c!=null&&st-c<2880&&n-c<=120)return 0;return 1};
 const gasChip=s=>(+s.gas>0?'<span class="chip due">'+L('gas',{a:'$'+(+s.gas)})+'</span>':'')+(s.badge==='yes'?'<span class="chip">'+L('badge')+'</span>':'');
@@ -305,7 +304,7 @@ function shiftCard(s,forCrew){
   const isPaid=!!db.paid[wkKey(s.wid,s.date)];
   let status='';
   if(cx)status='<span class="chip bad">'+(forCrew?L('canceled'):'Canceled')+'</span>';
-  else if(open)status=nowM()<cutoffM(s.date)&&future?'<span class="chip due">Open spot. Crew can claim until '+esc(dayName(ymd(cutoffDay(s.date))))+', 6 PM</span>':'<span class="chip bad">Claims closed. Yours to fill</span>';
+  else if(open)status=future?'<span class="chip due">Open spot. Crew can claim it until it starts</span>':'<span class="chip bad">Nobody took this spot</span>';
   else if(req)status='<span class="chip due">'+(forCrew?L('waiting'):'Claimed by '+esc(w.name)+'. Waiting for your OK')+'</span>';
   else if(ns)status='<span class="chip bad">'+(forCrew?L('noShowChip'):'No show. 2 strikes')+'</span>';
   else if(logged){
@@ -438,7 +437,7 @@ function boardTab(){
   const wait=sort(db.shifts.filter(s=>s.status==='requested'));
   const notSq=sort(db.shifts.filter(s=>live(s)&&s.claimedAt&&s.sq!=='yes'&&fut(s)));
   const open=sort(db.shifts.filter(s=>isOpen(s)&&fut(s)));
-  let h='<p class="hint" style="margin:0 0 12px">Crew claim open spots here. You OK each claim, then copy it into Square. Claims for a week close Wednesday 6 PM the week before, and anything still open is yours to fill. Up to '+(db.board.cap||4)+' shifts a week per person. Crew with no strikes see new spots a day early.</p>';
+  let h='<p class="hint" style="margin:0 0 12px">Crew claim open spots here. You OK each claim, then copy it into Square. Spots stay open until the shift starts. To fill one yourself, tap Edit or fill. Up to '+(db.board.cap||4)+' shifts a week per person. Crew with no strikes see new spots a day early.</p>';
   h+='<div class="day">Claims waiting for your OK ('+wait.length+')</div>'+(wait.length?wait.map(s=>shiftCard(s,false)).join(''):'<div class="empty">No claims waiting.</div>');
   if(notSq.length)h+='<div class="day">Approved, not in Square yet ('+notSq.length+')</div>'+notSq.map(s=>shiftCard(s,false)).join('');
   h+='<div class="day">Open spots ('+open.length+')</div>'+(open.length?byDay(open,false):'<div class="empty">No open spots. Add some on the Schedule tab.</div>');
