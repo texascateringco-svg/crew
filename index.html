@@ -63,8 +63,9 @@ main{padding-block:20px 48px}
 .log label,.form label,.form .lab{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
 input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .empty{text-align:center;color:var(--soft);padding:32px 12px;border:1px dashed var(--line);border-radius:14px}
-.tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;min-height:44px;color:var(--soft);font-weight:600;flex:none}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;min-height:48px;color:var(--soft);font-weight:600;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:normal}
+@media(max-width:600px){.tabs button{font-size:13px}}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:18px}
 .form .full{grid-column:1/-1}
