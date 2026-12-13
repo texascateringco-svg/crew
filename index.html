@@ -142,6 +142,7 @@ textarea{min-height:auto;line-height:1.4}
 .filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 [hidden]{display:none!important}
 </style>
+.fastline{border-left:3px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-weight:600;font-size:14px;line-height:1.4}
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -180,7 +181,8 @@ en:{toT:'to',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','N
  logHint:'Put the times you really started and finished.',saved:'Hours saved: {h}',where:'Directions',arrive:'Be there {a} to {b}',
  home:'This is your personal link, so keep it to yourself. On iPhone, tap Share, then Add to Home Screen, so your schedule is one tap away.',
  saving:'Saving',prevWk:'Previous week',thisWk:'Back to this week',nextWk:'Next week',sub:'Texas Catering Co. schedule, hours and pay',
- openH:'Open shifts you can claim',openHint:'Damion OKs every claim. Up to {n} shifts a week. Spots stay open until the shift starts.',
+ fastBoard:'Fast pay: board shifts get paid within 2 days after the shift, once your hours are logged. You need zero strikes. Trial through {d}.',fastFlat:'Fast pay: your flat pay covers {n} shifts a week. Each board shift past that is an extra {a}, paid within 2 days once your hours are logged. You need zero strikes. Trial through {d}.',fastNeed:'You have a strike, so your board shifts are paid on the Monday payroll for now.',fastLog:'Fast pay. Log your hours to get paid within 2 days.',fastDue:'Fast pay {a}, by {d}',fastPaid:'Fast pay sent: {a} on {d}',fastNote:'Board shifts on fast pay are paid on their own, so they are not in these weekly totals.',
+ openH:'Open shifts you can claim',openHint:'Damion OKs every claim. Up to {n} shifts a week. Spots stay open until the shift starts.',openHintAll:'Damion OKs every claim. Spots stay open until the shift starts.',
  openNone:'No open shifts for you right now. New ones go up when jobs get booked.',lateSee:'Because of a strike, new open shifts show up for you one day after they post.',gas:'Gas {a} if you drive there',badge:'Badge job. Damion sends your name.',claim:'Claim this shift',
  commit:'I\'m committing to this shift. If I can\'t make it, I\'ll cancel at least 48 hours ahead.',send:'Send my claim',tick:'Tick the box first',
  claimed:'Claim sent. Damion will OK it.',waiting:'Waiting for Damion\'s OK',drop:'Drop this shift',dropFree:'Tap again to drop. No strike.',
@@ -203,7 +205,8 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
  logHint:'Pon la hora real en que empezaste y terminaste.',saved:'Horas guardadas: {h}',where:'Cómo llegar',arrive:'Llega a las {a}, termina a las {b}',
  home:'Este es tu enlace personal, no lo compartas. En iPhone toca Compartir y luego Agregar a inicio, así tu horario queda a un toque.',
  saving:'Guardando',prevWk:'Semana anterior',thisWk:'Volver a esta semana',nextWk:'Semana siguiente',sub:'Texas Catering Co. horario, horas y pago',
- openH:'Turnos abiertos que puedes tomar',openHint:'Damion aprueba cada turno. Hasta {n} turnos por semana. Los turnos quedan abiertos hasta que empiezan.',
+ fastBoard:'Pago rápido: los turnos del tablero se pagan dentro de 2 días después del turno, cuando tus horas estén registradas. Necesitas cero faltas. Prueba hasta el {d}.',fastFlat:'Pago rápido: tu pago fijo cubre {n} turnos por semana. Cada turno del tablero después de eso es un extra de {a}, pagado dentro de 2 días cuando tus horas estén registradas. Necesitas cero faltas. Prueba hasta el {d}.',fastNeed:'Tienes una falta, así que por ahora tus turnos del tablero se pagan en la nómina del lunes.',fastLog:'Pago rápido. Registra tus horas para cobrar dentro de 2 días.',fastDue:'Pago rápido {a}, a más tardar {d}',fastPaid:'Pago rápido enviado: {a} el {d}',fastNote:'Los turnos con pago rápido se pagan aparte, así que no están en estos totales de la semana.',
+ openH:'Turnos abiertos que puedes tomar',openHint:'Damion aprueba cada turno. Hasta {n} turnos por semana. Los turnos quedan abiertos hasta que empiezan.',openHintAll:'Damion aprueba cada turno. Los turnos quedan abiertos hasta que empiezan.',
  openNone:'Por ahora no hay turnos abiertos para ti. Se publican nuevos cuando se reservan trabajos.',lateSee:'Por tener una falta, los turnos abiertos nuevos te aparecen un día después de publicarse.',gas:'Gasolina {a} si llegas manejando',badge:'Requiere gafete. Damion manda tu nombre.',claim:'Tomar este turno',
  commit:'Me comprometo a este turno. Si no puedo ir, cancelo con al menos 48 horas de anticipación.',send:'Enviar',tick:'Marca la casilla primero',
  claimed:'Listo. Damion lo va a aprobar.',waiting:'Esperando la aprobación de Damion',drop:'Dejar este turno',dropFree:'Toca otra vez para dejarlo. Sin falta.',
@@ -216,7 +219,7 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
  fbH:'¿Algo salió mal, o tienes una idea?',fbHint:'Cuéntale a Damion de un problema en un turno, o algo de esta app que hay que arreglar. Él lee todo. Nada cambia hasta que él lo aprueba.',fbKind:'¿De qué se trata?',fbShift:'Problema en un turno',fbApp:'Problema o idea de la app',fbWhich:'¿Cuál trabajo?',fbNoJob:'Ningún trabajo en especial',fbWhat:'¿Qué pasó?',fbIdea:'¿Qué arreglamos o agregamos?',fbSend:'Enviar a Damion',fbSent:'Enviado a Damion. Gracias.',fbMine:'Lo que enviaste',
  fbSt_new:'Enviado',fbSt_approved:'Damion aprobó un arreglo',fbSt_declined:'Sin cambio por ahora',fbSt_done:'Arreglado',
  rs:{'Late cancel':'Cancelación tarde','No show':'No llegó'},
- err:{'You can log hours on the day of the shift or after.':'Puedes registrar horas el día del turno o después.','Could not reach the schedule. Check your signal and try again.':'No pudimos conectar con el horario. Revisa tu señal e inténtalo de nuevo.',
+ err:{'You can log hours on the day of the shift or after.':'Puedes registrar horas el día del turno o después.','This shift is already paid. Ask Damion to fix it.':'Este turno ya está pagado. Pídele a Damion que lo corrija.','Could not reach the schedule. Check your signal and try again.':'No pudimos conectar con el horario. Revisa tu señal e inténtalo de nuevo.',
   'This week is already paid. Ask Damion to fix it.':'Esta semana ya está pagada. Pídele a Damion que lo corrija.',
   'The clock in and clock out start and end are the same time.':'La entrada y la salida son la misma hora.',
   'That is over 16 hours. Check AM and PM.':'Son más de 16 horas. Revisa AM y PM.',
@@ -241,7 +244,7 @@ const dayName=s=>{const d=parse(s),M=L('mon');return es()?L('day')[d.getDay()]+'
 const weekLabel=s=>{const e=addDays(s,6),M=L('mon'),same=e.getMonth()===s.getMonth();return es()?s.getDate()+(same?'':' de '+M[s.getMonth()])+' al '+e.getDate()+' de '+M[e.getMonth()]:M[s.getMonth()]+' '+s.getDate()+' to '+(same?'':M[e.getMonth()]+' ')+e.getDate()};
 const maps=p=>(!p||/^the event$/i.test(p.trim()))?'':'<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(p)+'" target="_blank" rel="noopener">'+L('where')+'</a>';
 
-let db={workers:[],shifts:[],paid:{},strikes:[],signups:[],standing:{},board:{}},role='',view='',url='',today=ymd(new Date()),nowBase=0;
+let db={workers:[],shifts:[],paid:{},strikes:[],signups:[],standing:{},board:{},fast:[],fastBy:{}},role='',view='',url='',today=ymd(new Date()),nowBase=0;
 let editJoin=null;
 let openPart=null,editPrep=null,photos={},pendingPic={},noteDraft={},fbKind='shift',fbJobs=[],newJob=null,newJobForm=false,showOld=false,fbReply=null;
 let tab='week',week=monday(new Date()),openLog=null,openClaim=null,editId=null,editCrew=null,busy=false,dirty=false,loadedAt=0,picks=[],last={};
@@ -253,6 +256,7 @@ const nowM=()=>nowBase+Math.floor((Date.now()-loadedAt)/60000);
 const startM=s=>atM(s.date,s.start);
 const isOpen=s=>!s.wid&&s.status!=='canceled';
 const dropCost=s=>{if(s.status==='requested')return 0;const st=startM(s),n=nowM();if(st-n>=2880)return 0;const c=stampM(s.claimedAt);if(c!=null&&st-c<2880&&n-c<=120)return 0;return 1};
+const fastChip=(f,forCrew)=>{const d=x=>esc(dayName(x));if(f.state==='paid')return '<span class="chip ok">'+(forCrew?L('fastPaid',{a:money(f.total),d:d(f.paidAt.slice(0,10))}):'Fast pay sent '+money(f.total)+(f.how?' by '+esc(f.how):''))+'</span>';if(f.state==='ready')return '<span class="chip due">'+(forCrew?L('fastDue',{a:money(f.total),d:d(f.dueBy)}):'Fast pay '+money(f.total)+' due by '+d(f.dueBy))+'</span>';return '<span class="chip">'+(forCrew?L('fastLog'):'Fast pay once hours are logged')+'</span>'};
 const gasChip=s=>(+s.gas>0?'<span class="chip due">'+L('gas',{a:'$'+(+s.gas)})+'</span>':'')+(s.badge==='yes'?'<span class="chip">'+L('badge')+'</span>':'');
 const app=document.getElementById('app');
 const toast=(m,ms)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms||2400)};
@@ -303,8 +307,9 @@ function take(d){
   db.workers=d.crew.map(c=>({id:c.id,name:c.name,pay:c.pay,rate:+c.rate||0,code:c.code,active:c.active!=='no',gas:c.gas==='no'?'no':''}));
   db.shifts=d.shifts.map(s=>({id:s.id,wid:s.crewId||'',date:s.date,event:s.event,place:s.place,start:s.start,end:s.end,note:s.note,inAt:s.in,outAt:s.out,status:s.status||'',loggedAt:s.loggedAt||'',gas:s.gas||'',postedAt:s.postedAt||'',claimedAt:s.claimedAt||'',sq:s.sq||'',dropped:s.dropped||'',badge:s.badge||''}));
   db.prep=d.prep||[];db.notes=d.notes||[];db.fb=d.feedback||[];
+  db.fast=d.fast||[];db.fastBy={};db.fast.forEach(f=>db.fastBy[f.id]=f);
   db.strikes=d.strikes||[];db.signups=d.signups||[];db.board=d.board||{};db.standing={};(d.standing||[]).forEach(x=>db.standing[x.id]=x);
-  db.paid={};d.paid.forEach(p=>{if(typeof p==='string')db.paid[p]={};else db.paid[p.key]={at:p.at||'',amount:p.amount===''||p.amount==null?null:+p.amount}});
+  db.paid={};d.paid.forEach(p=>{if(typeof p==='string')db.paid[p]={};else db.paid[p.key]={at:p.at||'',amount:p.amount===''||p.amount==null?null:+p.amount,how:p.how||''}});
   view=role==='admin'?'admin':d.me;
   document.documentElement.lang=role==='crew'?lang:'en';
   document.getElementById('sub').textContent=L('sub');
@@ -329,7 +334,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 app.addEventListener('input',()=>{dirty=true});
 
 function pay(w,all){
-  const list=all.filter(live);
+  const list=all.filter(s=>live(s)&&!db.fastBy[s.id]);
   const sched=list.reduce((t,s)=>t+hrs(s.start,s.end),0);
   const logged=list.reduce((t,s)=>t+hrs(s.inAt,s.outAt),0);
   if(w.pay==='flat'){const any=list.length>0;return{sched,logged,exp:any?w.rate:0,earn:any&&list.some(isLogged)?w.rate:0,missing:list.filter(s=>s.date<=today&&!isLogged(s)).length}}
@@ -343,7 +348,7 @@ function shiftCard(s,forCrew){
   const w=open?{name:'Open spot',pay:'flat',rate:0}:(W(s.wid)||{name:'Removed',pay:'hourly',rate:0}),h=hrs(s.start,s.end),lh=hrs(s.inAt,s.outAt),logged=isLogged(s),cx=s.status==='canceled';
   const amt=cx||ns||open||w.pay==='flat'?'':money((logged?lh:h)*w.rate);
   const future=startM(s)>nowM();
-  const isPaid=!!db.paid[wkKey(s.wid,s.date)];
+  const fp=db.fastBy[s.id],isPaid=!!db.paid[wkKey(s.wid,s.date)]||!!(fp&&fp.state==='paid');
   let status='';
   if(cx)status='<span class="chip bad">'+(forCrew?L('canceled'):'Canceled')+'</span>';
   else if(open)status=future?'<span class="chip due">Open spot. Crew can claim it until it starts</span>':'<span class="chip bad">Nobody took this spot</span>';
@@ -357,6 +362,7 @@ function shiftCard(s,forCrew){
   else if(s.date<=today)status='<span class="chip due">'+(forCrew?L('notLogged'):'Hours not logged yet')+'</span>';
   else status='<span class="chip">'+(forCrew?L('upcoming'):'Upcoming')+'</span>';
   status+=gasChip(s);
+  if(fp)status+=fastChip(fp,forCrew);
   if(!forCrew&&s.claimedAt&&!s.status)status+=s.sq==='yes'?'<span class="chip ok">In Square</span>':'<span class="chip due">Board shift, not in Square yet</span>';
   if(!forCrew&&s.dropped&&open)status+='<span class="chip">'+esc(s.dropped)+'</span>';
   let btns='';
@@ -393,13 +399,13 @@ function crewView(){
   const w=W(view),mine=db.shifts.filter(s=>s.wid===w.id),list=mine.filter(s=>inWeek(s,week)),p=pay(w,list),pd=db.paid[w.id+'|'+ymd(week)];
   const rateLine=w.pay==='flat'?L('rateF',{r:money(w.rate)}):L('rateH',{r:money(w.rate)});
   const next=mine.filter(s=>live(s)&&s.date>=today).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];
-  const todo=mine.filter(s=>live(s)&&s.date<=today&&!isLogged(s)&&!db.paid[wkKey(s.wid,s.date)]).sort((a,b)=>a.date.localeCompare(b.date));
+  const todo=mine.filter(s=>live(s)&&s.date<=today&&!isLogged(s)&&!db.paid[wkKey(s.wid,s.date)]&&!(db.fastBy[s.id]&&db.fastBy[s.id].state==='paid')).sort((a,b)=>a.date.localeCompare(b.date));
   let h='<div class="langs" role="group" aria-label="Language"><button type="button" data-act="lang" data-l="en" aria-pressed="'+(lang==='en')+'">English</button><button type="button" data-act="lang" data-l="es" aria-pressed="'+(lang==='es')+'">Español</button></div>';
   h+='<p class="hello">'+esc(L('hi',{n:w.name}))+'</p>';
   if(todo.length)h+='<button type="button" class="alert" data-act="goto" data-d="'+esc(todo[0].date)+'" data-id="'+esc(todo[0].id)+'">'+(todo.length===1?L('toLog1'):L('toLogN',{n:todo.length}))+'</button>';
   if(next)h+='<button type="button" class="next" data-act="goto" data-d="'+esc(next.date)+'" data-id="'+esc(next.id)+'"><span class="lab">'+L('next')+'</span><b>'+esc(next.event)+'</b><span>'+(next.date===today?L('today').replace(/^./,c=>c.toUpperCase()):dayName(next.date))+' · '+t12(next.start)+' '+L('toT')+' '+t12(next.end)+'</span>'+(next.place?'<span>'+esc(next.place)+'</span>':'')+'</button>';
   h+=nav()+'<div class="money"><div><div class="lab">'+L('exp')+'</div><div class="big">'+money(p.exp)+'</div><div class="sub">'+L('sched',{h:hfmt(p.sched)})+'</div></div><div><div class="lab">'+L('earn')+'</div><div class="big">'+money(p.earn)+'</div><div class="sub">'+L('logged',{h:hfmt(p.logged)})+'</div></div>'+(pd?'<div class="paid">'+L('paid',{a:pd.amount!=null?money(pd.amount):''}).replace('  ',' ')+'</div>':'')+'</div>';
-  h+='<p class="hint">'+rateLine+'. '+L('weekHint')+'</p>'+byDay(list,true);
+  h+='<p class="hint">'+rateLine+'. '+L('weekHint')+(list.some(s=>db.fastBy[s.id])?' '+L('fastNote'):'')+'</p>'+byDay(list,true);
   h+=boardBox();
   h+=fbBox();
   h+='<p class="hint">'+L('home')+'</p>';
@@ -416,7 +422,7 @@ function boardBox(){
   const fmtD=x=>esc(dayName(x));
   let h='<h2 class="sec">'+L('openH')+'</h2>';
   if(b.back)h+='<div class="alert">'+L('off',{d:fmtD(b.back)})+'</div>';
-  else{h+='<p class="hint">'+L('openHint',{n:b.cap||4})+(b.points?' '+L('lateSee'):'')+'</p>';h+=open.length?open.map(openCard).join(''):'<div class="empty">'+L('openNone')+'</div>'}
+  else{h+='<p class="hint">'+(b.flat?L('openHintAll'):L('openHint',{n:b.cap||4}))+(b.points?' '+L('lateSee'):'')+'</p>';if(b.fast&&today<=b.fast.to)h+='<p class="fastline">'+(b.points?L('fastNeed'):b.flat?L('fastFlat',{n:b.fast.flatShifts||5,a:money(b.fast.flatExtra||120),d:fmtD(b.fast.to)}):L('fastBoard',{d:fmtD(b.fast.to)}))+'</p>';h+=open.length?open.map(openCard).join(''):'<div class="empty">'+L('openNone')+'</div>'}
   const rs=WORDS[es()?'es':'en'].rs;
   h+='<div class="strikes"><b>'+(b.points?L('strikes',{n:b.points}):L('zero'))+'</b>'+(b.strikes||[]).map(k=>'<div class="hint">'+L('strikeLine',{r:esc(rs[k.reason]||k.reason),d:fmtD(k.date),e:fmtD(k.ends)})+'</div>').join('')+'<div class="hint">'+L('rules')+'</div></div>';
   return h;
@@ -535,8 +541,22 @@ function weekTab(){
     if(pd){const changed=pd.amount!=null&&Math.abs(pd.amount-p.earn)>0.004;payCell='<span class="chip ok">Paid '+paidLine(pd)+'</span>'+(changed?'<span class="chip due">Now shows '+money(p.earn)+'. Hours changed after you paid.</span>':'')+'<button class="btn small ghost" type="button" data-act="paid" data-k="'+esc(k)+'" data-amt="'+p.earn+'">Undo paid</button>'}
     else payCell='<button class="btn small gold" type="button" data-act="paid" data-k="'+esc(k)+'" data-amt="'+p.earn+'"'+(p.missing?' data-warn="'+p.missing+'"':'')+'>Mark paid '+money(p.earn)+'</button>'+(p.missing&&url&&w.active&&!PREVIEW?'<a class="btn small ghost" href="'+esc(smsLink(w,'remind'))+'">Text a reminder</a>':'')+(p.missing&&PREVIEW?'<button class="btn small ghost" type="button" data-act="preview">Text a reminder</button>':'');
     return '<tr><td><b>'+esc(w.name)+'</b><br><span class="hint">'+note+'</span></td><td class="n">'+hfmt(p.sched)+'</td><td class="n">'+hfmt(p.logged)+'</td><td class="n">'+money(p.exp)+'</td><td class="n"><b>'+money(p.earn)+'</b></td><td><div class="row" style="margin:0">'+payCell+'</div></td></tr>'}).join('');
-  let h='<div class="tot"><div><span>Expected payout</span><b>'+money(te)+'</b></div><div><span>From logged hours</span><b>'+money(tr)+'</b></div><div><span>Hours scheduled</span><b>'+(Math.round(ts*100)/100)+'</b></div><div><span>Hours logged</span><b>'+(Math.round(tl*100)/100)+'</b></div></div>';
-  h+=shown.length?'<div class="scroll"><table class="stack"><thead><tr><th>Crew</th><th class="n">Scheduled</th><th class="n">Logged</th><th class="n">Expected</th><th class="n">Earned</th><th>Pay</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">Earned uses the hours they logged. Canceled shifts count for nothing. Fix hours on the Schedule tab before you pay. Mark paid saves the amount, so you can see later what you paid.</p>':'<div class="empty">'+(db.workers.some(w=>w.active)?'No shifts this week.':'No crew yet. Add your first person on the Crew tab.')+'</div>';
+  let h=fastBox();
+  h+='<div class="tot"><div><span>Expected payout</span><b>'+money(te)+'</b></div><div><span>From logged hours</span><b>'+money(tr)+'</b></div><div><span>Hours scheduled</span><b>'+(Math.round(ts*100)/100)+'</b></div><div><span>Hours logged</span><b>'+(Math.round(tl*100)/100)+'</b></div></div>';
+  h+=shown.length?'<div class="scroll"><table class="stack"><thead><tr><th>Crew</th><th class="n">Scheduled</th><th class="n">Logged</th><th class="n">Expected</th><th class="n">Earned</th><th>Pay</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">Earned uses the hours they logged. Canceled shifts count for nothing. Board shifts on fast pay are left out here. Fix hours on the Schedule tab before you pay. Mark paid saves the amount, so you can see later what you paid.</p>':'<div class="empty">'+(db.workers.some(w=>w.active)?'No shifts this week.':'No crew yet. Add your first person on the Crew tab.')+'</div>';
+  return h;
+}
+function fastBox(){
+  const b=db.board||{},fl=db.fast||[],on=b.fast&&today<=b.fast.to;
+  if(!fl.length&&!on)return '';
+  const d=x=>esc(dayName(x)),ready=fl.filter(f=>f.state==='ready'),wait=fl.filter(f=>f.state==='hours'),done=fl.filter(f=>f.state==='paid');
+  const line=f=>esc(f.name)+' · '+esc(f.event)+' · '+d(f.date);
+  const amt=f=>(f.flat?'Extra shift past '+((b.fast&&b.fast.flatShifts)||5)+' this week, flat '+money(f.rate)+(f.gas?' + '+money(f.gas)+' gas':''):money(f.total)+(f.gas?' ('+money(f.pay)+' pay + '+money(f.gas)+' gas)':''))+(f.hours?' · '+hfmt(f.hours):'');
+  let h='<h2 class="sec">Fast pay</h2><p class="hint">Board shifts claimed by crew with zero strikes (for flat pay crew, only board shifts past 5 in a week, at $120 each), paid within 2 days of the shift once hours are logged.'+(b.fast?' Trial '+d(b.fast.from)+' to '+d(b.fast.to)+'.':'')+' Nothing pays by itself. Pay in Square or Zelle, then tap how you paid.</p>';
+  if(!fl.length)return h+'<div class="empty">No board shifts on fast pay yet.</div>';
+  h+=ready.map(f=>{const late=f.dueBy<today,id=esc(f.id);return '<div class="shift"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">'+amt(f)+'</div></div><div class="amt">'+money(f.total)+'</div></div><div class="row"><span class="chip '+(late?'bad':'due')+'">'+(late?'Past due, was due ':'Due by ')+d(f.dueBy)+'</span><button class="btn small gold" type="button" data-act="fastpay" data-id="'+id+'" data-how="Square">Paid in Square</button><button class="btn small ghost" type="button" data-act="fastpay" data-id="'+id+'" data-how="Zelle">Paid by Zelle</button></div></div>'}).join('');
+  if(wait.length)h+='<div class="day">Waiting on hours ('+wait.length+')</div>'+wait.map(f=>'<div class="shift"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">Due by '+d(f.dueBy)+' once hours are logged</div></div></div></div>').join('');
+  if(done.length)h+='<div class="day">Paid ('+done.length+')</div>'+done.map(f=>'<div class="shift off"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">'+money(f.total)+(f.how?' by '+esc(f.how):'')+(f.paidAt?' on '+d(f.paidAt.slice(0,10)):'')+'</div></div></div><div class="row"><button class="btn small ghost" type="button" data-act="fastundo" data-id="'+esc(f.id)+'">Undo paid</button></div></div>').join('');
   return h;
 }
 function schedTab(){
@@ -584,7 +604,7 @@ function boardTab(){
   const wait=sort(db.shifts.filter(s=>s.status==='requested'));
   const notSq=sort(db.shifts.filter(s=>live(s)&&s.claimedAt&&s.sq!=='yes'&&fut(s)));
   const open=sort(db.shifts.filter(s=>isOpen(s)&&fut(s)));
-  let h='<p class="hint" style="margin:0 0 12px">Crew claim open spots here. You OK each claim, then copy it into Square. Spots stay open until the shift starts. To fill one yourself, tap Edit or fill. Up to '+(db.board.cap||4)+' shifts a week per person. Crew with no strikes see new spots a day early.</p>';
+  let h='<p class="hint" style="margin:0 0 12px">Crew claim open spots here. You OK each claim, then copy it into Square. Spots stay open until the shift starts. To fill one yourself, tap Edit or fill. Up to '+(db.board.cap||4)+' shifts a week per person, except flat pay crew, who have no limit. Crew with no strikes see new spots a day early.</p>';
   h+='<div class="day">Claims waiting for your OK ('+wait.length+')</div>'+(wait.length?wait.map(s=>shiftCard(s,false)).join(''):'<div class="empty">No claims waiting.</div>');
   if(notSq.length)h+='<div class="day">Approved, not in Square yet ('+notSq.length+')</div>'+notSq.map(s=>shiftCard(s,false)).join('');
   h+='<div class="day">Open spots ('+open.length+')</div>'+(open.length?byDay(open,false):'<div class="empty">No open spots. Add some on the Schedule tab.</div>');
@@ -701,6 +721,8 @@ app.addEventListener('click',e=>{
   if(a==='approve'){act('approve',{id},'Approved. Add it to Square next.');return}
   if(a==='decline'){if(b.dataset.sure){act('decline',{id},'Declined. The spot is open again.')}else{b.dataset.sure=1;b.textContent='Tap again to decline'}return}
   if(a==='insq'){act('inSquare',{id},'Saved');return}
+  if(a==='fastpay'){if(b.dataset.sure){act('fastPaid',{id,how:b.dataset.how},'Marked paid')}else{b.dataset.sure=1;b.textContent='Tap again once it is sent'}return}
+  if(a==='fastundo'){if(b.dataset.sure){act('fastPaid',{id,undo:true},'Marked not paid')}else{b.dataset.sure=1;b.textContent='Tap again to undo'}return}
   if(a==='late'){if(b.dataset.sure){act('lateCancel',{id},'1 strike added. The spot is open again.')}else{b.dataset.sure=1;b.textContent='1 strike and back on the board. Tap again'}return}
   if(a==='noshow'){const s=db.shifts.find(x=>x.id===id);if(s&&s.status==='noshow'){act('noShow',{id},'No show undone. Strike excused.');return}if(b.dataset.sure){act('noShow',{id},'Marked no show. 2 strikes.')}else{b.dataset.sure=1;b.textContent='2 strikes. Tap again'}return}
   if(a==='excuse'){act('excuse',{id},'Saved');return}
