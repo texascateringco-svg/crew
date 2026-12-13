@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Crew Hub">
-<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130636";(function(){try{fetch(location.pathname+"?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CREW_BUILD="(\d+)"/);if(m&&m[1]>window.CREW_BUILD){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}})();</script>
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130642";(function(){try{fetch(location.pathname+"?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CREW_BUILD="(\d+)"/);if(m&&m[1]>window.CREW_BUILD){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -144,7 +144,6 @@ textarea{min-height:auto;line-height:1.4}
 .filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
 [hidden]{display:none!important}
 .fastline{border-left:3px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-weight:600;font-size:14px;line-height:1.4}
-</style>
 .msgtext{margin:8px 0 0;white-space:pre-wrap;word-wrap:break-word;font-size:16px;line-height:1.5}
 .msgpost.pinned{border-left:4px solid var(--gold)}
 .msgs{margin:0 0 14px}
@@ -152,6 +151,7 @@ textarea{min-height:auto;line-height:1.4}
 .replyform textarea{width:100%;box-sizing:border-box}
 .linkbtn{background:none;border:0;padding:0;color:var(--goldink);text-decoration:underline;font:inherit;cursor:pointer}
 .emailform{border-left:4px solid var(--gold)}
+</style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -907,6 +907,6 @@ app.addEventListener('submit',e=>{
 if(TOK.j&&!TOK.k&&!TOK.c)start(TOK);else load();
 }
 </script>
-<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130636</p>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130642</p>
 </body>
 </html>
