@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Crew Hub">
-<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130652";setTimeout(function(){try{fetch("version.txt?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=String(t).match(/^(\d{12})/);if(m&&m[1]>window.CREW_BUILD&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}},4000);</script>
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612131414";setTimeout(function(){try{fetch("version.txt?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=String(t).match(/^(\d{12})/);if(m&&m[1]>window.CREW_BUILD&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -323,7 +323,7 @@ function take(d){
   role=d.role;today=d.today||today;url=window.CREW_PAGE||d.url||url;loadedAt=Date.now();dirty=false;nowBase=stampM(d.now)||atM(today,'00:00');
   db.workers=d.crew.map(c=>({id:c.id,name:c.name,pay:c.pay,rate:+c.rate||0,code:c.code,active:c.active!=='no',gas:c.gas==='no'?'no':'',driver:c.driver==='yes'?'yes':'',email:c.email||''}));
   db.shifts=d.shifts.map(s=>({id:s.id,wid:s.crewId||'',date:s.date,event:s.event,place:s.place,start:s.start,end:s.end,note:s.note,inAt:s.in,outAt:s.out,status:s.status||'',loggedAt:s.loggedAt||'',gas:s.gas||'',postedAt:s.postedAt||'',claimedAt:s.claimedAt||'',sq:s.sq||'',dropped:s.dropped||'',badge:s.badge||'',driver:s.driver||'',mailed:s.mailed||''}));
-  db.prep=d.prep||[];db.notes=d.notes||[];db.fb=d.feedback||[];db.msgs=d.msgs||[];db.mail=d.mail||{};
+  db.prep=d.prep||[];applyTicks();db.notes=d.notes||[];db.fb=d.feedback||[];db.msgs=d.msgs||[];db.mail=d.mail||{};
   if(seenBase==null){try{seenBase=localStorage.getItem(seenKey(d))||''}catch(e){seenBase=''}}
   db.fast=d.fast||[];db.fastBy={};db.fast.forEach(f=>db.fastBy[f.id]=f);
   db.strikes=d.strikes||[];db.signups=d.signups||[];db.board=d.board||{};db.standing={};(d.standing||[]).forEach(x=>db.standing[x.id]=x);
@@ -341,6 +341,34 @@ async function act(op,p,done){
   try{const d=await call('act',TOK,op,p);take(d);const n=d&&d.mail&&d.mail.notice;toast(n||done||'Saved',n?7000:undefined);render();return true}
   catch(e){toast(errText(e),6000);return false}
   finally{busy=false}
+}
+// Prep ticks (Dec 13): the box changes the moment it is tapped and the save runs in the
+// background, several taps in one trip. If the save fails it tries twice more, then puts
+// the list back the way the schedule has it and says so.
+let tickWant={},tickBusy=false,tickTry=0;
+const nowStamp=()=>{const o=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});return o.year+'-'+o.month+'-'+o.day+' '+(o.hour==='24'?'00':o.hour)+':'+o.minute};
+function setTick(r,on){if((r.done==='yes')===on)return;if(on){r.done='yes';r.doneBy=role==='admin'?'Damion':((W(view)||{}).name||(lang==='es'?'T\u00fa':'You'));r.doneAt=nowStamp()}else{r.done='';r.doneBy='';r.doneAt=''}}
+function applyTicks(){for(const id in tickWant){const r=(db.prep||[]).find(x=>x.id===id);if(r)setTick(r,tickWant[id])}}
+function tapTick(id){const r=db.prep.find(x=>x.id===id);if(!r)return;const on=r.done!=='yes';tickWant[id]=on;setTick(r,on);render();sendTicks()}
+async function sendTicks(){
+  if(tickBusy)return;const ids=Object.keys(tickWant);if(!ids.length)return;
+  tickBusy=true;const batch=ids.map(id=>({id,done:tickWant[id]}));let again=true;
+  try{
+    if(fresh)await fresh;
+    const d=await call('tick',TOK,batch);tickTry=0;
+    batch.forEach(b=>{if(tickWant[b.id]===b.done)delete tickWant[b.id]});
+    let changed=false;
+    ((d&&d.prep)||[]).forEach(x=>{if(x.gone){const n=db.prep.length;db.prep=db.prep.filter(y=>y.id!==x.id);changed=changed||db.prep.length!==n;return}
+      const r=db.prep.find(y=>y.id===x.id);if(!r||x.id in tickWant)return;
+      if(r.done!==x.done||r.doneBy!==x.doneBy||r.doneAt!==x.doneAt){r.done=x.done;r.doneBy=x.doneBy;r.doneAt=x.doneAt;changed=true}});
+    if(changed&&!formOpen())render();
+  }catch(e){
+    tickTry++;
+    if(tickTry<3){again=false;setTimeout(()=>{tickBusy=false;sendTicks()},1500*tickTry);return}
+    tickTry=0;batch.forEach(b=>{if(tickWant[b.id]===b.done)delete tickWant[b.id]});
+    toast(role==='crew'&&lang==='es'?'No se guard\u00f3. Revisa tu se\u00f1al y toca otra vez.':'That tick did not save. Check your signal and tap it again.',6000);
+    load(true);
+  }finally{if(again){tickBusy=false;if(Object.keys(tickWant).length)sendTicks()}}
 }
 // Speed (Dec 13): the last numbers this phone saw are kept here, shown at once while
 // the live ones load, and replaced as soon as they arrive. Kept 12 hours at most.
@@ -783,7 +811,7 @@ function weekText(){
   return out;
 }
 app.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b||busy)return;const a=b.dataset.act,id=b.dataset.id;
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;if(busy&&a!=='tick')return;
   if(b.tagName==='A')return;
   if(a==='wk'){week=addDays(week,+b.dataset.n);openLog=null}
   if(a==='thisweek'){week=monday(parse(today));openLog=null}
@@ -813,7 +841,7 @@ app.addEventListener('click',e=>{
     if(!url){toast('Open the owner page from your web app link once, then try again',4000);return}
     copy(joinLink(),'Sign-up link copied','join-link','Sign-up link');return}
   if(a==='jobpart'){const k=jk(b.dataset.d,b.dataset.ti),p=b.dataset.p;openPart=openPart&&openPart.k===k&&openPart.p===p?null:{k,p};if(editPrep&&editPrep!==k)editPrep=null}
-  if(a==='tick'){const r=db.prep.find(x=>x.id===id);if(!r)return;act('tickPrep',{id,done:r.done!=='yes'},r.done==='yes'?(role==='crew'?(lang==='es'?'Desmarcado':'Unticked'):'Unticked'):(role==='crew'&&lang==='es'?'Listo':'Done'));return}
+  if(a==='tick'){tapTick(id);return}
   if(a==='editprep'){editPrep=jk(b.dataset.d,b.dataset.ti);openPart={k:editPrep,p:'prep'}}
   if(a==='closeprep')editPrep=null;
   if(a==='prowadd'){const box=b.closest('form').querySelector('.prows');box.insertAdjacentHTML('beforeend',prow({}));box.lastElementChild.querySelector('input').focus();dirty=true;return}
@@ -923,6 +951,6 @@ app.addEventListener('submit',e=>{
 start(TOK);
 }
 </script>
-<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130652</p>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612131414</p>
 </body>
 </html>
