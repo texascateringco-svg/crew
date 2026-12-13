@@ -84,6 +84,8 @@ tfoot td{font-weight:700;border-bottom:0}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
+.pull{position:fixed;left:0;right:0;top:0;height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:#0b0b0b;color:#c9a227;font-size:13px;font-weight:600;letter-spacing:.02em;z-index:50;pointer-events:none;transition:height .15s}
+.pull:not(.on){padding-bottom:0}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
 .log .full{grid-column:1/-1}
 .log .hint{margin:0}
@@ -180,7 +182,7 @@ en:{toT:'to',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','N
  loggedChip:'Logged {a} to {b}, {h}',clockIn:'Clocked in',clockOut:'Clocked out',save:'Save hours',cancel:'Cancel',
  logHint:'Put the times you really started and finished.',saved:'Hours saved: {h}',where:'Directions',arrive:'Be there {a} to {b}',
  home:'This is your personal link, so keep it to yourself. On iPhone, tap Share, then Add to Home Screen, so your schedule is one tap away.',
- saving:'Saving',prevWk:'Previous week',thisWk:'Back to this week',nextWk:'Next week',sub:'Texas Catering Co. schedule, hours and pay',
+ saving:'Saving',pullDown:'Pull down to refresh',pullGo:'Let go to refresh',pullNow:'Refreshing',pullDone:'Up to date',pullBusy:'Save or close what you are typing first',prevWk:'Previous week',thisWk:'Back to this week',nextWk:'Next week',sub:'Texas Catering Co. schedule, hours and pay',
  fastBoard:'Fast pay: board shifts get paid within 2 days after the shift, once your hours are logged. You need zero strikes. Trial through {d}.',fastFlat:'Fast pay: your flat pay covers {n} shifts a week. Each board shift past that is an extra {a}, paid within 2 days once your hours are logged. You need zero strikes. Trial through {d}.',fastNeed:'You have a strike, so your board shifts are paid on the Monday payroll for now.',fastLog:'Fast pay. Log your hours to get paid within 2 days.',fastDue:'Fast pay {a}, by {d}',fastPaid:'Fast pay sent: {a} on {d}',fastNote:'Board shifts on fast pay are paid on their own, so they are not in these weekly totals.',
  openH:'Open shifts you can claim',openHint:'Damion OKs every claim. Up to {n} shifts a week. Spots stay open until the shift starts.',openHintAll:'Damion OKs every claim. Spots stay open until the shift starts.',
  openNone:'No open shifts for you right now. New ones go up when jobs get booked.',lateSee:'Because of a strike, new open shifts show up for you one day after they post.',gas:'Gas {a} if you drive there',badge:'Badge job. Damion sends your name.',claim:'Claim this shift',
@@ -204,7 +206,7 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
  loggedChip:'Registrado {a} a {b}, {h}',clockIn:'Entrada',clockOut:'Salida',save:'Guardar horas',cancel:'Cancelar',
  logHint:'Pon la hora real en que empezaste y terminaste.',saved:'Horas guardadas: {h}',where:'Cómo llegar',arrive:'Llega a las {a}, termina a las {b}',
  home:'Este es tu enlace personal, no lo compartas. En iPhone toca Compartir y luego Agregar a inicio, así tu horario queda a un toque.',
- saving:'Guardando',prevWk:'Semana anterior',thisWk:'Volver a esta semana',nextWk:'Semana siguiente',sub:'Texas Catering Co. horario, horas y pago',
+ saving:'Guardando',pullDown:'Desliza hacia abajo para actualizar',pullGo:'Suelta para actualizar',pullNow:'Actualizando',pullDone:'Actualizado',pullBusy:'Guarda o cierra lo que estás escribiendo primero',prevWk:'Semana anterior',thisWk:'Volver a esta semana',nextWk:'Semana siguiente',sub:'Texas Catering Co. horario, horas y pago',
  fastBoard:'Pago rápido: los turnos del tablero se pagan dentro de 2 días después del turno, cuando tus horas estén registradas. Necesitas cero faltas. Prueba hasta el {d}.',fastFlat:'Pago rápido: tu pago fijo cubre {n} turnos por semana. Cada turno del tablero después de eso es un extra de {a}, pagado dentro de 2 días cuando tus horas estén registradas. Necesitas cero faltas. Prueba hasta el {d}.',fastNeed:'Tienes una falta, así que por ahora tus turnos del tablero se pagan en la nómina del lunes.',fastLog:'Pago rápido. Registra tus horas para cobrar dentro de 2 días.',fastDue:'Pago rápido {a}, a más tardar {d}',fastPaid:'Pago rápido enviado: {a} el {d}',fastNote:'Los turnos con pago rápido se pagan aparte, así que no están en estos totales de la semana.',
  openH:'Turnos abiertos que puedes tomar',openHint:'Damion aprueba cada turno. Hasta {n} turnos por semana. Los turnos quedan abiertos hasta que empiezan.',openHintAll:'Damion aprueba cada turno. Los turnos quedan abiertos hasta que empiezan.',
  openNone:'Por ahora no hay turnos abiertos para ti. Se publican nuevos cuando se reservan trabajos.',lateSee:'Por tener una falta, los turnos abiertos nuevos te aparecen un día después de publicarse.',gas:'Gasolina {a} si llegas manejando',badge:'Requiere gafete. Damion manda tu nombre.',claim:'Tomar este turno',
@@ -332,6 +334,23 @@ window.crewHubStart=start;
 // Fresh numbers when someone comes back to the page later, unless they are typing.
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&role&&role!=='join'&&!busy&&!dirty&&!openLog&&!openClaim&&!editId&&!editCrew&&!editPrep&&!newJobForm&&!fbReply&&Date.now()-loadedAt>60000)load(true)});
 app.addEventListener('input',()=>{dirty=true});
+// Pull down from the top of the page to load fresh numbers.
+(function(){
+  const bar=document.createElement('div');bar.className='pull';bar.setAttribute('aria-live','polite');document.body.appendChild(bar);
+  const NEED=70,MAX=110;let y0=null,dy=0,going=false;
+  const top=()=>(window.scrollY||document.documentElement.scrollTop||0)<=0;
+  const show=(t,h)=>{bar.textContent=t;bar.style.height=h+'px';bar.classList.toggle('on',h>0)};
+  const formOpen=()=>dirty||openLog||openClaim||editId||editCrew||editPrep||newJobForm||fbReply;
+  document.addEventListener('touchstart',e=>{if(going||!role||role==='join'||e.touches.length!==1||!top()){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||!top()){show('',0);return}const h=Math.min(MAX,dy*0.5);show(L(h>=NEED?'pullGo':'pullDown'),h)},{passive:true});
+  const end=()=>{if(y0==null)return;const h=Math.min(MAX,dy*0.5);y0=null;dy=0;
+    if(h<NEED){show('',0);return}
+    if(busy){show('',0);return}
+    if(formOpen()){show('',0);toast(L('pullBusy'),4000);return}
+    going=true;show(L('pullNow'),44);
+    load(true).then(()=>toast(L('pullDone'),1800)).finally(()=>{going=false;show('',0)})};
+  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{y0=null;dy=0;if(!going)show('',0)},{passive:true});
+})();
 
 function pay(w,all){
   const list=all.filter(s=>live(s)&&!db.fastBy[s.id]);
