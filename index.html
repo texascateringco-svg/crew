@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Crew Hub">
-<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130644";(function(){try{fetch(location.pathname+"?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CREW_BUILD="(\d+)"/);if(m&&m[1]>window.CREW_BUILD){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}})();</script>
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130652";setTimeout(function(){try{fetch("version.txt?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=String(t).match(/^(\d{12})/);if(m&&m[1]>window.CREW_BUILD&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -337,15 +337,31 @@ const errText=e=>{let m=String((e&&e.message)||e||'').replace(/^(Exception|Error
 function call(fn,...args){if(window.google&&google.script&&google.script.run)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));const net='Could not reach the schedule. Check your signal and try again.';return fetch(window.CREW_API,{method:'POST',body:JSON.stringify({fn:fn,args:args}),credentials:'omit'}).catch(()=>{throw new Error(net)}).then(r=>{if(!r.ok)throw new Error(net);return r.json().catch(()=>{throw new Error(net)})}).then(j=>{if(!j||!j.ok)throw new Error((j&&j.error)||'Something went wrong. Try again.');return j.data})}
 async function act(op,p,done){
   if(busy)return false;busy=true;toast(L('saving'),8000);
+  if(fresh)await fresh; // the page is showing saved numbers: wait for the live ones first
   try{const d=await call('act',TOK,op,p);take(d);const n=d&&d.mail&&d.mail.notice;toast(n||done||'Saved',n?7000:undefined);render();return true}
   catch(e){toast(errText(e),6000);return false}
   finally{busy=false}
 }
+// Speed (Dec 13): the last numbers this phone saw are kept here, shown at once while
+// the live ones load, and replaced as soon as they arrive. Kept 12 hours at most.
+const CACHE_V=1,cacheKey=()=>TOK.k?'tcc-hub-owner':TOK.c?'tcc-hub-c-'+TOK.c:'';
+let fresh=null;
+function saveCache(d){const k=cacheKey();if(!k)return;try{localStorage.setItem(k,JSON.stringify({v:CACHE_V,at:Date.now(),d:d}))}catch(e){}}
+function readCache(){const k=cacheKey();if(!k)return null;try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&c.v===CACHE_V&&c.d&&Date.now()-c.at>=0&&Date.now()-c.at<12*3600000)return c}catch(e){}return null}
+function dropCache(){const k=cacheKey();if(k)try{localStorage.removeItem(k)}catch(e){}}
+const formOpen=()=>dirty||openLog||openClaim||editId||editCrew||editPrep||newJobForm||fbReply||msgOpen||Object.keys(replyTo).length||emailEdit;
+function got(d,quiet){saveCache(d);const keep=quiet&&formOpen(),wasDirty=dirty;take(d);if(keep)dirty=wasDirty;else render()}
 function load(quiet){
-  return call('load',TOK).then(d=>{take(d);render()}).catch(e=>{if(!quiet)app.innerHTML='<div class="empty">'+esc(errText(e))+'</div>'});
+  return call('load',TOK).then(d=>got(d,quiet)).catch(e=>{if(!quiet)app.innerHTML='<div class="empty">'+esc(errText(e))+'</div>'});
 }
 // Start (or restart) the page for one link. The preview uses this to switch people.
-function start(tok){TOK={k:tok.k||'',c:tok.c||'',j:tok.j?1:0};if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;sent='';if(TOK.j&&!TOK.k&&!TOK.c){role='join';view='join';if(window.onCrewHubData)window.onCrewHubData({});joinView();return Promise.resolve()}tab='week';week=monday(parse(today));openLog=openClaim=editId=editCrew=null;picks=[];app.innerHTML='<div class="empty">Loading your schedule</div>';return load()}
+function start(tok){TOK={k:tok.k||'',c:tok.c||'',j:tok.j?1:0};if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;sent='';if(TOK.j&&!TOK.k&&!TOK.c){role='join';view='join';if(window.onCrewHubData)window.onCrewHubData({});joinView();return Promise.resolve()}tab='week';week=monday(parse(today));openLog=openClaim=editId=editCrew=null;picks=[];fresh=null;
+  const c=readCache();
+  if(!c){app.innerHTML='<div class="empty">Loading your schedule</div>';return load()}
+  // Show the saved numbers now, with the clock moved on to the real time, then load the live ones.
+  take(c.d);nowBase+=Math.floor((Date.now()-c.at)/60000);render();toast(L('pullNow'),20000);
+  fresh=call('load',TOK).then(d=>{got(d,true);toast(L('pullDone'),1200)}).catch(e=>{const m=errText(e);if(/reach the schedule|Could not reach/i.test(String(e&&e.message))){toast(m,6000);return}dropCache();app.innerHTML='<div class="empty">'+esc(m)+'</div>'}).finally(()=>{fresh=null});
+  return fresh}
 window.crewHubStart=start;
 // Fresh numbers when someone comes back to the page later, unless they are typing.
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&role&&role!=='join'&&!busy&&!dirty&&!openLog&&!openClaim&&!editId&&!editCrew&&!editPrep&&!newJobForm&&!fbReply&&!msgOpen&&!Object.keys(replyTo).length&&!emailEdit&&Date.now()-loadedAt>60000)load(true)});
@@ -904,9 +920,9 @@ app.addEventListener('submit',e=>{
   if(f.id==='crewform'){const n=document.getElementById('c-n').value.trim(),r=document.getElementById('c-r').value;if(!n||r==='')return;const was=editCrew;
     act('saveCrew',{id:was||'',name:n,pay:document.getElementById('c-t').value,gas:document.getElementById('c-g').value,driver:document.getElementById('c-dr').value,email:document.getElementById('c-e').value.trim(),rate:r},was?'Saved':n+' added. Copy their link below.').then(ok=>{if(ok){editCrew=null;render()}});return}
 });
-if(TOK.j&&!TOK.k&&!TOK.c)start(TOK);else load();
+start(TOK);
 }
 </script>
-<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130644</p>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130652</p>
 </body>
 </html>
