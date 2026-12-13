@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Crew Hub">
-<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;</script>
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130526";(function(){try{fetch(location.pathname+"?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CREW_BUILD="(\d+)"/);if(m&&m[1]>window.CREW_BUILD){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -815,5 +815,6 @@ app.addEventListener('submit',e=>{
 if(TOK.j&&!TOK.k&&!TOK.c)start(TOK);else load();
 }
 </script>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130526</p>
 </body>
 </html>
