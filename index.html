@@ -701,7 +701,7 @@ app.addEventListener('click',e=>{
   if(a==='openlog')openLog=openLog===id?null:id;
   if(a==='closelog')openLog=null;
   if(a==='clearhours'){if(b.dataset.sure){openLog=null;act('clearHours',{id},'Hours cleared')}else{b.dataset.sure=1;b.textContent='Tap again to clear'}return}
-  if(a==='edit'){editId=id;picks=[];window.scrollTo({top:0})}
+  if(a==='edit'){const es=db.shifts.find(x=>x.id===id);editId=id;picks=[];tab='sched';if(es)week=monday(parse(es.date));openLog=null;window.scrollTo({top:0})}
   if(a==='canceledit'){editId=null;picks=[]}
   if(a==='editcrew'){editCrew=id;window.scrollTo({top:0})}
   if(a==='canceledcrew')editCrew=null;
