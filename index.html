@@ -7,7 +7,7 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Crew Hub">
-<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130642";(function(){try{fetch(location.pathname+"?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CREW_BUILD="(\d+)"/);if(m&&m[1]>window.CREW_BUILD){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}})();</script>
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612130644";(function(){try{fetch(location.pathname+"?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/CREW_BUILD="(\d+)"/);if(m&&m[1]>window.CREW_BUILD){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -646,7 +646,7 @@ function fastBox(){
   const d=x=>esc(dayName(x)),ready=fl.filter(f=>f.state==='ready'),wait=fl.filter(f=>f.state==='hours'),done=fl.filter(f=>f.state==='paid');
   const line=f=>esc(f.name)+' · '+esc(f.event)+' · '+d(f.date);
   const amt=f=>(f.flat?'Extra shift past '+((b.fast&&b.fast.flatShifts)||5)+' this week, flat '+money(f.rate)+(f.gas?' + '+money(f.gas)+' gas':''):money(f.total)+(f.gas?' ('+money(f.pay)+' pay + '+money(f.gas)+' gas)':''))+(f.hours?' · '+hfmt(f.hours):'');
-  let h='<h2 class="sec">Fast pay</h2><p class="hint">Board shifts claimed by crew with zero strikes (for flat pay crew, only board shifts past 5 in a week, at $120 each), paid within 2 days of the shift once hours are logged.'+(b.fast?' Trial '+d(b.fast.from)+' to '+d(b.fast.to)+'.':'')+' Nothing pays by itself. Pay in Square or Zelle, then tap how you paid.</p>';
+  let h='<h2 class="sec">Fast pay</h2><p class="hint">Board shifts claimed by crew with zero strikes are paid within 2 days of the shift, once hours are logged.'+(b.fast?' Trial '+d(b.fast.from)+' to '+d(b.fast.to)+'.':'')+' Nothing pays by itself. Pay in Square or Zelle, then tap how you paid.</p>';
   if(!fl.length)return h+'<div class="empty">No board shifts on fast pay yet.</div>';
   h+=ready.map(f=>{const late=f.dueBy<today,id=esc(f.id);return '<div class="shift"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">'+amt(f)+'</div></div><div class="amt">'+money(f.total)+'</div></div><div class="row"><span class="chip '+(late?'bad':'due')+'">'+(late?'Past due, was due ':'Due by ')+d(f.dueBy)+'</span><button class="btn small gold" type="button" data-act="fastpay" data-id="'+id+'" data-how="Square">Paid in Square</button><button class="btn small ghost" type="button" data-act="fastpay" data-id="'+id+'" data-how="Zelle">Paid by Zelle</button></div></div>'}).join('');
   if(wait.length)h+='<div class="day">Waiting on hours ('+wait.length+')</div>'+wait.map(f=>'<div class="shift"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">Due by '+d(f.dueBy)+' once hours are logged</div></div></div></div>').join('');
@@ -907,6 +907,6 @@ app.addEventListener('submit',e=>{
 if(TOK.j&&!TOK.k&&!TOK.c)start(TOK);else load();
 }
 </script>
-<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130642</p>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612130644</p>
 </body>
 </html>
