@@ -7,26 +7,26 @@
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <meta name="apple-mobile-web-app-title" content="Crew Hub">
-<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612132249";setTimeout(function(){try{fetch("version.txt?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=String(t).match(/^(\d{12})/);if(m&&m[1]>window.CREW_BUILD&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}},4000);</script>
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612140038";setTimeout(function(){try{fetch("version.txt?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=String(t).match(/^(\d{12})/);if(m&&m[1]>window.CREW_BUILD&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}},4000);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111111,#f3f1ea);--soft:light-dark(#5c5c5c,#a9a69c);--line:light-dark(#e4e1d8,#2a2925);--card:light-dark(#faf9f5,#161614);--gold:#c9a227;--goldink:light-dark(#8a6d0f,#e0bd4a);--ok:light-dark(#1f6b3a,#6fcf8f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0b0b,#f5f5f5);--soft:light-dark(#5d5d5a,#a3a3a0);--line:light-dark(#e2e2df,#2a2a2a);--card:light-dark(#ffffff,#0d0d0d);--tint:light-dark(#f3f3f1,#141414);--inv:light-dark(#0b0b0b,#f5f5f5);--invink:light-dark(#ffffff,#0b0b0b);--gold:#b8953f;--goldink:light-dark(#8a6d24,#d4b35e);--ok:light-dark(#1f6b3a,#6fcf8f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
 button,input,select,textarea{font:inherit;font-size:16px}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
-header{background:#0b0b0b;color:#f6f3ea;border-bottom:3px solid var(--gold)}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
-header img{width:52px;height:52px;flex:none}
-header h1{font-size:26px;color:#fff}
-header p{margin:0;color:#cfc8b2;font-size:13px}
+header img{width:40px;height:40px;flex:none}
+header h1{font-size:22px;color:var(--ink)}
+header p{margin:0;color:var(--soft);font-size:13px}
 .prev{background:var(--gold);color:#111;font-size:14px}
 .prev .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px}
 .prev .lab{font-weight:600}
@@ -39,13 +39,13 @@ main{padding-block:20px 48px}
 .weeknav h2{font-size:28px;text-align:center;flex:1}
 .weeknav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
 .hello{font-size:15px;color:var(--soft);margin:0 0 4px;text-align:center}
-.money{background:#0b0b0b;color:#f6f3ea;border-radius:16px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
-.money .big{font-family:"DM Serif Display",Georgia,serif;font-size:44px;line-height:1;color:var(--gold)}
-.money .lab{font-size:13px;color:#cfc8b2}
-.money .sub{font-size:14px;color:#e9e4d4;margin-top:6px}
+.money{background:var(--inv);color:var(--invink);border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
+.money .big{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--gold)}
+.money .lab{font-size:13px;opacity:.7}
+.money .sub{font-size:14px;opacity:.85;margin-top:6px}
 .paid{grid-column:1/-1;font-size:14px;color:#111;background:var(--gold);border-radius:8px;padding:6px 10px;justify-self:start;font-weight:600}
 .day{margin:18px 0 6px;font-weight:700;font-size:14px;color:var(--soft)}
-.shift{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.shift{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .shift .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .shift h3{font-size:21px}
 .shift .amt{font-weight:700;white-space:nowrap}
@@ -61,16 +61,16 @@ main{padding-block:20px 48px}
 .denynote .note{margin:6px 0 10px}
 .poc{margin-top:10px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px}
 .poc .note{margin:4px 0 8px}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#111}
+.btn.gold{background:var(--inv);border-color:var(--inv);color:var(--invink)}
 .btn.small{min-height:36px;padding:0 12px;font-size:14px}
 .log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
 .log label,.form label,.form .lab{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
 input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .empty{text-align:center;color:var(--soft);padding:32px 12px;border:1px dashed var(--line);border-radius:14px}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-bottom:18px;border-bottom:1px solid var(--line)}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;min-height:48px;color:var(--soft);font-weight:600;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:normal}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:18px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;min-height:48px;color:var(--soft);font-weight:600;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:normal}
 @media(max-width:600px){.tabs button{font-size:13px}}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:18px}
@@ -83,14 +83,16 @@ th{font-size:13px;color:var(--soft);font-weight:600}
 td.n,th.n{text-align:right;white-space:nowrap}
 tfoot td{font-weight:700;border-bottom:0}
 .tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
-.tot div{background:#0b0b0b;color:#f6f3ea;border-radius:12px;padding:12px 14px}
-.tot b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:30px;color:var(--gold);line-height:1.1}
-.tot span{font-size:13px;color:#cfc8b2}
+.tot div{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.tot div:first-child{background:var(--inv);color:var(--invink);border-color:var(--inv)}
+.tot b{display:block;font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1.1}
+.tot div:first-child b{color:var(--gold)}
+.tot span{font-size:13px;opacity:.75}
 .person{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
-.pull{position:fixed;left:0;right:0;top:0;height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:#0b0b0b;color:#c9a227;font-size:13px;font-weight:600;letter-spacing:.02em;z-index:50;pointer-events:none;transition:height .15s}
+.pull{position:fixed;left:0;right:0;top:0;height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:var(--inv);color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.02em;z-index:50;pointer-events:none;transition:height .15s}
 .pull:not(.on){padding-bottom:0}
 .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
 .log .full{grid-column:1/-1}
@@ -108,7 +110,7 @@ tfoot td{font-weight:700;border-bottom:0}
 .alert{display:block;width:100%;text-align:left;border:2px solid var(--gold);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0 12px;font-weight:600;min-height:44px}
 .next{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
 .next .lab{font-size:13px;color:var(--soft)}
-.next b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:22px;line-height:1.1}
+.next b{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.1}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 textarea{min-height:auto;line-height:1.4}
 .sec{font-size:24px;margin:26px 0 4px}
@@ -122,7 +124,7 @@ textarea{min-height:auto;line-height:1.4}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tfoot tr{border:0}.money .big{font-size:36px}}
 
-@media(min-width:760px){.tabs{grid-template-columns:repeat(7,minmax(0,1fr))}}
+
 .jobbox{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .jobbox>.row{align-items:center}
 .prog{flex:1 1 80px;min-width:60px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
@@ -157,6 +159,82 @@ textarea{min-height:auto;line-height:1.4}
 .replyform textarea{width:100%;box-sizing:border-box}
 .linkbtn{background:none;border:0;padding:0;color:var(--goldink);text-decoration:underline;font:inherit;cursor:pointer}
 .emailform{border-left:4px solid var(--gold)}
+/* New look (Dec 13): mostly black and white, gold only for accents */
+.wrap{max-width:820px}
+body.crew main{padding-bottom:96px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.phead .hello{margin:0;text-align:left;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:22px;color:var(--ink)}
+.phead .langs{margin:0}
+.hero{background:var(--inv);color:var(--invink);border-radius:22px;padding:18px;margin:6px 0 12px}
+.hero .lbl{font-size:13px;opacity:.7}
+.hero h2{font-size:26px;margin:4px 0 6px;color:inherit}
+.hero .when{font-size:17px;font-weight:600}
+.hero .gold{color:var(--gold);font-weight:600}
+.hero a{color:inherit}
+.hero .rows{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,var(--invink) 20%,transparent)}
+.hero .rows li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--invink) 20%,transparent);font-size:15px}
+.hero .rows li span:first-child{width:72px;flex:none;opacity:.65}
+.hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hero .btn{background:transparent;border:1px solid color-mix(in srgb,var(--invink) 40%,transparent);color:var(--invink);min-height:48px;justify-content:center}
+.hero .btn.solid{background:var(--gold);border-color:var(--gold);color:#0b0b0b}
+.hero .acts>*:only-child{grid-column:1/-1}
+.hero .clocked{margin:10px 0 0;font-size:14px;color:var(--gold);font-weight:600}
+.sec2{font-family:Archivo,Inter,sans-serif;font-size:17px;font-weight:700;margin:20px 0 10px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.strip button{border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:12px;text-align:center;padding:8px 2px;font-size:12px;min-height:58px}
+.strip button b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px;color:var(--ink)}
+.strip button.on{background:var(--inv);border-color:var(--inv);color:var(--invink)}
+.strip button.on b{color:var(--invink)}
+.strip button.on::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:4px auto 0}
+.strip button.now{outline:2px solid var(--gold);outline-offset:1px}
+.strip button.off{background:var(--tint);text-decoration:line-through}
+.mini{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;margin:0 0 8px;font-size:14px;min-height:48px}
+.mini b{font-size:16px}
+.mini span{color:var(--soft)}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line>div:first-child{display:grid;gap:2px}
+.btabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.btabs button{position:relative;border:0;background:none;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 10px;min-height:58px;font-size:12px}
+.btabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.btabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.btabs button[aria-selected=true]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--gold)}
+.btabs .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--ink);color:var(--bg);font-style:normal;font-size:10px;font-weight:700;border-radius:9px;padding:0 5px;line-height:16px}
+@media(min-width:820px){.btabs{left:50%;right:auto;width:820px;transform:translateX(-50%);border-inline:1px solid var(--line)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi span{color:var(--soft);font-size:14px}
+.kpi b{display:block;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:36px;line-height:1.05;margin-top:4px}
+.kpi.alert{background:var(--inv);color:var(--invink);border-color:var(--inv)}
+.kpi.alert span{color:inherit;opacity:.75}
+.kpi.alert b{color:var(--gold)}
+.needs{display:grid;gap:12px;margin-bottom:16px}
+.needs .box{border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.needs h3{font-size:17px;font-weight:700}
+.needs .line:last-child{border-bottom:0}
+.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table.g{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}
+.g th,.g td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+.g thead th{font-size:12px;font-weight:600;color:var(--soft);background:var(--tint);padding:8px}
+.g thead th b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px;color:var(--ink)}
+.g thead th.now b{color:var(--goldink)}
+.g tbody th{font-weight:600;font-size:14px;width:120px;color:var(--ink)}
+.g tbody th small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.g tr:last-child>*{border-bottom:0}.g tr>*:last-child{border-right:0}
+.gs{display:block;width:100%;text-align:left;border:1px solid var(--inv);border-radius:10px;padding:6px 8px;margin-bottom:4px;font-size:12px;line-height:1.3;background:var(--inv);color:var(--invink);min-height:44px}
+.gs b{display:block;font-size:13px;overflow-wrap:anywhere}
+.gs i{display:block;font-style:normal;font-weight:600}
+.gs.req{background:var(--bg);color:var(--ink);border:2px solid var(--gold)}
+.gs.op{background:var(--bg);color:var(--ink);border:1.5px dashed var(--gold)}
+.gs.cx{background:var(--tint);color:var(--soft);border-color:var(--line);text-decoration:line-through}
+.gs.done::after{content:"Hours in";display:block;color:var(--gold);font-weight:600}
+.gs.offd{background:var(--tint);color:var(--soft);border-color:var(--line);min-height:0;text-align:center;font-weight:600}
+.gadd{display:block;width:100%;min-height:32px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--soft);font-size:18px;line-height:1}
+.gadd:hover{border-color:var(--gold);color:var(--goldink)}
+.openrow th{color:var(--goldink)!important}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-left:6px}
+.key.k1{background:var(--inv)}.key.k2{border:2px solid var(--gold)}.key.k3{border:1.5px dashed var(--gold)}.key.k4{background:var(--tint);border:1px solid var(--line)}
+body.crew .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.next b,.money .big{font-weight:800}
 </style>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -212,6 +290,7 @@ en:{toT:'to',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','N
  msgH:'Messages from Damion',msgNone:'No messages yet. Damion posts news and changes here.',msgNew:'New',msgPin:'Pinned',msgReply:'Reply',msgReplyLab:'Your reply. Only Damion sees it.',msgSend:'Send reply',msgSent:'Reply sent. Only Damion sees it.',msgYou:'You',msgDamion:'Damion to you',msgAll:'Show all {n} messages',msgFew:'Show fewer',
  emailH:'Add your email',emailHint:'Damion now sends open shifts and messages by email. You need an email to claim open shifts.',emailLab:'Email',emailSave:'Save email',emailSaved:'Email saved',emailNow:'Emails go to {e}.',emailChange:'Change email',
  rs:{'Late cancel':'Late cancel','No show':'No show'},
+ locWait:'Checking your location…',locNo:'Crew Hub needs your location to clock in or out. Turn on Location for your browser, then try again.',farSaved:'Saved at {t}. You were {d} from the meet spot, so Damion checks these hours before they count.',unkSaved:'Saved at {t}. Damion checks these hours before they count.',askSent:'Sent to Damion. These hours count once he OKs them.',waitOk:'Waiting for Damion to check these hours',askWait:'You asked for {a} to {b}. Waiting for Damion.',phoneOther:'Clocking in works only on the phone you first used with your link. If this is your new phone, try once and Damion gets a request to OK it.',whyL:'What happened? (optional)',logHint2:'Forgot to clock in or out? Put the real times. Damion checks them before they count.',openSp1:'1 open shift you can claim',openSpN:'{n} open shifts you can claim',tToday:'Today',tSched:'Schedule',tOpen:'Open',tPay:'Pay',tMsgs:'Messages',clockIn1:'Clock in',clockOut1:'Clock out',clockedIn:'Clocked in at {t}',clockInOk:'Clocked in at {t}',clockOutOk:'Clocked out. {h} logged.',noShift:'No shifts coming up yet. Check the Open tab for spots you can claim.',thisWk2:'This week',meet:'Meet',gasL:'Gas',contact:'Contact',details:'See details',newMsgs:'{n} new message from Damion',newMsgsN:'{n} new messages from Damion',offH:'Days off',offAsk:'Ask for a day off',offDay:'Day',offWhy:'Reason (you can leave it blank)',offSend:'Send to Damion',offSent:'Sent. Damion will answer here.',offSt_new:'Waiting for Damion',offSt_ok:'Approved',offSt_no:'Damion said no',offHint:'Damion answers here. Once he OKs it, you will not get shifts or spots that day.',offMine:'Your days off: {d}',
  err:{'You can log hours on the day of the shift or after.':'You can log hours on the day of the shift or after.'}},
 es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],day:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],to:'al',hr:'hora',hrs:'horas',
  hi:'Hola {n}',exp:'Pago esperado esta semana',earn:'Ganado con horas registradas',sched:'{h} programadas',logged:'{h} registradas',paid:'Pagado {a} esta semana',
@@ -238,7 +317,8 @@ es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','no
  msgH:'Mensajes de Damion',msgNone:'Todavía no hay mensajes. Damion pone aquí noticias y cambios.',msgNew:'Nuevo',msgPin:'Fijado',msgReply:'Responder',msgReplyLab:'Tu respuesta. Solo Damion la ve.',msgSend:'Enviar respuesta',msgSent:'Respuesta enviada. Solo Damion la ve.',msgYou:'Tú',msgDamion:'Damion para ti',msgAll:'Ver los {n} mensajes',msgFew:'Ver menos',
  emailH:'Agrega tu correo',emailHint:'Damion ahora manda turnos abiertos y mensajes por correo. Necesitas un correo para tomar turnos abiertos.',emailLab:'Correo',emailSave:'Guardar correo',emailSaved:'Correo guardado',emailNow:'Los correos llegan a {e}.',emailChange:'Cambiar correo',
  rs:{'Late cancel':'Cancelación tarde','No show':'No llegó'},
- err:{'You can log hours on the day of the shift or after.':'Puedes registrar horas el día del turno o después.','This shift is already paid. Ask Damion to fix it.':'Este turno ya está pagado. Pídele a Damion que lo corrija.','Could not reach the schedule. Check your signal and try again.':'No pudimos conectar con el horario. Revisa tu señal e inténtalo de nuevo.',
+ locWait:'Revisando tu ubicación…',locNo:'Crew Hub necesita tu ubicación para marcar entrada o salida. Activa la ubicación del navegador y vuelve a intentar.',farSaved:'Guardado a las {t}. Estabas a {d} del punto de encuentro, así que Damion revisa estas horas antes de contarlas.',unkSaved:'Guardado a las {t}. Damion revisa estas horas antes de contarlas.',askSent:'Enviado a Damion. Estas horas cuentan cuando él las apruebe.',waitOk:'Esperando que Damion revise estas horas',askWait:'Pediste {a} a {b}. Esperando a Damion.',phoneOther:'Marcar entrada solo funciona en el teléfono que usaste primero con tu enlace. Si es tu teléfono nuevo, inténtalo una vez y Damion recibe una solicitud para aprobarlo.',whyL:'¿Qué pasó? (opcional)',logHint2:'¿Se te olvidó marcar? Pon las horas reales. Damion las revisa antes de contarlas.',openSp1:'1 turno abierto que puedes tomar',openSpN:'{n} turnos abiertos que puedes tomar',tToday:'Hoy',tSched:'Horario',tOpen:'Abiertos',tPay:'Pago',tMsgs:'Mensajes',clockIn1:'Marcar entrada',clockOut1:'Marcar salida',clockedIn:'Entrada a las {t}',clockInOk:'Entrada a las {t}',clockOutOk:'Salida marcada. {h} registradas.',noShift:'Todavía no tienes turnos. Revisa Abiertos para ver turnos que puedes tomar.',thisWk2:'Esta semana',meet:'Llegar a',gasL:'Gasolina',contact:'Contacto',details:'Ver detalles',newMsgs:'{n} mensaje nuevo de Damion',newMsgsN:'{n} mensajes nuevos de Damion',offH:'Días libres',offAsk:'Pedir un día libre',offDay:'Día',offWhy:'Motivo (puedes dejarlo en blanco)',offSend:'Enviar a Damion',offSent:'Enviado. Damion te responde aquí.',offSt_new:'Esperando a Damion',offSt_ok:'Aprobado',offSt_no:'Damion dijo que no',offHint:'Damion responde aquí. Cuando lo apruebe, no te tocan turnos ese día.',offMine:'Tus días libres: {d}',
+ err:{'Pick a day.':'Elige un día.','Pick today or a later day.':'Elige hoy o un día después.','You already have that day off.':'Ya tienes ese día libre.','You already asked for that day.':'Ya pediste ese día.','Clock in first.':'Marca tu entrada primero.','You already clocked in.':'Ya marcaste tu entrada.','You already clocked out.':'Ya marcaste tu salida.','You can clock in on the day of the shift.':'Puedes marcar entrada el día del turno.','Use Log my hours for this shift.':'Usa Registrar mis horas para este turno.','You can log hours on the day of the shift or after.':'Puedes registrar horas el día del turno o después.','This shift is already paid. Ask Damion to fix it.':'Este turno ya está pagado. Pídele a Damion que lo corrija.','Could not reach the schedule. Check your signal and try again.':'No pudimos conectar con el horario. Revisa tu señal e inténtalo de nuevo.',
   'This week is already paid. Ask Damion to fix it.':'Esta semana ya está pagada. Pídele a Damion que lo corrija.',
   'The clock in and clock out start and end are the same time.':'La entrada y la salida son la misma hora.',
   'That is over 16 hours. Check AM and PM.':'Son más de 16 horas. Revisa AM y PM.',
@@ -273,7 +353,7 @@ let msgDraft={},msgOpen=null,msgAll=false,replyTo={},seenBase=null,emailEdit=fal
 let denyId=null,denySeen={},confSeen={};
 const DENY_PICKS=['That spot is already filled','I need a driver for this one','You have enough shifts this week','This job needs more experience','The job changed or was canceled'];
 let openPart=null,editPrep=null,photos={},pendingPic={},noteDraft={},fbKind='shift',fbJobs=[],newJob=null,newJobForm=false,showOld=false,fbReply=null;
-let tab='week',week=monday(new Date()),openLog=null,openClaim=null,editId=null,editCrew=null,busy=false,dirty=false,loadedAt=0,picks=[],last={};
+let ctab='today',tab='grid',week=monday(new Date()),openLog=null,openClaim=null,editId=null,editCrew=null,busy=false,dirty=false,loadedAt=0,picks=[],last={};
 // Houston clock time in minutes, the same way the server counts it.
 const dn=s=>{const[a,b,c]=s.split('-').map(Number);return Math.round(Date.UTC(a,b-1,c)/864e5)};
 const atM=(d,t)=>dn(d)*1440+mins(t||'00:00');
@@ -289,7 +369,9 @@ const toast=(m,ms)=>{const t=document.getElementById('toast');t.textContent=m;t.
 const W=id=>db.workers.find(w=>w.id===id);
 const inWeek=(s,start)=>{const a=ymd(start),b=ymd(addDays(start,6));return s.date>=a&&s.date<=b};
 const live=s=>!!s.wid&&!s.status;
-const isLogged=s=>!!(s.inAt&&s.outAt);
+const isLogged=s=>!!(s.inAt&&s.outAt&&s.chk!=='check');
+const askOf=s=>{const a=String(s.ask||'').split('|');const t=a[0].split('-');return t[1]?{a:t[0],b:t[1],at:a[1]||'',why:a.slice(2).join('|')}:null};
+const miles=m=>m==null||m===''?'':(m<160?Math.round(m*3.28)+' ft':(Math.round(m/160.9)/10)+' mi');
 const wkKey=(wid,date)=>wid+'|'+ymd(monday(parse(date)));
 
 
@@ -330,9 +412,9 @@ function joinView(){
 }
 function take(d){
   role=d.role;today=d.today||today;url=window.CREW_PAGE||d.url||url;loadedAt=Date.now();dirty=false;nowBase=stampM(d.now)||atM(today,'00:00');
-  db.workers=d.crew.map(c=>({id:c.id,name:c.name,pay:c.pay,rate:+c.rate||0,code:c.code,active:c.active!=='no',gas:c.gas==='no'?'no':'',driver:c.driver==='yes'?'yes':'',email:c.email||'',off:c.off||''}));
-  db.shifts=d.shifts.map(s=>({id:s.id,wid:s.crewId||'',date:s.date,event:s.event,place:s.place,start:s.start,end:s.end,note:s.note,inAt:s.in,outAt:s.out,status:s.status||'',loggedAt:s.loggedAt||'',gas:s.gas||'',postedAt:s.postedAt||'',claimedAt:s.claimedAt||'',sq:s.sq||'',dropped:s.dropped||'',badge:s.badge||'',driver:s.driver||'',mailed:s.mailed||'',confirmed:s.confirmed||'',seenConf:s.seenConf||''}));
-  db.prep=d.prep||[];applyTicks();db.notes=d.notes||[];db.fb=d.feedback||[];db.msgs=d.msgs||[];db.mail=d.mail||{};db.declines=(d.declines||[]).filter(x=>!denySeen[x.id]);db.leads={};(d.leads||[]).forEach(l=>db.leads[l.job]=l);
+  db.workers=d.crew.map(c=>({id:c.id,name:c.name,pay:c.pay,rate:+c.rate||0,code:c.code,active:c.active!=='no',gas:c.gas==='no'?'no':'',driver:c.driver==='yes'?'yes':'',email:c.email||'',off:c.off||'',phone:c.phone||'',devN:+c.devN||0,newDev:c.newDev||''}));
+  db.shifts=d.shifts.map(s=>({id:s.id,wid:s.crewId||'',date:s.date,event:s.event,place:s.place,start:s.start,end:s.end,note:s.note,inAt:s.in,outAt:s.out,status:s.status||'',loggedAt:s.loggedAt||'',gas:s.gas||'',postedAt:s.postedAt||'',claimedAt:s.claimedAt||'',sq:s.sq||'',dropped:s.dropped||'',badge:s.badge||'',driver:s.driver||'',mailed:s.mailed||'',confirmed:s.confirmed||'',seenConf:s.seenConf||'',chk:s.chk||'',ask:s.ask||'',pin:s.pin||'',pout:s.pout||''}));
+  db.offAsks=d.offAsks||[];db.prep=d.prep||[];applyTicks();db.notes=d.notes||[];db.fb=d.feedback||[];db.msgs=d.msgs||[];db.mail=d.mail||{};db.declines=(d.declines||[]).filter(x=>!denySeen[x.id]);db.leads={};(d.leads||[]).forEach(l=>db.leads[l.job]=l);
   if(seenBase==null){try{seenBase=localStorage.getItem(seenKey(d))||''}catch(e){seenBase=''}}
   db.fast=d.fast||[];db.fastBy={};db.fast.forEach(f=>db.fastBy[f.id]=f);
   db.strikes=d.strikes||[];db.signups=d.signups||[];db.board=d.board||{};db.standing={};(d.standing||[]).forEach(x=>db.standing[x.id]=x);
@@ -392,7 +474,10 @@ function load(quiet){
   return call('load',TOK).then(d=>got(d,quiet)).catch(e=>{if(!quiet)app.innerHTML='<div class="empty">'+esc(errText(e))+'</div>'});
 }
 // Start (or restart) the page for one link. The preview uses this to switch people.
-function start(tok){TOK={k:tok.k||'',c:tok.c||'',j:tok.j?1:0};if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;sent='';if(TOK.j&&!TOK.k&&!TOK.c){role='join';view='join';if(window.onCrewHubData)window.onCrewHubData({});joinView();return Promise.resolve()}tab='week';week=monday(parse(today));openLog=openClaim=editId=editCrew=null;picks=[];fresh=null;
+function devId(){try{let d=localStorage.getItem('tcc-dev');if(!/^[A-Za-z0-9]{24}$/.test(d||'')){const a=new Uint8Array(24),abc='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';(window.crypto||window.msCrypto).getRandomValues(a);d=[...a].map(x=>abc[x%abc.length]).join('');localStorage.setItem('tcc-dev',d)}return d}catch(e){return ''}}
+function getLoc(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error(L('locNo')));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),()=>rej(new Error(L('locNo'))),{enableHighAccuracy:true,timeout:20000,maximumAge:0})})}
+function punchChips(s){let h='';[['In',s.pin],['Out',s.pout]].forEach(([k,x])=>{if(!x||typeof x!=='object')return;const cls=x.g==='near'?'ok':'due';h+='<span class="chip '+cls+'">'+k+' '+t12(x.t)+': '+(x.g==='near'?'at the meet spot':x.g==='far'?miles(x.d)+' from the meet spot':'meet spot not on the map')+'</span>'});return h}
+function start(tok){TOK={k:tok.k||'',c:tok.c||'',j:tok.j?1:0};if(TOK.c)TOK.d=devId();if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;sent='';if(TOK.j&&!TOK.k&&!TOK.c){role='join';view='join';if(window.onCrewHubData)window.onCrewHubData({});joinView();return Promise.resolve()}tab='grid';ctab='today';week=monday(parse(today));openLog=openClaim=editId=editCrew=null;picks=[];fresh=null;
   const c=readCache();
   if(!c){app.innerHTML='<div class="empty">Loading your schedule</div>';return load()}
   // Show the saved numbers now, with the clock moved on to the real time, then load the live ones.
@@ -424,7 +509,7 @@ app.addEventListener('input',()=>{dirty=true});
 function pay(w,all){
   const list=all.filter(s=>live(s)&&!db.fastBy[s.id]);
   const sched=list.reduce((t,s)=>t+hrs(s.start,s.end),0);
-  const logged=list.reduce((t,s)=>t+hrs(s.inAt,s.outAt),0);
+  const logged=list.filter(isLogged).reduce((t,s)=>t+hrs(s.inAt,s.outAt),0);
   if(w.pay==='flat'){const any=list.length>0;return{sched,logged,exp:any?w.rate:0,earn:any&&list.some(isLogged)?w.rate:0,missing:list.filter(s=>s.date<=today&&!isLogged(s)).length}}
   return{sched,logged,exp:sched*w.rate,earn:logged*w.rate,missing:list.filter(s=>s.date<=today&&!isLogged(s)).length};
 }
@@ -447,9 +532,12 @@ function shiftCard(s,forCrew){
     if(!forCrew&&Math.abs(lh-h)>1)status+='<span class="chip due">'+(lh>h?'Over':'Under')+' schedule by '+hfmt(Math.abs(Math.round((lh-h)*100)/100))+'</span>';
     if(!forCrew&&/ crew$/.test(s.loggedAt))status+='<span class="chip">Logged by crew</span>';
   }
+  else if(s.inAt&&s.outAt&&s.chk==='check')status='<span class="chip due">'+(forCrew?esc(L('waitOk')):'Hours wait for your OK')+'</span>';
   else if(s.date<=today)status='<span class="chip due">'+(forCrew?L('notLogged'):'Hours not logged yet')+'</span>';
   else status='<span class="chip">'+(forCrew?L('upcoming'):'Upcoming')+'</span>';
   status+=gasChip(s);
+  {const q=askOf(s);if(q)status+='<span class="chip due">'+(forCrew?esc(L('askWait',{a:t12(q.a),b:t12(q.b)})):'Asked for '+t12(q.a)+' to '+t12(q.b)+', waits for your OK')+'</span>'}
+  if(!forCrew&&(s.pin||s.pout))status+=punchChips(s);
   if(fp)status+=fastChip(fp,forCrew);
   if(!forCrew&&s.claimedAt&&!s.status)status+=s.sq==='yes'?'<span class="chip ok">In Square</span>':'<span class="chip due">Board shift, not in Square yet</span>';
   if(!forCrew&&!cx){const ld=db.leads[jk(s.date,s.event)];if(ld)status+='<span class="chip'+(ld.phone?'':' due')+'">Contact: '+esc(ld.name)+(ld.phone?'':', no number')+'</span>'}
@@ -475,7 +563,7 @@ function shiftCard(s,forCrew){
   let form=denyH;
   if(openLog===s.id){
     const id=esc(s.id);
-    form='<form class="log" data-id="'+id+'"><p class="hint full">'+(forCrew?L('logHint'):'Enter the times they really started and finished.')+'</p><div><label for="in-'+id+'">'+L('clockIn')+'</label><input type="time" id="in-'+id+'" value="'+esc(s.inAt||s.start)+'" required></div><div><label for="out-'+id+'">'+L('clockOut')+'</label><input type="time" id="out-'+id+'" value="'+esc(s.outAt||s.end)+'" required></div><div class="row full" style="margin:0"><button class="btn" type="submit">'+L('save')+'</button><button class="btn ghost" type="button" data-act="closelog">'+L('cancel')+'</button>'+(!forCrew&&logged?'<button class="btn ghost" type="button" data-act="clearhours" data-id="'+id+'">Clear hours</button>':'')+'</div></form>';
+    form='<form class="log" data-id="'+id+'"><p class="hint full">'+(forCrew?L('logHint2'):'Enter the times they really started and finished.')+'</p><div><label for="in-'+id+'">'+L('clockIn')+'</label><input type="time" id="in-'+id+'" value="'+esc(s.inAt||s.start)+'" required></div><div><label for="out-'+id+'">'+L('clockOut')+'</label><input type="time" id="out-'+id+'" value="'+esc(s.outAt||s.end)+'" required></div>'+(forCrew?'<div class="full"><label for="why-'+id+'">'+esc(L('whyL'))+'</label><input type="text" id="why-'+id+'" maxlength="120"></div>':'')+'<div class="row full" style="margin:0"><button class="btn" type="submit">'+L('save')+'</button><button class="btn ghost" type="button" data-act="closelog">'+L('cancel')+'</button>'+(!forCrew&&logged?'<button class="btn ghost" type="button" data-act="clearhours" data-id="'+id+'">Clear hours</button>':'')+'</div></form>';
   }
   if(forCrew&&s.wid&&s.wid===view&&!s.status){const ld=db.leads[jk(s.date,s.event)];if(ld)form+=pocBox(ld)}
   const timeLine=forCrew?L('arrive',{a:t12(s.start),b:t12(s.end)})+' · '+hfmt(h):esc(w.name)+' · '+t12(s.start)+' to '+t12(s.end)+' · '+hfmt(h);
@@ -488,22 +576,75 @@ function byDay(list,forCrew){
   for(const s of list){if(s.date!==lastD){out+='<div class="day">'+dayName(s.date)+(s.date===today?' · '+L('today'):'')+'</div>';lastD=s.date}out+=shiftCard(s,forCrew)}
   return out;
 }
+const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',open:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',pay:'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/>',msgs:'<path d="M4 5h16v11H8l-4 4z"/>'};
+const offList=w=>String((w&&w.off)||'').split(/[\s,]+/).filter(Boolean);
+function heroCard(s){
+  const today1=s.date===today,gas=+s.gas>0;
+  let h='<div class="hero"><div class="lbl">'+(today1?L('today').replace(/^./,c=>c.toUpperCase()):esc(L('next')))+'</div><h2>'+esc(s.event)+'</h2><div class="when">'+(today1?'':esc(dayName(s.date))+' · ')+t12(s.start)+' '+L('toT')+' '+t12(s.end)+'</div>';
+  const rows=[];
+  if(s.place)rows.push([L('meet'),esc(s.place)]);
+  if(gas)rows.push([L('gasL'),'<span class="gold">'+esc(L('gas',{a:'$'+(+s.gas)}))+'</span>']);
+  if(s.note)rows.push(['',esc(s.note)]);
+  if(rows.length)h+='<ul class="rows">'+rows.map(r=>'<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>').join('')+'</ul>';
+  let acts='';
+  if(s.place&&!/^the event$/i.test(s.place.trim()))acts+='<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(s.place)+'" target="_blank" rel="noopener">'+L('where')+'</a>';
+  const paid=!!db.paid[wkKey(s.wid,s.date)]||!!(db.fastBy[s.id]&&db.fastBy[s.id].state==='paid');
+  if(live(s)&&today1&&!s.inAt&&!paid)acts+='<button class="btn solid" type="button" data-act="clock" data-k="in" data-id="'+esc(s.id)+'">'+L('clockIn1')+'</button>';
+  else if(live(s)&&s.inAt&&!s.outAt&&!paid&&s.date>=ymd(addDays(parse(today),-1)))acts+='<button class="btn solid" type="button" data-act="clock" data-k="out" data-id="'+esc(s.id)+'">'+L('clockOut1')+'</button>';
+  else acts+='<button class="btn" type="button" data-act="goto" data-d="'+esc(s.date)+'" data-id="'+esc(s.id)+'">'+L('details')+'</button>';
+  h+='<div class="acts">'+acts+'</div>';
+  if(s.inAt&&!s.outAt)h+='<p class="clocked">'+esc(L('clockedIn',{t:t12(s.inAt)}))+'</p>';
+  return h+'</div>';
+}
+function weekStrip(mine,w){
+  const st=monday(parse(today)),off=offList(w);let h='<div class="sec2">'+esc(L('thisWk2'))+'</div><div class="strip">';
+  for(let i=0;i<7;i++){const d=ymd(addDays(st,i)),dd=addDays(st,i),on=mine.some(s=>s.date===d&&live(s)),o=off.includes(d);
+    h+='<button type="button" class="'+(on?'on':'')+(o?' off':'')+(d===today?' now':'')+'" data-act="goday" data-d="'+d+'">'+esc(L('day')[dd.getDay()].slice(0,3))+'<b>'+dd.getDate()+'</b></button>'}
+  return h+'</div>';
+}
+function offBox(w){
+  const mine=(db.offAsks||[]).filter(a=>a.crewId===w.id).sort((a,b)=>a.date.localeCompare(b.date)),off=offList(w).filter(d=>d>=today);
+  let h='<h2 class="sec">'+esc(L('offH'))+'</h2>';
+  if(off.length)h+='<p class="hint">'+esc(L('offMine',{d:off.map(dayName).join(', ')}))+'</p>';
+  h+=mine.filter(a=>a.date>=today&&!(a.status==='ok'&&off.includes(a.date))).map(a=>'<div class="line"><b>'+esc(dayName(a.date))+'</b><span class="chip'+(a.status==='ok'?' ok':a.status==='no'?' bad':' due')+'">'+esc(L('offSt_'+a.status)||a.status)+'</span>'+(a.why?'<span class="hint">'+esc(a.why)+'</span>':'')+'</div>').join('');
+  h+='<form class="form" id="offform"><h3 class="full">'+esc(L('offAsk'))+'</h3><div><label for="off-d">'+esc(L('offDay'))+'</label><input type="date" id="off-d" data-keep required min="'+today+'" value="'+esc(kv('off-d',''))+'"></div><div class="full"><label for="off-w">'+esc(L('offWhy'))+'</label><input id="off-w" data-keep maxlength="200" value="'+esc(kv('off-w',''))+'"></div><p class="hint full">'+esc(L('offHint'))+'</p><div class="row full" style="margin:0"><button class="btn gold" type="submit">'+esc(L('offSend'))+'</button></div></form>';
+  return h;
+}
 function crewView(){
   const w=W(view),mine=db.shifts.filter(s=>s.wid===w.id),list=mine.filter(s=>inWeek(s,week)),p=pay(w,list),pd=db.paid[w.id+'|'+ymd(week)];
   const rateLine=w.pay==='flat'?L('rateF',{r:money(w.rate)}):L('rateH',{r:money(w.rate)});
-  const next=mine.filter(s=>live(s)&&s.date>=today).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];
-  const todo=mine.filter(s=>live(s)&&s.date<=today&&!isLogged(s)&&!db.paid[wkKey(s.wid,s.date)]&&!(db.fastBy[s.id]&&db.fastBy[s.id].state==='paid')).sort((a,b)=>a.date.localeCompare(b.date));
-  let h='<div class="langs" role="group" aria-label="Language"><button type="button" data-act="lang" data-l="en" aria-pressed="'+(lang==='en')+'">English</button><button type="button" data-act="lang" data-l="es" aria-pressed="'+(lang==='es')+'">Español</button></div>';
-  h+='<p class="hello">'+esc(L('hi',{n:w.name}))+'</p>';
-  if(todo.length)h+='<button type="button" class="alert" data-act="goto" data-d="'+esc(todo[0].date)+'" data-id="'+esc(todo[0].id)+'">'+(todo.length===1?L('toLog1'):L('toLogN',{n:todo.length}))+'</button>';
-  if(next)h+='<button type="button" class="next" data-act="goto" data-d="'+esc(next.date)+'" data-id="'+esc(next.id)+'"><span class="lab">'+L('next')+'</span><b>'+esc(next.event)+'</b><span>'+(next.date===today?L('today').replace(/^./,c=>c.toUpperCase()):dayName(next.date))+' · '+t12(next.start)+' '+L('toT')+' '+t12(next.end)+'</span>'+(next.place?'<span>'+esc(next.place)+'</span>':'')+'</button>';
-  if(next&&!next.status){const ld=db.leads[jk(next.date,next.event)];if(ld)h+=pocBox(ld)}
-  h+=emailBox(w)+confBox(mine)+denyBox()+msgBox(w);
-  h+=nav()+'<div class="money"><div><div class="lab">'+L('exp')+'</div><div class="big">'+money(p.exp)+'</div><div class="sub">'+L('sched',{h:hfmt(p.sched)})+'</div></div><div><div class="lab">'+L('earn')+'</div><div class="big">'+money(p.earn)+'</div><div class="sub">'+L('logged',{h:hfmt(p.logged)})+'</div></div>'+(pd?'<div class="paid">'+L('paid',{a:pd.amount!=null?money(pd.amount):''}).replace('  ',' ')+'</div>':'')+'</div>';
-  h+='<p class="hint">'+rateLine+'. '+L('weekHint')+(list.some(s=>db.fastBy[s.id])?' '+L('fastNote'):'')+'</p>'+byDay(list,true);
-  h+=boardBox();
-  h+=fbBox();
-  h+='<p class="hint">'+L('home')+(w.email&&!emailEdit?' '+esc(L('emailNow',{e:w.email}))+' <button class="linkbtn" type="button" data-act="emailedit">'+L('emailChange')+'</button>':'')+'</p>';
+  const next=mine.filter(s=>live(s)&&(s.date>=today||(s.inAt&&!s.outAt&&s.date>=ymd(addDays(parse(today),-1))))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];
+  const todo=mine.filter(s=>live(s)&&s.date<=today&&!isLogged(s)&&!(s.inAt&&s.date===today)&&!db.paid[wkKey(s.wid,s.date)]&&!(db.fastBy[s.id]&&db.fastBy[s.id].state==='paid')).sort((a,b)=>a.date.localeCompare(b.date));
+  const openN=db.shifts.filter(s=>isOpen(s)&&startM(s)>nowM()).length;
+  const newN=postsSorted().filter(isNewMsg).length+db.msgs.filter(m=>m.kind==='reply'&&m.fromId==='owner'&&isNewMsg(m)).length;
+  let h='<div class="phead"><p class="hello">'+esc(L('hi',{n:w.name}))+'</p><div class="langs" role="group" aria-label="Language"><button type="button" data-act="lang" data-l="en" aria-pressed="'+(lang==='en')+'">EN</button><button type="button" data-act="lang" data-l="es" aria-pressed="'+(lang==='es')+'">ES</button></div></div>';
+  if(ctab==='today'){
+    h+=emailBox(w)+confBox(mine)+denyBox();
+    if(w.phone==='other')h+='<p class="hint">'+esc(L('phoneOther'))+'</p>';
+    if(todo.length)h+='<button type="button" class="alert" data-act="goto" data-d="'+esc(todo[0].date)+'" data-id="'+esc(todo[0].id)+'">'+(todo.length===1?L('toLog1'):L('toLogN',{n:todo.length}))+'</button>';
+    if(newN)h+='<button type="button" class="alert" data-act="ctab" data-t="msgs">'+esc(L(newN===1?'newMsgs':'newMsgsN',{n:newN}))+'</button>';
+    if(openN&&!(db.board||{}).back)h+='<button type="button" class="alert" data-act="ctab" data-t="open">'+esc(L(openN===1?'openSp1':'openSpN',{n:openN}))+'</button>';
+    if(next){h+=heroCard(next);const ld=db.leads[jk(next.date,next.event)];if(ld&&!next.status)h+=pocBox(ld);h+=jobBox(next.date,next.event,true)}
+    else h+='<div class="empty">'+L('noShift')+'</div>';
+    h+=weekStrip(mine,w);
+    const later=mine.filter(s=>live(s)&&s.date>=today&&(!next||s.id!==next.id)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,3);
+    if(later.length)h+='<div class="sec2">'+esc(L('tSched'))+'</div>'+later.map(s=>'<button type="button" class="mini" data-act="goto" data-d="'+esc(s.date)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.event)+'</b><span>'+esc(dayName(s.date))+' · '+t12(s.start)+' '+L('toT')+' '+t12(s.end)+'</span></button>').join('');
+  }else if(ctab==='sched'){
+    h+=nav()+byDay(list,true)+offBox(w);
+  }else if(ctab==='open'){
+    h+=(w.email?'':emailBox(w))+boardBox();
+  }else if(ctab==='pay'){
+    h+=nav()+'<div class="money"><div><div class="lab">'+L('exp')+'</div><div class="big">'+money(p.exp)+'</div><div class="sub">'+L('sched',{h:hfmt(p.sched)})+'</div></div><div><div class="lab">'+L('earn')+'</div><div class="big">'+money(p.earn)+'</div><div class="sub">'+L('logged',{h:hfmt(p.logged)})+'</div></div>'+(pd?'<div class="paid">'+L('paid',{a:pd.amount!=null?money(pd.amount):''}).replace('  ',' ')+'</div>':'')+'</div>';
+    h+='<p class="hint">'+rateLine+'. '+L('weekHint')+(list.some(s=>db.fastBy[s.id])?' '+L('fastNote'):'')+'</p>';
+    const fl=(db.fast||[]).filter(f=>f.crewId===w.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+    if(fl.length)h+=fl.map(f=>{const s=db.shifts.find(x=>x.id===f.id);return '<div class="line"><b>'+esc(f.event||(s?s.event:''))+'</b><span class="hint">'+esc(dayName(f.date))+'</span>'+fastChip(f,true)+'</div>'}).join('');
+  }else{
+    h+=msgBox(w)+fbBox();
+    h+='<p class="hint">'+L('home')+(w.email&&!emailEdit?' '+esc(L('emailNow',{e:w.email}))+' <button class="linkbtn" type="button" data-act="emailedit">'+L('emailChange')+'</button>':'')+'</p>';
+  }
+  const tabs=[['today',L('tToday'),0],['sched',L('tSched'),0],['open',L('tOpen'),openN],['pay',L('tPay'),0],['msgs',L('tMsgs'),newN]];
+  h+='<nav class="btabs" role="tablist" aria-label="Sections">'+tabs.map(t=>'<button type="button" role="tab" data-act="ctab" data-t="'+t[0]+'" aria-selected="'+(ctab===t[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg><span>'+esc(t[1])+'</span>'+(t[2]?'<i class="badge">'+t[2]+'</i>':'')+'</button>').join('')+'</nav>';
+  document.body.classList.add('crew');
   app.innerHTML=h;
 }
 // Point of contact (Dec 13): one per event. Crew see the name and number on their shift once he OKs them.
@@ -769,7 +910,7 @@ function crewTab(){
   const active=db.workers.filter(w=>w.active),gone=db.workers.filter(w=>!w.active);
   const c=editCrew?W(editCrew):null;
   let h='<form class="form" id="crewform"><h3>'+(c?'Edit '+esc(c.name):'Add crew')+'</h3><div><label for="c-n">Name</label><input id="c-n" required maxlength="40" placeholder="First name" value="'+esc(c?c.name:'')+'"></div><div><span class="lab">Pay</span>'+pickBtns('c-t',[['hourly','Hourly'],['flat','Flat per week']],[c?c.pay:'hourly'],false)+'</div><div><span class="lab">Gas pay on far jobs</span>'+pickBtns('c-g',[['','Yes'],['no','No']],[c?c.gas:''],false)+'</div><div><span class="lab">Can take driver shifts</span>'+pickBtns('c-dr',[['yes','Yes'],['','No']],[c?c.driver:''],false)+'</div><div><label for="c-r">Rate in dollars</label><input id="c-r" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="16" value="'+(c?esc(c.rate):'')+'"></div><div class="full"><label for="c-e">Email</label><input id="c-e" type="email" inputmode="email" maxlength="80" placeholder="name@gmail.com" value="'+(c?esc(c.email):'')+'"><p class="hint">Shift alerts and your messages go here. Leave it blank and they are asked for it when they open their link.</p></div>'+'<div class="full"><label for="c-off">Days off</label><input id="c-off" maxlength="400" placeholder="2026-12-18 2026-12-28" value="'+(c?esc(c.off):'')+'"><p class="hint">Dates they cannot work, with a space between them. Open spots on those days are hidden from them and they cannot claim them.</p></div>'+'<p class="hint full">Flat per week counts once for any week they have at least one shift, so add a shift for each week they work.</p>'+(c?'<p class="hint full">A new rate changes the numbers for every week you have not marked paid. Paid weeks keep the amount you paid.</p>':'')+'<div class="row full"><button class="btn" type="submit">'+(c?'Save changes':'Add')+'</button>'+(c?'<button class="btn ghost" type="button" data-act="canceledcrew">Cancel</button>':'')+'</div></form>';
-  h+=active.map(w=>'<div class="shift"><div class="person"><div><h3>'+esc(w.name)+'</h3><div class="meta">'+(w.pay==='flat'?'Flat '+money(w.rate)+' a week':money(w.rate)+' an hour')+(w.gas==='no'?' · no gas pay':'')+(w.driver==='yes'?' · driver':'')+'</div>'+(w.off?'<div class="meta">Off: '+esc(w.off.split(' ').map(x=>dayName(x)).join(', '))+'</div>':'')+'<div class="meta">'+(w.email?esc(w.email):'<span class="chip due">No email yet</span>')+'</div><div class="meta">Personal code <span class="code">'+esc(w.code)+'</span></div></div></div><div class="row"><button class="btn small gold" type="button" data-act="copy" data-id="'+esc(w.id)+'">Copy their link</button>'+(url&&!PREVIEW?'<a class="btn small ghost" href="'+esc(smsLink(w,'link'))+'">Text their link</a>':'<button class="btn small ghost" type="button" data-act="preview">Text their link</button>')+'<button class="btn small ghost" type="button" data-act="editcrew" data-id="'+esc(w.id)+'">Edit</button><button class="btn small ghost" type="button" data-act="newcode" data-id="'+esc(w.id)+'">New link</button><button class="btn small ghost" type="button" data-act="rmw" data-id="'+esc(w.id)+'">Remove</button></div><div id="link-'+esc(w.id)+'"></div></div>').join('')||'<div class="empty">No crew yet. Add your first person above.</div>';
+  h+=active.map(w=>'<div class="shift"><div class="person"><div><h3>'+esc(w.name)+'</h3><div class="meta">'+(w.pay==='flat'?'Flat '+money(w.rate)+' a week':money(w.rate)+' an hour')+(w.gas==='no'?' · no gas pay':'')+(w.driver==='yes'?' · driver':'')+'</div>'+(w.off?'<div class="meta">Off: '+esc(w.off.split(' ').map(x=>dayName(x)).join(', '))+'</div>':'')+'<div class="meta">'+(w.email?esc(w.email):'<span class="chip due">No email yet</span>')+'</div><div class="meta">Personal code <span class="code">'+esc(w.code)+'</span></div><div class="meta">'+(w.devN?'Clock in locked to '+w.devN+' phone'+(w.devN>1?'s':''):'Clock in locks to the first phone they use')+'</div></div></div><div class="row"><button class="btn small gold" type="button" data-act="copy" data-id="'+esc(w.id)+'">Copy their link</button>'+(url&&!PREVIEW?'<a class="btn small ghost" href="'+esc(smsLink(w,'link'))+'">Text their link</a>':'<button class="btn small ghost" type="button" data-act="preview">Text their link</button>')+'<button class="btn small ghost" type="button" data-act="editcrew" data-id="'+esc(w.id)+'">Edit</button><button class="btn small ghost" type="button" data-act="newcode" data-id="'+esc(w.id)+'">New link</button>'+(w.devN?'<button class="btn small ghost" type="button" data-act="okphone" data-reset="1" data-id="'+esc(w.id)+'">Reset phone lock</button>':'')+'<button class="btn small ghost" type="button" data-act="rmw" data-id="'+esc(w.id)+'">Remove</button></div><div id="link-'+esc(w.id)+'"></div></div>').join('')||'<div class="empty">No crew yet. Add your first person above.</div>';
   if(gone.length)h+='<div class="day">Removed</div>'+gone.map(w=>'<div class="shift off"><div class="person"><div><h3>'+esc(w.name)+'</h3><div class="meta">Link turned off. Past shifts are kept.</div></div><div class="row" style="margin:0"><button class="btn small ghost" type="button" data-act="rmw" data-id="'+esc(w.id)+'">Bring back</button></div></div></div>').join('');
   h+='<p class="hint">Each person gets their own private link. It only opens their shifts and pay, nobody else’s. If someone loses their link, copy it again. If it got passed around, tap New link and their old one stops working. Remove someone and their link stops working, and their past shifts stay in your records.</p>';
   h+='<p class="hint">Someone helping you with the schedule can use your owner link from the Settings tab of the Sheet. It shows everyone’s pay, so share it only with someone you trust.</p>';
@@ -814,16 +955,47 @@ function joinTab(){
   h+='<p class="hint">Pass keeps their sign-up here and sends them nothing. If the same phone number signs up again while waiting, it updates their sign-up instead of adding a second one.</p>';
   return h;
 }
+// Owner week grid (new look): people down the side, days across. Tap a shift to edit it, tap + to add one.
+function gridTab(){
+  const days=[...Array(7)].map((_,i)=>ymd(addDays(week,i)));
+  const wk=db.shifts.filter(s=>inWeek(s,week));
+  const todayN=new Set(db.shifts.filter(s=>s.date===today&&live(s)).map(s=>s.wid)).size;
+  const openW=wk.filter(s=>isOpen(s)&&startM(s)>nowM()).length,waits=db.shifts.filter(s=>s.status==='requested'),asks=(db.offAsks||[]).filter(a=>a.status==='new'&&a.date>=today);
+  let h='<div class="kpis"><div class="kpi"><span>Working today</span><b>'+todayN+'</b></div><div class="kpi'+(openW?' alert':'')+'"><span>Open spots this week</span><b>'+openW+'</b></div><div class="kpi"><span>Claims waiting</span><b>'+waits.length+'</b></div><div class="kpi"><span>Shifts this week</span><b>'+wk.filter(live).length+'</b></div></div>';
+  const hrsChk=db.shifts.filter(s=>live(s)&&s.wid&&((s.inAt&&s.outAt&&s.chk==='check')||askOf(s))),phones=db.workers.filter(w=>w.active&&w.newDev);
+  if(waits.length||asks.length||hrsChk.length||phones.length){
+    h+='<div class="needs">';
+    if(hrsChk.length)h+='<div class="box"><h3>Hours to check</h3>'+hrsChk.sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{const w=W(s.wid)||{name:'?'},q=askOf(s);const what=q?'They typed '+t12(q.a)+' to '+t12(q.b)+(q.why?': '+esc(q.why):''):'Clocked '+t12(s.inAt)+' to '+t12(s.outAt)+' ('+hfmt(hrs(s.inAt,s.outAt))+')';return '<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">'+esc(s.event)+' · '+esc(dayName(s.date))+' · scheduled '+t12(s.start)+' to '+t12(s.end)+'</span><span class="hint">'+what+'</span>'+(q?'':punchChips(s))+'</div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="okhours" data-ok="1" data-w="'+(q?'ask':'')+'" data-id="'+esc(s.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="okhours" data-w="'+(q?'ask':'')+'" data-id="'+esc(s.id)+'">Say no</button></div></div>'}).join('')+'<p class="hint">Say no, then use Fix hours on the shift to put the right times.</p></div>';
+    if(phones.length)h+='<div class="box"><h3>New phone requests</h3>'+phones.map(w=>'<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">Tried to clock in on a new phone '+esc(whenAt(w.newDev))+'. OK it only if they told you they got a new phone.</span></div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="okphone" data-ok="1" data-id="'+esc(w.id)+'">OK this phone</button><button class="btn small ghost" type="button" data-act="okphone" data-id="'+esc(w.id)+'">Say no</button></div></div>').join('')+'</div>';
+    if(waits.length)h+='<div class="box"><h3>Claims waiting for your OK</h3>'+waits.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(s=>{const w=W(s.wid)||{name:'?'};return '<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">'+esc(s.event)+' · '+esc(dayName(s.date))+' · '+t12(s.start)+' to '+t12(s.end)+'</span></div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="approve" data-id="'+esc(s.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="decline" data-go="board" data-id="'+esc(s.id)+'">Decline</button></div></div>'}).join('')+'</div>';
+    if(asks.length)h+='<div class="box"><h3>Day off requests</h3>'+asks.sort((a,b)=>a.date.localeCompare(b.date)).map(a=>{const w=W(a.crewId)||{name:'?'},clash=db.shifts.filter(s=>s.wid===a.crewId&&s.date===a.date&&live(s));return '<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">'+esc(dayName(a.date))+(a.why?' · '+esc(a.why):'')+'</span>'+(clash.length?'<span class="chip due">Has a shift that day: '+esc(clash.map(s=>s.event).join(', '))+'</span>':'')+'</div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="offans" data-ok="1" data-id="'+esc(a.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="offans" data-id="'+esc(a.id)+'">Say no</button></div></div>'}).join('')+'</div>';
+    h+='</div>';
+  }
+  const people=db.workers.filter(w=>w.active||wk.some(s=>s.wid===w.id)).sort((a,b)=>(wk.some(s=>s.wid===b.id)-wk.some(s=>s.wid===a.id))||a.name.localeCompare(b.name));
+  const chip=s=>{const req=s.status==='requested',cx=s.status==='canceled'||s.status==='noshow',op=isOpen(s);
+    return '<button type="button" class="gs'+(req?' req':'')+(cx?' cx':'')+(op?' op':'')+(isLogged(s)?' done':'')+'" data-act="edit" data-id="'+esc(s.id)+'"><b>'+esc(s.event)+'</b>'+t12(s.start).replace(':00','')+' to '+t12(s.end).replace(':00','')+(req?'<i>Claim, needs OK</i>':cx?'<i>'+(s.status==='noshow'?'No show':'Canceled')+'</i>':'')+'</button>'};
+  const head='<tr><th scope="col">Crew</th>'+days.map(d=>{const x=parse(d);return '<th scope="col"'+(d===today?' class="now"':'')+'>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]+'<b>'+x.getDate()+'</b></th>'}).join('')+'</tr>';
+  const body=people.map(w=>{const off=offList(w),hrsW=wk.filter(s=>s.wid===w.id&&live(s)).reduce((t,s)=>t+hrs(s.start,s.end),0);
+    return '<tr><th scope="row">'+esc(w.name)+'<small>'+(Math.round(hrsW*10)/10)+' hrs'+(w.driver==='yes'?' · driver':'')+'</small></th>'+days.map(d=>{const c=wk.filter(s=>s.wid===w.id&&s.date===d).sort((a,b)=>a.start.localeCompare(b.start));
+      return '<td>'+(off.includes(d)?'<span class="gs offd">Off</span>':'')+c.map(chip).join('')+(w.active?'<button type="button" class="gadd" data-act="gridadd" data-w="'+esc(w.id)+'" data-d="'+d+'" aria-label="Add a shift for '+esc(w.name)+' on '+esc(dayName(d))+'">+</button>':'')+'</td>'}).join('')+'</tr>'}).join('');
+  const openRow='<tr class="openrow"><th scope="row">Open spots<small>crew can claim</small></th>'+days.map(d=>'<td>'+wk.filter(s=>isOpen(s)&&s.date===d).sort((a,b)=>a.start.localeCompare(b.start)).map(chip).join('')+'<button type="button" class="gadd" data-act="gridadd" data-w="" data-d="'+d+'" aria-label="Add an open spot on '+esc(dayName(d))+'">+</button></td>').join('')+'</tr>';
+  h+='<div class="gridwrap"><table class="g"><thead>'+head+'</thead><tbody>'+body+openRow+'</tbody></table></div>';
+  h+='<p class="hint"><span class="key k1"></span> Scheduled <span class="key k2"></span> Claim waiting for your OK <span class="key k3"></span> Open spot <span class="key k4"></span> Day off. Tap a shift to change it, or tap + to add one.</p>';
+  const tl=db.shifts.filter(s=>s.date===today&&(live(s)||isOpen(s))).sort((a,b)=>a.start.localeCompare(b.start));
+  h+='<h2 class="sec">Today</h2>'+(tl.length?tl.map(s=>'<div class="line"><div><b>'+esc(isOpen(s)?'Open spot':(W(s.wid)||{}).name||'')+'</b><span class="hint">'+esc(s.event)+' · '+t12(s.start)+' to '+t12(s.end)+'</span></div>'+(s.inAt?'<span class="chip ok">'+(s.outAt?'Done '+t12(s.inAt)+' to '+t12(s.outAt):'Clocked in '+t12(s.inAt))+'</span>':isOpen(s)?'<span class="chip due">Nobody yet</span>':'<span class="chip">Not clocked in</span>')+'</div>').join(''):'<p class="hint">Nobody is on the schedule today.</p>');
+  return h;
+}
 function adminView(){
   const waitN=db.shifts.filter(s=>s.status==='requested').length;
   const newN=db.signups.filter(a=>a.status==='new').length,fbN=db.fb.filter(f=>f.status==='new').length;
   const nr=newReplies();
-  const tabs=[['week','Weekly pay'],['sched','Schedule'],['msg','Messages'+(nr?' ('+nr+')':'')],['board','Open board'+(waitN?' ('+waitN+')':'')],['jobs','Jobs'],['crew','Crew'],['join','Sign-ups'+(newN?' ('+newN+')':'')],['fb','Feedback'+(fbN?' ('+fbN+')':'')]];
+  const tabs=[['grid','Week'],['week','Pay'],['sched','Schedule'],['msg','Messages'+(nr?' ('+nr+')':'')],['board','Open board'+(waitN?' ('+waitN+')':'')],['jobs','Jobs'],['crew','Crew'],['join','Sign-ups'+(newN?' ('+newN+')':'')],['fb','Feedback'+(fbN?' ('+fbN+')':'')]];
   let h='<div class="tabs" role="tablist">'+tabs.map(t=>'<button type="button" role="tab" data-act="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
-  if(tab==='week'||tab==='sched')h+=nav();
-  h+=tab==='week'?weekTab():tab==='sched'?schedTab():tab==='board'?boardTab():tab==='join'?joinTab():tab==='jobs'?jobsTab():tab==='fb'?fbTab():tab==='msg'?msgTab():crewTab();
+  if(tab==='week'||tab==='sched'||tab==='grid')h+=nav();
+  h+=tab==='grid'?gridTab():tab==='week'?weekTab():tab==='sched'?schedTab():tab==='board'?boardTab():tab==='join'?joinTab():tab==='jobs'?jobsTab():tab==='fb'?fbTab():tab==='msg'?msgTab():crewTab();
   const evs=[...new Set(db.shifts.map(s=>s.event).concat(db.prep.map(r=>r.title),db.notes.map(n=>n.title)).filter(Boolean))].slice(0,200);
   h+='<datalist id="evlist">'+evs.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>';
+  document.body.classList.remove('crew');
   app.innerHTML=h;
 }
 function render(){keepDrafts();dirty=false;view==='join'?joinView():view==='admin'?adminView():crewView()}
@@ -853,8 +1025,15 @@ app.addEventListener('click',e=>{
   if(a==='wk'){week=addDays(week,+b.dataset.n);openLog=null}
   if(a==='thisweek'){week=monday(parse(today));openLog=null}
   if(a==='tab'){tab=b.dataset.t;editId=null;editCrew=null;openLog=null}
+  if(a==='ctab'){if(ctab==='msgs'){try{seenBase=localStorage.getItem(seenKey({role,me:view}))||seenBase}catch(x){}}ctab=b.dataset.t;openLog=null;openClaim=null;if(ctab==='sched'||ctab==='pay')week=monday(parse(today));keepDrafts();render();window.scrollTo({top:0});return}
+  if(a==='goday'){ctab='sched';week=monday(parse(b.dataset.d));render();const el=app.querySelector('.day');window.scrollTo({top:0});return}
+  if(a==='clock'){const k=b.dataset.k;if(busy)return;b.disabled=true;toast(L('locWait'),20000);getLoc().then(loc=>act('clock',{id,kind:k,loc},'').then(ok=>{if(!ok)return;const s=db.shifts.find(x=>x.id===id);if(!s)return;const pu=k==='in'?s.pin:s.pout;const t=t12(k==='in'?s.inAt:s.outAt);if(pu&&pu.g==='far')toast(L('farSaved',{t,d:miles(pu.d)}),7000);else if(pu&&pu.g==='unknown')toast(L('unkSaved',{t}),7000);else toast(k==='in'?L('clockInOk',{t}):L('clockOutOk',{h:hfmt(hrs(s.inAt,s.outAt))}),4000)}),e=>{toast(e.message,7000)}).finally(()=>{b.disabled=false});return}
+  if(a==='okhours'){act('okHours',{id,ok:!!b.dataset.ok,what:b.dataset.w||''},b.dataset.ok?'Approved. Those hours count now.':'Saved. Those hours do not count.');return}
+  if(a==='okphone'){act('okPhone',{id,ok:!!b.dataset.ok,reset:!!b.dataset.reset},b.dataset.reset?'Phone lock reset. The next phone they clock in on gets locked in.':b.dataset.ok?'New phone OK. They can clock in on it now.':'Saved. That phone stays blocked.');return}
+  if(a==='offans'){act('answerOff',{id,ok:!!b.dataset.ok},b.dataset.ok?'Approved. That day is now off for them.':'Saved. They will see your answer.');return}
+  if(a==='gridadd'){editId=null;tab='sched';picks=b.dataset.w?[b.dataset.w]:[];last={date:b.dataset.d,start:last.start||'10:00',end:last.end||'14:00',event:'',place:''};week=monday(parse(b.dataset.d));render();window.scrollTo({top:0});if(!b.dataset.w){const o=document.getElementById('f-o');if(o){o.value=1;o.focus()}}return}
   if(a==='lang'){lang=b.dataset.l;try{localStorage.setItem('tcc-crew-lang',lang)}catch(x){}document.documentElement.lang=lang;document.getElementById('sub').textContent=L('sub')}
-  if(a==='goto'){week=monday(parse(b.dataset.d));render();const el=document.getElementById('s-'+id);if(el)el.scrollIntoView({block:'center'});return}
+  if(a==='goto'){if(role==='crew')ctab='sched';week=monday(parse(b.dataset.d));render();const el=document.getElementById('s-'+id);if(el)el.scrollIntoView({block:'center'});return}
   if(a==='openlog')openLog=openLog===id?null:id;
   if(a==='closelog')openLog=null;
   if(a==='clearhours'){if(b.dataset.sure){openLog=null;act('clearHours',{id},'Hours cleared')}else{b.dataset.sure=1;b.textContent='Tap again to clear'}return}
@@ -904,7 +1083,7 @@ app.addEventListener('click',e=>{
   if(a==='closeclaim')openClaim=null;
   if(a==='drop'){const s=db.shifts.find(x=>x.id===id);if(!s)return;const cost=dropCost(s);if(b.dataset.sure){act('drop',{id,ok:!!cost},L('dropped'))}else{b.dataset.sure=1;b.textContent=cost?L('dropLate'):L('dropFree')}return}
   if(a==='approve'){act('approve',{id},'Approved. Add it to Square next.');return}
-  if(a==='decline'){denyId=id;delete msgDraft['deny-why']}
+  if(a==='decline'){denyId=id;delete msgDraft['deny-why'];if(b.dataset.go){tab=b.dataset.go;window.scrollTo({top:0})}}
   if(a==='denyback'){denyId=null;delete msgDraft['deny-why']}
   if(a==='denypick'){const t=document.getElementById('deny-why');if(t){t.value=b.dataset.t;msgDraft['deny-why']=t.value}return}
   if(a==='denygo'){const t=document.getElementById('deny-why'),why=t?t.value.trim():'';act('decline',{id,reason:why},why?'Declined. They will see your reason.':'Declined. The spot is open again.').then(ok=>{if(ok){denyId=null;delete msgDraft['deny-why'];render()}});return}
@@ -969,7 +1148,7 @@ app.addEventListener('submit',e=>{
   if(f.classList.contains('claim')){const box=f.querySelector('input[type=checkbox]');if(!box.checked){toast(L('tick'),3000);box.focus();return}
     const id=f.dataset.id;act('claim',{id,commit:true},L('claimed')).then(ok=>{if(ok)openClaim=null;render()});return}
   if(f.classList.contains('log')){const p={id:f.dataset.id,in:f.querySelector('[id^=in-]').value,out:f.querySelector('[id^=out-]').value};
-    if(!p.in||!p.out)return;openLog=null;act(role==='admin'?'setHours':'logHours',p,L('saved',{h:hfmt(hrs(p.in,p.out))}));return}
+    if(!p.in||!p.out)return;const wy=f.querySelector('[id^=why-]');if(wy)p.why=wy.value.trim();openLog=null;act(role==='admin'?'setHours':'logHours',p,role==='admin'?L('saved',{h:hfmt(hrs(p.in,p.out))}):L('askSent'));return}
   if(f.id==='shiftform'){const v=k=>document.getElementById(k).value.trim();
     const ids=v('f-w').split(',').filter(x=>W(x)),oEl=document.getElementById('f-o'),openN=oEl?Math.max(0,Math.min(10,Math.floor(+oEl.value||0))):0;
     const ed=editId?db.shifts.find(x=>x.id===editId):null;
@@ -983,6 +1162,8 @@ app.addEventListener('submit',e=>{
       if(!ok)return;
       editId=null;if(!was){picks=[];last={date:rec.date,start:rec.start,end:rec.end,event:'',place:''}}week=monday(parse(rec.date));render();
     });return}
+  if(f.id==='offform'){const d=document.getElementById('off-d').value,why=document.getElementById('off-w').value.trim();if(!d){toast(errText('Pick a day.'),3000);return}
+    act('askOff',{date:d,why},L('offSent')).then(ok=>{if(ok){clearDraft('off-d','off-w');render()}});return}
   if(f.id==='emailform'){const e=document.getElementById('me-e').value.trim();if(!e){toast(errText('Add your email.'),3000);return}
     act('myEmail',{email:e},L('emailSaved')).then(ok=>{if(ok){clearDraft('me-e');emailEdit=false;render()}});return}
   if(f.classList.contains('replyform')){const t=f.querySelector('textarea'),text=t.value.trim();if(!text){toast(errText('Write your reply first.'),3000);return}
@@ -997,6 +1178,6 @@ app.addEventListener('submit',e=>{
 start(TOK);
 }
 </script>
-<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612132249</p>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612140038</p>
 </body>
 </html>
