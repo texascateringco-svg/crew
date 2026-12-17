@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TCC Crew Hub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="apple-mobile-web-app-title" content="Crew Hub">
+<script>window.CREW_API="https://script.google.com/macros/s/AKfycbz2boJCUyy_fWZlShJqLc35ZxUXnMQ3RZXQ0FdUrQejLIw-u3rpgc0pQYAVC_64X5Wi/exec";window.CREW_PAGE=location.origin+location.pathname;window.CREW_BUILD="202612162258";setTimeout(function(){try{fetch("version.txt?fresh="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=String(t).match(/^(\d{12})/);if(m&&m[1]>window.CREW_BUILD&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName)){var k="tcc-build-"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}).catch(function(){})}catch(e){}},4000);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#0b0b0b,#f5f5f5);--soft:light-dark(#5d5d5a,#a3a3a0);--line:light-dark(#e2e2df,#2a2a2a);--card:light-dark(#ffffff,#0d0d0d);--tint:light-dark(#f3f3f1,#141414);--inv:light-dark(#0b0b0b,#f5f5f5);--invink:light-dark(#ffffff,#0b0b0b);--gold:#b8953f;--goldink:light-dark(#8a6d24,#d4b35e);--ok:light-dark(#1f6b3a,#6fcf8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;padding-block:12px}
+header img{width:40px;height:40px;flex:none}
+header h1{font-size:22px;color:var(--ink)}
+header p{margin:0;color:var(--soft);font-size:13px}
+.prev{background:var(--gold);color:#111;font-size:14px}
+.prev .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-block:8px}
+.prev .lab{font-weight:600}
+.prev .who{display:flex;flex-wrap:wrap;gap:6px}
+.prev .who button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #111;background:#fff;color:#111;font-weight:600;font-size:14px}
+.prev .who button[aria-pressed=true]{background:#111;color:#fff}
+.prev .reset{background:none;border:0;text-decoration:underline;color:#111;min-height:40px;font-size:14px}
+main{padding-block:20px 48px}
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
+.weeknav h2{font-size:28px;text-align:center;flex:1}
+.weeknav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px}
+.hello{font-size:15px;color:var(--soft);margin:0 0 4px;text-align:center}
+.money{background:var(--inv);color:var(--invink);border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:20px}
+.money .big{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--gold)}
+.money .lab{font-size:13px;opacity:.7}
+.money .sub{font-size:14px;opacity:.85;margin-top:6px}
+.paid{grid-column:1/-1;font-size:14px;color:#111;background:var(--gold);border-radius:8px;padding:6px 10px;justify-self:start;font-weight:600}
+.day{display:flex;align-items:center;gap:12px;margin:28px 0 12px;padding:10px 12px;border-radius:16px;background:var(--tint);border:1px solid var(--line);border-left:5px solid var(--ink)}
+.day:first-of-type{margin-top:8px}
+.day .dnum{flex:none;display:grid;place-items:center;min-width:46px;height:46px;border-radius:12px;background:var(--inv);color:var(--invink);font-family:Archivo,Inter,sans-serif;font-size:24px;font-weight:800}
+.day .dtx{display:grid;line-height:1.2;flex:1}
+.day .dtx b{font-family:Archivo,Inter,sans-serif;font-size:19px;color:var(--ink)}
+.day .dtx small{font-size:13px;color:var(--soft);font-weight:600}
+.day.now{border-color:var(--gold);border-left-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg))}
+.day.now .dnum{background:var(--gold);color:#0b0b0b}
+.day .dtoday{flex:none;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--gold);color:#0b0b0b}
+.shift{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.shift .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.shift .top>div:first-child{min-width:0;flex:1}
+.shift h3{font-size:21px}
+.shift .amt{font-weight:700;white-space:nowrap}
+.shift .meta{color:var(--soft);font-size:15px;margin-top:4px}
+.shift .note{font-size:14px;margin-top:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.chip{font-size:13px;border-radius:999px;padding:4px 10px;border:1px solid var(--line);color:var(--soft)}
+.chip.ok{color:var(--ok);border-color:currentColor}
+.chip.due{color:var(--goldink);border-color:currentColor}
+.chip.pick{background:var(--bg);color:var(--ink);font:inherit;font-size:14px;min-height:36px;cursor:pointer}
+.denybox{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.denynote{border:2px solid var(--gold);background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0 12px}
+.denynote .note{margin:6px 0 10px}
+.poc{margin-top:10px;padding:10px 12px;border:1px solid var(--gold);border-radius:12px}
+.poc .note{margin:4px 0 8px}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.gold{background:var(--inv);border-color:var(--inv);color:var(--invink)}
+.btn.small{min-height:36px;padding:0 12px;font-size:14px}
+.log{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.log label,.form label,.form .lab{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.empty{text-align:center;color:var(--soft);padding:32px 12px;border:1px dashed var(--line);border-radius:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:18px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;min-height:48px;color:var(--soft);font-weight:600;font-size:15px;line-height:1.2;text-align:center;overflow-wrap:normal}
+@media(max-width:600px){.tabs button{font-size:13px}}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:18px}
+.form .full{grid-column:1/-1}
+.form h3{grid-column:1/-1;font-size:22px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.tot div{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.tot div:first-child{background:var(--inv);color:var(--invink);border-color:var(--inv)}
+.tot b{display:block;font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:30px;line-height:1.1}
+.tot div:first-child b{color:var(--gold)}
+.tot span{font-size:13px;opacity:.75}
+.person{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.pull{position:fixed;left:0;right:0;top:0;height:0;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;box-sizing:border-box;background:var(--inv);color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.02em;z-index:50;pointer-events:none;transition:height .15s}
+.pull:not(.on){padding-bottom:0}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.log .full{grid-column:1/-1}
+.log .hint{margin:0}
+.chip.bad{color:light-dark(#9b1c1c,#f19a9a);border-color:currentColor;font-weight:600}
+.shift.off{opacity:.72}
+.shift.off h3{text-decoration:line-through}
+.maplink{color:var(--goldink);font-weight:600;white-space:nowrap}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.picks .pick{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600}
+.picks .pick[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.langs{display:flex;justify-content:flex-end;gap:6px;margin-bottom:6px}
+.langs button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:14px;font-weight:600}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.alert{display:block;width:100%;text-align:left;border:2px solid var(--gold);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:8px 0 12px;font-weight:600;min-height:44px}
+.next{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.next .lab{font-size:13px;color:var(--soft)}
+.next b{font-family:Archivo,Inter,system-ui,sans-serif;font-weight:800;font-size:22px;line-height:1.1}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+textarea{min-height:auto;line-height:1.4}
+.sec{font-size:24px;margin:26px 0 4px}
+.commit{display:flex !important;gap:10px;align-items:flex-start;font-size:15px !important;color:var(--ink) !important;line-height:1.4}
+.commit input{width:24px;min-height:24px;height:24px;flex:none;margin:0;accent-color:var(--gold)}
+.strikes{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.next.done{cursor:default}
+.next.done span{color:var(--soft);font-size:15px;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tfoot tr{border:0}.money .big{font-size:36px}}
+
+
+.jobbox{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.jobbox>.row{align-items:center}
+.prog{flex:1 1 80px;min-width:60px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.panel{margin-top:10px}
+.tick{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 8px;font:inherit;min-height:48px;cursor:pointer}
+.tick .box{flex:0 0 26px;height:26px;border:2px solid var(--soft);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.tick.on .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.tick.on b{text-decoration:line-through;opacity:.7}
+.tick .what{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tick .what span{color:var(--soft);font-size:14px}
+.tick .what .by{color:var(--goldink)}
+.tick .what .who{font-size:13px}
+.prow{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow input{width:100%}
+@media(min-width:600px){.prow{grid-template-columns:2fr 1.2fr 1.2fr auto;align-items:center}}
+.msg{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;background:var(--card)}
+.msg.boss{border-left:4px solid var(--gold)}
+.msg p{margin:4px 0 0;white-space:pre-wrap;word-wrap:break-word}
+.msg img,.thumb img{display:block;max-width:100%;height:auto;border-radius:8px;margin-top:8px}
+.thumb img{max-height:160px}
+.noteform textarea,.form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.noteform .row{margin-top:8px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+[hidden]{display:none!important}
+.fastline{border-left:3px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-weight:600;font-size:14px;line-height:1.4}
+.msgtext{margin:8px 0 0;white-space:pre-wrap;word-wrap:break-word;font-size:16px;line-height:1.5}
+.msgpost.pinned{border-left:4px solid var(--gold)}
+.msgs{margin:0 0 14px}
+.replyform{margin:10px 0 0}
+.replyform textarea{width:100%;box-sizing:border-box}
+.linkbtn{background:none;border:0;padding:0;color:var(--goldink);text-decoration:underline;font:inherit;cursor:pointer}
+.emailform{border-left:4px solid var(--gold)}
+/* New look (Dec 13): mostly black and white, gold only for accents */
+.wrap{max-width:820px}
+body.crew main{padding-bottom:96px}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.phead .hello{margin:0;text-align:left;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:22px;color:var(--ink)}
+.phead .langs{margin:0}
+.hero{background:var(--inv);color:var(--invink);border-radius:22px;padding:18px;margin:6px 0 12px}
+.hero .lbl{font-size:13px;opacity:.7}
+.hero h2{font-size:26px;margin:4px 0 6px;color:inherit}
+.hero .when{font-size:17px;font-weight:600}
+.hero .gold{color:var(--gold);font-weight:600}
+.hero a{color:inherit}
+.hero .rows{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid color-mix(in srgb,var(--invink) 20%,transparent)}
+.hero .rows li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--invink) 20%,transparent);font-size:15px}
+.hero .rows li span:first-child{width:72px;flex:none;opacity:.65}
+.hero .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hero .btn{background:transparent;border:1px solid color-mix(in srgb,var(--invink) 40%,transparent);color:var(--invink);min-height:48px;justify-content:center}
+.hero .btn.solid{background:var(--gold);border-color:var(--gold);color:#0b0b0b}
+.hero .acts>*:only-child{grid-column:1/-1}
+.hero .clocked{margin:10px 0 0;font-size:14px;color:var(--gold);font-weight:600}
+.hero .status{margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--invink) 25%,transparent);display:grid;gap:4px}
+.hero .status b{font-size:17px}
+.hero .status span{font-size:14px;opacity:.8}
+.hero .status.on{border:2px solid var(--gold)}
+.hero .status.on b{color:var(--gold)}
+.hero .btn.big{display:flex;width:100%;margin-top:12px;min-height:60px;font-size:19px;font-weight:800;border-radius:16px;align-items:center;justify-content:center}
+.hero .help{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
+.hero .help .linkbtn{color:var(--invink);opacity:.85;font-size:14px;text-decoration:underline;min-height:36px}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sh-card{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));border-top:4px solid var(--gold);max-height:85vh;overflow:auto}
+.sh-card h2{font-size:22px;margin:0 0 8px}
+.sh-card p{margin:0 0 10px;font-size:15px}
+.sh-steps{margin:6px 0 14px;padding-left:22px;display:grid;gap:10px;font-size:15px}
+.sh-btns{display:grid;gap:10px}
+.sh-btns .btn{min-height:52px;width:100%;font-size:16px}
+.sh-btns .btn.solid{background:var(--gold);border-color:var(--gold);color:#0b0b0b}
+.sh-btns .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+body.noscroll{overflow:hidden}
+.sec2{font-family:Archivo,Inter,sans-serif;font-size:17px;font-weight:700;margin:20px 0 10px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.strip button{border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--bg);color:var(--ink);border-radius:12px;text-align:center;padding:8px 2px;font-size:12px;font-weight:600;min-height:62px}
+.strip button b{display:block;font-family:Archivo,Inter,sans-serif;font-size:21px;font-weight:800;color:var(--ink)}
+.strip button.on{background:var(--inv);border-color:var(--inv);color:var(--invink)}
+.strip button.on b{color:var(--invink)}
+.strip button.on::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:4px auto 0}
+.strip button.now{outline:3px solid var(--gold);outline-offset:1px}
+.strip button.off{background:var(--tint);text-decoration:line-through}
+.mini{display:grid;gap:2px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:12px 14px;margin:0 0 8px;font-size:14px;min-height:48px}
+.mini b{font-size:16px}
+.mini span{color:var(--soft)}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line>div:first-child{display:grid;gap:2px}
+.btabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.btabs button{position:relative;border:0;background:none;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 10px;min-height:58px;font-size:12px}
+.btabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.btabs button[aria-selected=true]{color:var(--ink);font-weight:600}
+.btabs button[aria-selected=true]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;background:var(--gold)}
+.btabs .badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--ink);color:var(--bg);font-style:normal;font-size:10px;font-weight:700;border-radius:9px;padding:0 5px;line-height:16px}
+@media(min-width:820px){.btabs{left:50%;right:auto;width:820px;transform:translateX(-50%);border-inline:1px solid var(--line)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi span{color:var(--soft);font-size:14px}
+.kpi b{display:block;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:36px;line-height:1.05;margin-top:4px}
+.kpi.alert{background:var(--inv);color:var(--invink);border-color:var(--inv)}
+.kpi.alert span{color:inherit;opacity:.75}
+.kpi.alert b{color:var(--gold)}
+.needs{display:grid;gap:12px;margin-bottom:16px}
+.needs .box{border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.needs h3{font-size:17px;font-weight:700}
+.needs .line:last-child{border-bottom:0}
+.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px}
+table.g{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}
+.g th,.g td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+.g thead th{font-size:12px;font-weight:700;color:var(--ink);background:var(--tint);padding:8px;border-bottom:2px solid var(--ink)}
+.g thead th b{display:block;font-family:Archivo,Inter,sans-serif;font-size:22px;font-weight:800;color:var(--ink)}
+.g thead th.now{background:var(--gold);color:#0b0b0b}
+.g thead th.now b{color:#0b0b0b}
+.g td.now{background:color-mix(in srgb,var(--gold) 9%,var(--bg))}
+.g td,.g thead th{border-right:2px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.g tbody th{font-weight:600;font-size:14px;width:120px;color:var(--ink)}
+.g tbody th small{display:block;font-weight:400;color:var(--soft);font-size:12px}
+.g tr:last-child>*{border-bottom:0}.g tr>*:last-child{border-right:0}
+.gs{display:block;width:100%;text-align:left;border:1px solid var(--inv);border-radius:10px;padding:6px 8px;margin-bottom:4px;font-size:12px;line-height:1.3;background:var(--inv);color:var(--invink);min-height:44px}
+.gs b{display:block;font-size:13px;overflow-wrap:anywhere}
+.gs i{display:block;font-style:normal;font-weight:600}
+.gs.req{background:var(--bg);color:var(--ink);border:2px solid var(--gold)}
+.gs.op{background:var(--bg);color:var(--ink);border:1.5px dashed var(--gold)}
+.gs.cx{background:var(--tint);color:var(--soft);border-color:var(--line);text-decoration:line-through}
+.gs.done::after{content:"Hours in";display:block;color:var(--gold);font-weight:600}
+.gs.offd{background:var(--tint);color:var(--soft);border-color:var(--line);min-height:0;text-align:center;font-weight:600}
+.gadd{display:block;width:100%;min-height:32px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--soft);font-size:18px;line-height:1}
+.gadd:hover{border-color:var(--gold);color:var(--goldink)}
+.openrow th{color:var(--goldink)!important}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-left:6px}
+.key.k1{background:var(--inv)}.key.k2{border:2px solid var(--gold)}.key.k3{border:1.5px dashed var(--gold)}.key.k4{background:var(--tint);border:1px solid var(--line)}
+body.crew .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.next b,.money .big{font-weight:800}
+</style>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header><div class="wrap"><img src="data:image/webp;base64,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13EbrS4dhsoV9KRmYWN0aW9ueB1jb20uYW50aHJvcGljLmNsYXVkZS5wcm92aWRlZGpwYXJhbWV0ZXJzoXgfY29tLmFudGhyb3BpYy5vcmlnaW4tY29uZmlkZW5jZWd1bmtub3dua2Rlc2NyaXB0aW9ueGZDbGF1ZGUgcHJvdmlkZWQgdGhpcyBmaWxlIGF0IHRoZSByZXF1ZXN0IG9mIGEgdXNlciBhbmQgbWF5IGhhdmUgY3JlYXRlZCBvciBtb2RpZmllZCB0aGUgZmlsZSBjb250ZW50cy5tc29mdHdhcmVBZ2VudKFkbmFtZWZDbGF1ZGVyYWxsQWN0aW9uc0luY2x1ZGVk9QAAAMhqdW1iAAAAQGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaGFzaC5kYXRhAAAAABhjMnNo2SSFjv+n3oWXc7ehOcRqQQAAAIBjYm9ypWNhbGdmc2hhMjU2Y3BhZEwAAAAAAAAAAAAAAABkaGFzaFggC6b/TvwHC8nRdGXAorpmgBOUe3ujMAg7HgMEyGkwRHlkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQZEthmbGVuZ3RoGRaHAAACPmp1bWIAAAAnanVtZGMyY2wAEQAQgAAAqgA4m3EDYzJwYS5jbGFpbS52MgAAAAIPY2JvcqVjYWxnZnNoYTI1NmlzaWduYXR1cmV4TXNlbGYjanVtYmY9L2MycGEvdXJuOmMycGE6ZmU0NmM4NDctNmYxZC00OGJhLThiMDItN2M5YTkwZWQyODk5L2MycGEuc2lnbmF0dXJlamluc3RhbmNlSUR4LHhtcDppaWQ6OGZjMTU2Y2YtMjFiZi00NzMyLTkxZWUtNTljNTc4NzMxMzFlcmNyZWF0ZWRfYXNzZXJ0aW9uc4OiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIAUQOdQ9sPWnOFG810BDh9kYYkAqR9DXcRutLh2GyhX0omN1cmx4KnNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuYWN0aW9ucy52MmRoYXNoWCByrQ681XPs9+tu34iDGe1MBUN0nsL33kCSmfOnR1z0AqJjdXJseClzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmhhc2guZGF0YWRoYXNoWCCsxhsGdxuA3BGa12TWGCiO63iXs3aESZg2rexOrdQ3onRjbGFpbV9nZW5lcmF0b3JfaW5mb6NkbmFtZW9BbnRocm9waWMgRmlsZXNndmVyc2lvbmUxLjAuMGtzcGVjVmVyc2lvbmUyLjQuMAAAEDhqdW1iAAAAKGp1bWRjMmNzABEAEIAAAKoAOJtxA2MycGEuc2lnbmF0dXJlAAAAEAhjYm9y0oRZAhKiASYYIVkCCjCCAgYwggGNoAMCAQICFEDloAruwjnQvriD+gZCBT1nVRMAMAoGCCqGSM49BAMDMEkxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMS4wLAYDVQQDEyVBbnRocm9waWMgQ29udGVudCBDcmVkZW50aWFscyBSb290IENBMB4XDTI2MDgwNzE4NDM1NloXDTI4MDgwNjE5NDM1NlowRDEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxKTAnBgNVBAMTIEFudGhyb3BpYyBDbGF1ZGUgQ29udGVudCBTaWduaW5nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEmHoKa8tQGAUU1TS9QqU5W0Tp2N3XsvlK7BfQt6YWKwEzd2R3/dzKPEUDdCjlLjp9fT+KFjRVnuZ9v0oXvTe3k6NYMFYwDgYDVR0PAQH/BAQDAgeAMBUGA1UdJQQOMAwGCisGAQQBg+heAgEwDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBTOUeIEgU5kWyP448TPmj6cwddcwjAKBggqhkjOPQQDAwNnADBkAjAxcx0UngF60stVjs5G4T2eiptsBk5mf9oCtfJPAUBl8qs/PEXa8+gk1/X5QJ2DVcYCMHBfXN31YapiSqYvlIWrDVDJKOvXMl+kkz37Wt0PBI8sw486Mq6JeOhT+lRR4b1HCaFjcGFkWQ2eAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9lhA9Fk13wgWti+exEiaO9Vp7wtGS8gUslTVquC+Y932hp+Vsz1dg3/jBerI6JMNEI7kVfZjGnO6PHzuRCc5lusb/gA=" alt="Texas Catering Co. logo"><div><h1>Crew hub</h1><p id="sub">Texas Catering Co. schedule, hours and pay</p></div></div></header>
+<main class="wrap" id="app"><div class="empty">Loading your schedule</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet" id="sheet" hidden></div>
+
+<script>
+{
+const BOOT=(function(){const q=new URLSearchParams(location.search),cl=s=>String(s||'').replace(/[^A-Za-z0-9]/g,'').slice(0,64);return{k:cl(q.get('k')),c:cl(q.get('c')).toUpperCase(),j:q.has('join')?1:0}})();
+let TOK={k:BOOT.k||'',c:BOOT.c||'',j:BOOT.j?1:0};if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;
+const PREVIEW=!!window.PREVIEW;
+const YARD='The yard, 8214 Northline Dr, Houston, TX 77037';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;return addDays(x,-w)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const t12=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+pad(m)+' '+ap};
+const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const fromMins=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const hrs=(a,b)=>{if(!a||!b)return 0;let m=mins(b)-mins(a);if(m<0)m+=1440;return m/60};
+
+// Words the crew page shows, in English and Spanish
+const WORDS={
+en:{toT:'to',mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],to:'to',hr:'hr',hrs:'hrs',
+ hi:'Hi {n}',exp:'Expected pay this week',earn:'Earned from logged hours',sched:'{h} scheduled',logged:'{h} logged',paid:'Paid {a} for this week',
+ rateH:'{r} an hour',rateF:'Flat {r} for the week',weekHint:'Pay week runs Monday to Sunday. Before taxes, if any.',none:'No shifts this week yet. Check back soon.',
+ next:'Your next shift',today:'today',toLog1:'You have 1 shift to log. Tap to see it.',toLogN:'You have {n} shifts to log. Tap to see them.',
+ log:'Log my hours',fix:'Fix my hours',notLogged:'Hours not logged yet',upcoming:'Upcoming',canceled:'Canceled. You do not need to come.',
+ loggedChip:'Logged {a} to {b}, {h}',clockIn:'Clocked in',clockOut:'Clocked out',save:'Save hours',cancel:'Cancel',
+ logHint:'Put the times you really started and finished.',saved:'Hours saved: {h}',where:'Directions',arrive:'Be there {a} to {b}',
+ home:'This is your personal link, so keep it to yourself. On iPhone, tap Share, then Add to Home Screen, so your schedule is one tap away.',
+ saving:'Saving',pullDown:'Pull down to refresh',pullGo:'Let go to refresh',pullNow:'Refreshing',pullDone:'Up to date',pullBusy:'Save or close what you are typing first',prevWk:'Previous week',thisWk:'Back to this week',nextWk:'Next week',sub:'Texas Catering Co. schedule, hours and pay',
+ fastBoard:'Fast pay: board shifts get paid within 2 days after the shift, once your hours are logged. You need zero strikes. Trial through {d}.',fastFlat:'Fast pay: your flat pay covers {n} shifts a week. Each board shift past that is an extra {a}, paid within 2 days once your hours are logged. You need zero strikes. Trial through {d}.',fastNeed:'You have a strike, so your board shifts are paid on the Monday payroll for now.',fastLog:'Fast pay. Log your hours to get paid within 2 days.',fastDue:'Fast pay {a}, by {d}',fastPaid:'Fast pay sent: {a} on {d}',fastNote:'Board shifts on fast pay are paid on their own, so they are not in these weekly totals.',
+ openH:'Open shifts you can claim',openHint:'Damion OKs every claim. Up to {n} shifts a week. Spots stay open until the shift starts.',openHintAll:'Damion OKs every claim. Spots stay open until the shift starts.',
+ openNone:'No open shifts for you right now. New ones go up when jobs get booked.',lateSee:'Because of a strike, new open shifts show up for you one day after they post.',gas:'Gas {a} if you drive there',badge:'Badge job. Damion sends your name.',driver:'Driver needed',claim:'Claim this shift',
+ commit:'I\'m committing to this shift. If I can\'t make it, I\'ll cancel at least 48 hours ahead.',send:'Send my claim',tick:'Tick the box first',
+ claimed:'Claim sent. Damion will OK it.',waiting:'Waiting for Damion\'s OK',drop:'Drop this shift',denyH:'Damion said no to a shift you claimed',denyWhy:'Reason',denyNo:'Text Damion if you have questions.',denyOk:'OK, got it',confH:'You\'re confirmed for this shift',confOk:'OK, got it',confChip:'Confirmed',poc:'Point of contact',pocSelf:'You are the point of contact for this job.',pocHint:'Call or text them with questions about this job.',call:'Call',textMsg:'Text',dropFree:'Tap again to drop. No strike.',
+ dropLate:'It starts in under 48 hours, so this is 1 strike. Tap again to drop.',dropped:'Shift dropped',noShowChip:'Marked as a no show',
+ zero:'No strikes. You see new open shifts a day early.',strikes:'Strikes: {n}',strikeLine:'{r} on {d}. Drops off {e}.',
+ off:'You are off the open board until {d}. Text Damion if you have questions.',
+ rules:'Cancel inside 48 hours is 1 strike, a no show is 2. 3 strikes in 60 days means 2 weeks off the open board. No fines.',
+ prep:'Prep list',prepN:'Prep list {a} of {b} done',notes:'Notes',notesN:'Notes ({n})',noPrep:'No prep list yet. Damion will add it here.',prepHint:'Tap each item when it is done. Everyone on this job sees it.',by:'By {t}',doneBy:'Done by {n} {t}',
+ noNotes:'No notes yet. Write here if you have a question for Damion.',writeNote:'Write a note to Damion and the team',addPhoto:'Add a photo',removePhoto:'Remove photo',sendNote:'Send note',noteSent:'Note sent',seePhoto:'See photo',photoAlt:'Photo from {n}',badPhoto:'That photo could not be added. Try another one.',
+ fbH:'Something went wrong, or an idea?',fbHint:'Tell Damion about a problem on a shift, or something in this app to fix. He reads every one. Nothing changes until he OKs it.',fbKind:'What is it about?',fbShift:'Problem on a shift',fbApp:'App problem or idea',fbWhich:'Which job?',fbNoJob:'Not a specific job',fbWhat:'What happened?',fbIdea:'What should we fix or add?',fbSend:'Send to Damion',fbSent:'Sent to Damion. Thank you.',fbMine:'What you sent',
+ fbSt_new:'Sent',fbSt_approved:'Damion approved a fix',fbSt_declined:'No change for now',fbSt_done:'Fixed',
+ msgH:'Messages from Damion',msgNone:'No messages yet. Damion posts news and changes here.',msgNew:'New',msgPin:'Pinned',msgReply:'Reply',msgReplyLab:'Your reply. Only Damion sees it.',msgSend:'Send reply',msgSent:'Reply sent. Only Damion sees it.',msgYou:'You',msgDamion:'Damion to you',msgAll:'Show all {n} messages',msgFew:'Show fewer',
+ emailH:'Add your email',emailHint:'Damion now sends open shifts and messages by email. You need an email to claim open shifts.',emailLab:'Email',emailSave:'Save email',emailSaved:'Email saved',emailNow:'Emails go to {e}.',emailChange:'Change email',
+ rs:{'Late cancel':'Late cancel','No show':'No show'},
+ locWait:'Checking your location…',locNo:'Crew Hub needs your location to clock in or out. Turn on Location for your browser, then try again.',farSaved:'Saved at {t}. You were {d} from the meet spot, so Damion checks these hours before they count.',unkSaved:'Saved at {t}. Damion checks these hours before they count.',askSent:'Sent to Damion. These hours count once he OKs them.',waitOk:'Waiting for Damion to check these hours',askWait:'You asked for {a} to {b}. Waiting for Damion.',phoneOther:'Clocking in works only on the phone you first used with your link. If this is your new phone, try once and Damion gets a request to OK it.',whyL:'What happened? (optional)',logHint2:'Forgot to clock in or out? Put the real times. Damion checks them before they count.',openSp1:'1 open shift you can claim',openSpN:'{n} open shifts you can claim',tToday:'Today',tSched:'Schedule',tOpen:'Open',tPay:'Pay',tMsgs:'Messages',clockIn1:'Clock in',clockOut1:'Clock out',clockedIn:'Clocked in at {t}',clockInOk:'Clocked in at {t}',clockOutOk:'Clocked out. {h} logged.',noShift:'No shifts coming up yet. Check the Open tab for spots you can claim.',thisWk2:'This week',meet:'Meet',gasL:'Gas',contact:'Contact',details:'See details',newMsgs:'{n} new message from Damion',newMsgsN:'{n} new messages from Damion',offH:'Days off',offAsk:'Ask for a day off',offDay:'Day',offWhy:'Reason (you can leave it blank)',offSend:'Send to Damion',offSent:'Sent. Damion will answer here.',offSt_new:'Waiting for Damion',offSt_ok:'Approved',offSt_no:'Damion said no',offHint:'Damion answers here. Once he OKs it, you will not get shifts or spots that day.',offMine:'Your days off: {d}',
+ err:{'You can log hours on the day of the shift or after.':'You can log hours on the day of the shift or after.'}},
+es:{toT:'a',mon:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],day:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],to:'al',hr:'hora',hrs:'horas',
+ hi:'Hola {n}',exp:'Pago esperado esta semana',earn:'Ganado con horas registradas',sched:'{h} programadas',logged:'{h} registradas',paid:'Pagado {a} esta semana',
+ rateH:'{r} por hora',rateF:'Pago fijo de {r} por semana',weekHint:'La semana de pago va de lunes a domingo. Antes de impuestos, si aplican.',none:'Todavía no hay turnos esta semana. Revisa pronto.',
+ next:'Tu próximo turno',today:'hoy',toLog1:'Tienes 1 turno sin registrar. Toca para verlo.',toLogN:'Tienes {n} turnos sin registrar. Toca para verlos.',
+ log:'Registrar mis horas',fix:'Corregir mis horas',notLogged:'Horas sin registrar',upcoming:'Próximo',canceled:'Cancelado. No tienes que venir.',
+ loggedChip:'Registrado {a} a {b}, {h}',clockIn:'Entrada',clockOut:'Salida',save:'Guardar horas',cancel:'Cancelar',
+ logHint:'Pon la hora real en que empezaste y terminaste.',saved:'Horas guardadas: {h}',where:'Cómo llegar',arrive:'Llega a las {a}, termina a las {b}',
+ home:'Este es tu enlace personal, no lo compartas. En iPhone toca Compartir y luego Agregar a inicio, así tu horario queda a un toque.',
+ saving:'Guardando',pullDown:'Desliza hacia abajo para actualizar',pullGo:'Suelta para actualizar',pullNow:'Actualizando',pullDone:'Actualizado',pullBusy:'Guarda o cierra lo que estás escribiendo primero',prevWk:'Semana anterior',thisWk:'Volver a esta semana',nextWk:'Semana siguiente',sub:'Texas Catering Co. horario, horas y pago',
+ fastBoard:'Pago rápido: los turnos del tablero se pagan dentro de 2 días después del turno, cuando tus horas estén registradas. Necesitas cero faltas. Prueba hasta el {d}.',fastFlat:'Pago rápido: tu pago fijo cubre {n} turnos por semana. Cada turno del tablero después de eso es un extra de {a}, pagado dentro de 2 días cuando tus horas estén registradas. Necesitas cero faltas. Prueba hasta el {d}.',fastNeed:'Tienes una falta, así que por ahora tus turnos del tablero se pagan en la nómina del lunes.',fastLog:'Pago rápido. Registra tus horas para cobrar dentro de 2 días.',fastDue:'Pago rápido {a}, a más tardar {d}',fastPaid:'Pago rápido enviado: {a} el {d}',fastNote:'Los turnos con pago rápido se pagan aparte, así que no están en estos totales de la semana.',
+ openH:'Turnos abiertos que puedes tomar',openHint:'Damion aprueba cada turno. Hasta {n} turnos por semana. Los turnos quedan abiertos hasta que empiezan.',openHintAll:'Damion aprueba cada turno. Los turnos quedan abiertos hasta que empiezan.',
+ openNone:'Por ahora no hay turnos abiertos para ti. Se publican nuevos cuando se reservan trabajos.',lateSee:'Por tener una falta, los turnos abiertos nuevos te aparecen un día después de publicarse.',gas:'Gasolina {a} si llegas manejando',badge:'Requiere gafete. Damion manda tu nombre.',driver:'Se necesita chofer',claim:'Tomar este turno',
+ commit:'Me comprometo a este turno. Si no puedo ir, cancelo con al menos 48 horas de anticipación.',send:'Enviar',tick:'Marca la casilla primero',
+ claimed:'Listo. Damion lo va a aprobar.',waiting:'Esperando la aprobación de Damion',drop:'Dejar este turno',denyH:'Damion no aprobó un turno que pediste',denyWhy:'Motivo',denyNo:'Escríbele a Damion si tienes preguntas.',denyOk:'OK, entendido',confH:'Estás confirmado para este turno',confOk:'OK, entendido',confChip:'Confirmado',poc:'Persona de contacto',pocSelf:'Tú eres la persona de contacto para este trabajo.',pocHint:'Llámale o escríbele si tienes preguntas sobre este trabajo.',call:'Llamar',textMsg:'Mensaje',dropFree:'Toca otra vez para dejarlo. Sin falta.',
+ dropLate:'Empieza en menos de 48 horas, así que cuenta como 1 falta. Toca otra vez para dejarlo.',dropped:'Turno dejado',noShowChip:'Marcado como que no llegó',
+ zero:'Sin faltas. Ves los turnos abiertos nuevos un día antes.',strikes:'Faltas: {n}',strikeLine:'{r} el {d}. Se borra el {e}.',
+ off:'No puedes tomar turnos abiertos hasta el {d}. Escríbele a Damion si tienes preguntas.',
+ rules:'Cancelar con menos de 48 horas es 1 falta, no llegar son 2. 3 faltas en 60 días son 2 semanas sin turnos abiertos. Sin multas.',
+ prep:'Lista de preparación',prepN:'Preparación {a} de {b} lista',notes:'Notas',notesN:'Notas ({n})',noPrep:'Todavía no hay lista. Damion la va a poner aquí.',prepHint:'Toca cada cosa cuando esté lista. Todos en este trabajo lo ven.',by:'Para {t}',doneBy:'Lo hizo {n} {t}',
+ noNotes:'Todavía no hay notas. Escribe aquí si tienes una pregunta para Damion.',writeNote:'Escribe una nota para Damion y el equipo',addPhoto:'Agregar foto',removePhoto:'Quitar foto',sendNote:'Enviar nota',noteSent:'Nota enviada',seePhoto:'Ver foto',photoAlt:'Foto de {n}',badPhoto:'No se pudo agregar esa foto. Prueba con otra.',
+ fbH:'¿Algo salió mal, o tienes una idea?',fbHint:'Cuéntale a Damion de un problema en un turno, o algo de esta app que hay que arreglar. Él lee todo. Nada cambia hasta que él lo aprueba.',fbKind:'¿De qué se trata?',fbShift:'Problema en un turno',fbApp:'Problema o idea de la app',fbWhich:'¿Cuál trabajo?',fbNoJob:'Ningún trabajo en especial',fbWhat:'¿Qué pasó?',fbIdea:'¿Qué arreglamos o agregamos?',fbSend:'Enviar a Damion',fbSent:'Enviado a Damion. Gracias.',fbMine:'Lo que enviaste',
+ fbSt_new:'Enviado',fbSt_approved:'Damion aprobó un arreglo',fbSt_declined:'Sin cambio por ahora',fbSt_done:'Arreglado',
+ msgH:'Mensajes de Damion',msgNone:'Todavía no hay mensajes. Damion pone aquí noticias y cambios.',msgNew:'Nuevo',msgPin:'Fijado',msgReply:'Responder',msgReplyLab:'Tu respuesta. Solo Damion la ve.',msgSend:'Enviar respuesta',msgSent:'Respuesta enviada. Solo Damion la ve.',msgYou:'Tú',msgDamion:'Damion para ti',msgAll:'Ver los {n} mensajes',msgFew:'Ver menos',
+ emailH:'Agrega tu correo',emailHint:'Damion ahora manda turnos abiertos y mensajes por correo. Necesitas un correo para tomar turnos abiertos.',emailLab:'Correo',emailSave:'Guardar correo',emailSaved:'Correo guardado',emailNow:'Los correos llegan a {e}.',emailChange:'Cambiar correo',
+ rs:{'Late cancel':'Cancelación tarde','No show':'No llegó'},
+ locWait:'Revisando tu ubicación…',locNo:'Crew Hub necesita tu ubicación para marcar entrada o salida. Activa la ubicación del navegador y vuelve a intentar.',farSaved:'Guardado a las {t}. Estabas a {d} del punto de encuentro, así que Damion revisa estas horas antes de contarlas.',unkSaved:'Guardado a las {t}. Damion revisa estas horas antes de contarlas.',askSent:'Enviado a Damion. Estas horas cuentan cuando él las apruebe.',waitOk:'Esperando que Damion revise estas horas',askWait:'Pediste {a} a {b}. Esperando a Damion.',phoneOther:'Marcar entrada solo funciona en el teléfono que usaste primero con tu enlace. Si es tu teléfono nuevo, inténtalo una vez y Damion recibe una solicitud para aprobarlo.',whyL:'¿Qué pasó? (opcional)',logHint2:'¿Se te olvidó marcar? Pon las horas reales. Damion las revisa antes de contarlas.',openSp1:'1 turno abierto que puedes tomar',openSpN:'{n} turnos abiertos que puedes tomar',tToday:'Hoy',tSched:'Horario',tOpen:'Abiertos',tPay:'Pago',tMsgs:'Mensajes',clockIn1:'Marcar entrada',clockOut1:'Marcar salida',clockedIn:'Entrada a las {t}',clockInOk:'Entrada a las {t}',clockOutOk:'Salida marcada. {h} registradas.',noShift:'Todavía no tienes turnos. Revisa Abiertos para ver turnos que puedes tomar.',thisWk2:'Esta semana',meet:'Llegar a',gasL:'Gasolina',contact:'Contacto',details:'Ver detalles',newMsgs:'{n} mensaje nuevo de Damion',newMsgsN:'{n} mensajes nuevos de Damion',offH:'Días libres',offAsk:'Pedir un día libre',offDay:'Día',offWhy:'Motivo (puedes dejarlo en blanco)',offSend:'Enviar a Damion',offSent:'Enviado. Damion te responde aquí.',offSt_new:'Esperando a Damion',offSt_ok:'Aprobado',offSt_no:'Damion dijo que no',offHint:'Damion responde aquí. Cuando lo apruebe, no te tocan turnos ese día.',offMine:'Tus días libres: {d}',
+ err:{'Pick a day.':'Elige un día.','Pick today or a later day.':'Elige hoy o un día después.','You already have that day off.':'Ya tienes ese día libre.','You already asked for that day.':'Ya pediste ese día.','Clock in first.':'Marca tu entrada primero.','You already clocked in.':'Ya marcaste tu entrada.','You already clocked out.':'Ya marcaste tu salida.','You can clock in on the day of the shift.':'Puedes marcar entrada el día del turno.','Use Log my hours for this shift.':'Usa Registrar mis horas para este turno.','You can log hours on the day of the shift or after.':'Puedes registrar horas el día del turno o después.','This shift is already paid. Ask Damion to fix it.':'Este turno ya está pagado. Pídele a Damion que lo corrija.','Could not reach the schedule. Check your signal and try again.':'No pudimos conectar con el horario. Revisa tu señal e inténtalo de nuevo.',
+  'This week is already paid. Ask Damion to fix it.':'Esta semana ya está pagada. Pídele a Damion que lo corrija.',
+  'The clock in and clock out start and end are the same time.':'La entrada y la salida son la misma hora.',
+  'That is over 16 hours. Check AM and PM.':'Son más de 16 horas. Revisa AM y PM.',
+  'This shift was canceled.':'Este turno fue cancelado.',
+  'This link is not active. Ask Damion for your new link.':'Este enlace ya no sirve. Pídele a Damion tu enlace nuevo.',
+  'Tick the box to commit to this shift.':'Marca la casilla para comprometerte a este turno.',
+  'Someone claimed this shift first.':'Alguien más tomó este turno primero.',
+  'This shift already started.':'Este turno ya empezó.',
+  'This shift already started. Text Damion.':'Este turno ya empezó. Escríbele a Damion.',
+  'This shift is not open to you yet.':'Este turno todavía no está abierto para ti.',
+  'You already have 4 shifts that week. That is the most you can claim.':'Ya tienes 4 turnos esa semana. Es lo máximo que puedes tomar.',
+  'Damion set this shift for you. Text him if you cannot make it.':'Damion te puso este turno. Escríbele si no puedes ir.',
+  'Dropping now counts as 1 strike.':'Dejarlo ahora cuenta como 1 falta.',
+  'Write a note or add a photo.':'Escribe una nota o agrega una foto.','That photo is too big. Try another one.':'Esa foto es muy grande. Prueba con otra.','Tell us what happened.':'Cuéntanos qué pasó.',
+  'You are not on this job.':'No estás en este trabajo.','That prep item was changed. Refresh the page.':'Esa cosa de la lista cambió. Recarga la página.','That photo was removed.':'Esa foto fue borrada.',
+  'You have a lot of reports waiting. Damion will answer them first.':'Tienes muchos reportes esperando. Damion los va a contestar primero.',
+  'Add your email at the top of your page first.':'Agrega tu correo arriba en tu página primero.','Add your email.':'Escribe tu correo.','Check your email.':'Revisa tu correo.',
+  'Write your reply first.':'Escribe tu respuesta primero.','That message was removed. Refresh the page.':'Ese mensaje se borró. Recarga la página.',
+  'You sent a lot of replies today. Text Damion if it is urgent.':'Mandaste muchas respuestas hoy. Escríbele a Damion si es urgente.'}}};
+let lang=(()=>{try{const s=localStorage.getItem('tcc-crew-lang');if(s==='es'||s==='en')return s}catch(e){}return/^es/i.test(navigator.language||'')?'es':'en'})();
+Object.assign(WORDS.en,{"howT": "How clocking works", "how1": "When you get to the meet spot, tap Clock in. If your phone asks for your location, tap Allow.", "how2": "When you finish, open this page again and tap Clock out.", "how3": "Forgot, or it did not work? Tap Fix my hours on the shift and type your real times. Damion checks them.", "gotIt": "Got it", "stIn": "Step 1: when you get there, tap Clock in.", "stOn": "You are clocked in since {t}", "stOn2": "When you finish, tap Clock out.", "stDone": "Done. You worked {a} to {b}.", "errLocT": "Turn on your location", "errLoc1": "iPhone: open Settings, then Privacy & Security, then Location Services. Turn it on, tap Safari Websites (or your browser) and pick While Using.", "errLoc2": "Android: tap the icon next to the web address, then Permissions, then Location, and pick Allow.", "errLoc3": "Come back here and tap Try again.", "tryAgain": "Try again", "fixInstead": "Type my hours instead", "errPhoneT": "This phone is not set up yet", "errT": "That did not go through", "errFix": "You can type your real times with Fix my hours. Damion checks them before they count.", "close": "Close"});Object.assign(WORDS.es,{"howT": "Cómo marcar tu horario", "how1": "Cuando llegues al punto de encuentro, toca Marcar entrada. Si tu teléfono pide tu ubicación, toca Permitir.", "how2": "Cuando termines, abre esta página otra vez y toca Marcar salida.", "how3": "¿Se te olvidó o no funcionó? Toca Corregir mis horas en el turno y escribe tus horas reales. Damion las revisa.", "gotIt": "Entendido", "stIn": "Paso 1: cuando llegues, toca Marcar entrada.", "stOn": "Estás trabajando desde las {t}", "stOn2": "Cuando termines, toca Marcar salida.", "stDone": "Listo. Trabajaste de {a} a {b}.", "errLocT": "Activa tu ubicación", "errLoc1": "iPhone: abre Ajustes, luego Privacidad y seguridad, luego Localización. Actívala, toca Sitios web de Safari (o tu navegador) y elige Al usar la app.", "errLoc2": "Android: toca el ícono junto a la dirección web, luego Permisos, luego Ubicación, y elige Permitir.", "errLoc3": "Regresa aquí y toca Intentar otra vez.", "tryAgain": "Intentar otra vez", "fixInstead": "Escribir mis horas", "errPhoneT": "Este teléfono aún no está registrado", "errT": "No se pudo marcar", "errFix": "Puedes escribir tus horas reales con Corregir mis horas. Damion las revisa antes de contarlas.", "close": "Cerrar"});
+const L=(k,v)=>{const w=(role==='crew'||role==='join'?WORDS[lang]:WORDS.en);let s=w[k]??WORDS.en[k];if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const hfmt=h=>{const n=Math.round(h*100)/100;return n+' '+(n===1?L('hr'):L('hrs'))};
+const es=()=>(role==='crew'||role==='join')&&lang==='es';
+const dayName=s=>{const d=parse(s),M=L('mon');return es()?L('day')[d.getDay()]+' '+d.getDate()+' de '+M[d.getMonth()]:L('day')[d.getDay()]+', '+M[d.getMonth()]+' '+d.getDate()};
+const weekLabel=s=>{const e=addDays(s,6),M=L('mon'),same=e.getMonth()===s.getMonth();return es()?s.getDate()+(same?'':' de '+M[s.getMonth()])+' al '+e.getDate()+' de '+M[e.getMonth()]:M[s.getMonth()]+' '+s.getDate()+' to '+(same?'':M[e.getMonth()]+' ')+e.getDate()};
+const maps=p=>(!p||/^the event$/i.test(p.trim()))?'':'<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(p)+'" target="_blank" rel="noopener">'+L('where')+'</a>';
+
+let db={workers:[],shifts:[],paid:{},strikes:[],signups:[],standing:{},board:{},fast:[],fastBy:{}},role='',view='',url='',today=ymd(new Date()),nowBase=0;
+let editJoin=null;
+let msgDraft={},msgOpen=null,msgAll=false,replyTo={},seenBase=null,emailEdit=false;
+// Decline reasons (Dec 13): the owner picks or types why; the crew member sees it until they tap OK.
+let denyId=null,denySeen={},confSeen={};
+const DENY_PICKS=['That spot is already filled','I need a driver for this one','You have enough shifts this week','This job needs more experience','The job changed or was canceled'];
+let openPart=null,editPrep=null,photos={},pendingPic={},noteDraft={},fbKind='shift',fbJobs=[],newJob=null,newJobForm=false,showOld=false,fbReply=null;
+let ctab='today',tab='grid',week=monday(new Date()),openLog=null,openClaim=null,editId=null,editCrew=null,busy=false,dirty=false,loadedAt=0,picks=[],last={};
+// Houston clock time in minutes, the same way the server counts it.
+const dn=s=>{const[a,b,c]=s.split('-').map(Number);return Math.round(Date.UTC(a,b-1,c)/864e5)};
+const atM=(d,t)=>dn(d)*1440+mins(t||'00:00');
+const stampM=s=>{const m=String(s||'').match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);return m?atM(m[1],m[2]):null};
+const nowM=()=>nowBase+Math.floor((Date.now()-loadedAt)/60000);
+const startM=s=>atM(s.date,s.start);
+const isOpen=s=>!s.wid&&s.status!=='canceled';
+const dropCost=s=>{if(s.status==='requested')return 0;const st=startM(s),n=nowM();if(st-n>=2880)return 0;const c=stampM(s.claimedAt);if(c!=null&&st-c<2880&&n-c<=120)return 0;return 1};
+const fastChip=(f,forCrew)=>{const d=x=>esc(dayName(x));if(f.state==='paid')return '<span class="chip ok">'+(forCrew?L('fastPaid',{a:money(f.total),d:d(f.paidAt.slice(0,10))}):'Fast pay sent '+money(f.total)+(f.how?' by '+esc(f.how):''))+'</span>';if(f.state==='ready')return '<span class="chip due">'+(forCrew?L('fastDue',{a:money(f.total),d:d(f.dueBy)}):'Fast pay '+money(f.total)+' due by '+d(f.dueBy))+'</span>';return '<span class="chip">'+(forCrew?L('fastLog'):'Fast pay once hours are logged')+'</span>'};
+const gasChip=s=>(+s.gas>0?'<span class="chip due">'+L('gas',{a:'$'+(+s.gas)})+'</span>':'')+(s.badge==='yes'?'<span class="chip">'+L('badge')+'</span>':'')+(s.driver==='yes'?'<span class="chip">'+L('driver')+'</span>':'');
+const app=document.getElementById('app');
+const toast=(m,ms)=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms||2400)};
+const W=id=>db.workers.find(w=>w.id===id);
+const inWeek=(s,start)=>{const a=ymd(start),b=ymd(addDays(start,6));return s.date>=a&&s.date<=b};
+const live=s=>!!s.wid&&!s.status;
+const isLogged=s=>!!(s.inAt&&s.outAt&&s.chk!=='check');
+const askOf=s=>{const a=String(s.ask||'').split('|');const t=a[0].split('-');return t[1]?{a:t[0],b:t[1],at:a[1]||'',why:a.slice(2).join('|')}:null};
+const miles=m=>m==null||m===''?'':(m<160?Math.round(m*3.28)+' ft':(Math.round(m/160.9)/10)+' mi');
+const wkKey=(wid,date)=>wid+'|'+ymd(monday(parse(date)));
+
+
+// Sign-up page words, English and Spanish
+const SU={
+en:{sub:'Sign up to work events with us',h:'Work events with Texas Catering Co.',intro:'We cater events all over Houston with our food trucks. Fill this out and Damion will text you if there is a fit. It takes about a minute.',
+ name:'Full name',phone:'Cell phone',phoneHint:'We text about shifts. Nobody else sees your number.',email:'Email',emailHint:'We send open shifts and messages from Damion here.',lang:'Languages you speak',en:'English',es:'Spanish',both:'Both',
+ car:'Do you have a car to drive to jobs?',yes:'Yes',no:'No',food:'Do you have a food handler card?',foodHint:'You can still sign up without one.',days:'Days you can usually work',
+ dayN:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],about:'Anything we should know? (optional)',aboutPh:'Kitchen or event jobs you have done, when you can start',send:'Send my sign-up',
+ thanks:'Thanks, {n}. Your sign-up was sent.',next:'Damion reads every one. If there is a fit, he will text you your own crew link, where you can pick open shifts.',
+ err:{}},
+es:{sub:'Regístrate para trabajar eventos con nosotros',h:'Trabaja eventos con Texas Catering Co.',intro:'Damos servicio de comida en eventos por todo Houston con nuestros food trucks. Llena esto y Damion te escribe si hay lugar. Toma como un minuto.',
+ name:'Nombre completo',phone:'Celular',phoneHint:'Te escribimos sobre turnos. Nadie más ve tu número.',email:'Correo',emailHint:'Aquí te mandamos turnos abiertos y mensajes de Damion.',lang:'Idiomas que hablas',en:'Inglés',es:'Español',both:'Los dos',
+ car:'¿Tienes carro para llegar a los trabajos?',yes:'Sí',no:'No',food:'¿Tienes tarjeta de manejo de alimentos (food handler)?',foodHint:'Te puedes registrar aunque no la tengas.',days:'Días que normalmente puedes trabajar',
+ dayN:['lun','mar','mié','jue','vie','sáb','dom'],about:'¿Algo que debamos saber? (opcional)',aboutPh:'Trabajos de cocina o eventos que has hecho, cuándo puedes empezar',send:'Enviar mi registro',
+ thanks:'Gracias, {n}. Tu registro se envió.',next:'Damion lee cada uno. Si hay lugar, te manda por texto tu propio enlace del equipo, donde puedes escoger turnos abiertos.',
+ err:{'Add your full name.':'Escribe tu nombre completo.','Add a 10 digit phone number.':'Escribe un número de 10 dígitos.','Add your email.':'Escribe tu correo.','Check your email.':'Revisa tu correo.',
+  'Tell us if you have a car.':'Dinos si tienes carro.','Pick the days you can work.':'Escoge los días que puedes trabajar.','We are not taking new sign-ups right now. Please try again later.':'No estamos tomando registros ahorita. Intenta más tarde.'}}};
+const S=(k,v)=>{let x=SU[lang][k]??SU.en[k];if(v)for(const y in v)x=x.split('{'+y+'}').join(v[y]);return x};
+let sent='';
+function joinView(){
+  document.getElementById('sub').textContent=S('sub');document.documentElement.lang=lang;
+  let h='<div class="langs" role="group" aria-label="Language"><button type="button" data-act="lang" data-l="en" aria-pressed="'+(lang==='en')+'">English</button><button type="button" data-act="lang" data-l="es" aria-pressed="'+(lang==='es')+'">Español</button></div>';
+  if(sent){app.innerHTML=h+'<div class="next done"><b>'+esc(S('thanks',{n:sent}))+'</b><span>'+esc(S('next'))+'</span></div>';return}
+  const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  h+='<form class="form signup" id="joinform" novalidate><h3 class="full">'+esc(S('h'))+'</h3><p class="hint full">'+esc(S('intro'))+'</p>'+
+   '<div class="full"><label for="j-n">'+esc(S('name'))+'</label><input id="j-n" required maxlength="60" autocomplete="name"></div>'+
+   '<div><label for="j-p">'+esc(S('phone'))+'</label><input id="j-p" required type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(713) 555-0100"><p class="hint">'+esc(S('phoneHint'))+'</p></div>'+
+   '<div><label for="j-e">'+esc(S('email'))+'</label><input id="j-e" required type="email" inputmode="email" maxlength="80" autocomplete="email" placeholder="name@gmail.com"><p class="hint">'+esc(S('emailHint'))+'</p></div>'+
+   '<div class="full"><span class="lab">'+esc(S('lang'))+'</span>'+pickBtns('j-l',[['en',S('en')],['es',S('es')],['both',S('both')]],[],false)+'</div>'+
+   '<div class="full"><span class="lab">'+esc(S('car'))+'</span>'+pickBtns('j-c',[['yes',S('yes')],['no',S('no')]],[],false)+'</div>'+
+   '<div class="full"><span class="lab">'+esc(S('food'))+'</span>'+pickBtns('j-f',[['yes',S('yes')],['no',S('no')]],[],false)+'<p class="hint">'+esc(S('foodHint'))+'</p></div>'+
+   '<div class="full"><span class="lab">'+esc(S('days'))+'</span>'+pickBtns('j-d',D.map((d,i)=>[d,S('dayN')[i]]),[],true)+'</div>'+
+   '<div class="full"><label for="j-a">'+esc(S('about'))+'</label><textarea id="j-a" rows="3" maxlength="400" placeholder="'+esc(S('aboutPh'))+'"></textarea></div>'+
+   '<div class="hp" aria-hidden="true"><label for="j-w">Website</label><input id="j-w" tabindex="-1" autocomplete="off"></div>'+
+   '<div class="row full"><button class="btn" type="submit">'+esc(S('send'))+'</button></div></form>';
+  app.innerHTML=h;
+}
+function take(d){
+  role=d.role;today=d.today||today;url=window.CREW_PAGE||d.url||url;loadedAt=Date.now();dirty=false;nowBase=stampM(d.now)||atM(today,'00:00');
+  db.workers=d.crew.map(c=>({id:c.id,name:c.name,pay:c.pay,rate:+c.rate||0,code:c.code,active:c.active!=='no',gas:c.gas==='no'?'no':'',driver:c.driver==='yes'?'yes':'',email:c.email||'',off:c.off||'',phone:c.phone||'',devN:+c.devN||0,newDev:c.newDev||''}));
+  db.shifts=d.shifts.map(s=>({id:s.id,wid:s.crewId||'',date:s.date,event:s.event,place:s.place,start:s.start,end:s.end,note:s.note,inAt:s.in,outAt:s.out,status:s.status||'',loggedAt:s.loggedAt||'',gas:s.gas||'',postedAt:s.postedAt||'',claimedAt:s.claimedAt||'',sq:s.sq||'',dropped:s.dropped||'',badge:s.badge||'',driver:s.driver||'',mailed:s.mailed||'',confirmed:s.confirmed||'',seenConf:s.seenConf||'',chk:s.chk||'',ask:s.ask||'',pin:s.pin||'',pout:s.pout||''}));
+  db.offAsks=d.offAsks||[];db.prep=d.prep||[];applyTicks();db.notes=d.notes||[];db.fb=d.feedback||[];db.msgs=d.msgs||[];db.mail=d.mail||{};db.declines=(d.declines||[]).filter(x=>!denySeen[x.id]);db.leads={};(d.leads||[]).forEach(l=>db.leads[l.job]=l);
+  if(seenBase==null){try{seenBase=localStorage.getItem(seenKey(d))||''}catch(e){seenBase=''}}
+  db.fast=d.fast||[];db.fastBy={};db.fast.forEach(f=>db.fastBy[f.id]=f);
+  db.strikes=d.strikes||[];db.signups=d.signups||[];db.board=d.board||{};db.standing={};(d.standing||[]).forEach(x=>db.standing[x.id]=x);
+  db.paid={};d.paid.forEach(p=>{if(typeof p==='string')db.paid[p]={};else db.paid[p.key]={at:p.at||'',amount:p.amount===''||p.amount==null?null:+p.amount,how:p.how||''}});
+  view=role==='admin'?'admin':d.me;
+  document.documentElement.lang=role==='crew'?lang:'en';
+  document.getElementById('sub').textContent=L('sub');
+  if(window.onCrewHubData)window.onCrewHubData(d);
+}
+const errText=e=>{let m=String((e&&e.message)||e||'').replace(/^(Exception|Error):\s*/,'');if((role==='crew'||role==='join')&&lang==='es'&&(WORDS.es.err[m]||SU.es.err[m]))m=WORDS.es.err[m]||SU.es.err[m];return m||'Something went wrong. Try again.'};
+function call(fn,...args){if(window.google&&google.script&&google.script.run)return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));const net='Could not reach the schedule. Check your signal and try again.';return fetch(window.CREW_API,{method:'POST',body:JSON.stringify({fn:fn,args:args}),credentials:'omit'}).catch(()=>{throw new Error(net)}).then(r=>{if(!r.ok)throw new Error(net);return r.json().catch(()=>{throw new Error(net)})}).then(j=>{if(!j||!j.ok)throw new Error((j&&j.error)||'Something went wrong. Try again.');return j.data})}
+async function act(op,p,done,onErr){
+  if(busy)return false;busy=true;toast(L('saving'),8000);
+  if(fresh)await fresh; // the page is showing saved numbers: wait for the live ones first
+  try{const d=await call('act',TOK,op,p);take(d);const n=d&&d.mail&&d.mail.notice;toast(n||done||'Saved',n?7000:undefined);render();return true}
+  catch(e){if(onErr){document.getElementById('toast').classList.remove('on');onErr(errText(e))}else toast(errText(e),6000);return false}
+  finally{busy=false}
+}
+// Dec 16 (his words: "I need more guidance from the app"): a bottom sheet that says what to do next.
+const sheetEl=document.getElementById('sheet');let sheetActs={};
+function sheet(o){sheetActs={};let h='<div class="sh-card" role="dialog" aria-modal="true" aria-labelledby="sh-t"><h2 id="sh-t">'+esc(o.t)+'</h2>';
+  if(o.p)h+='<p>'+esc(o.p)+'</p>';
+  if(o.list)h+='<ol class="sh-steps">'+o.list.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+  h+='<div class="sh-btns">'+o.btns.map((x,i)=>{sheetActs[i]=x[1];return '<button type="button" class="btn'+(x[2]?' solid':' ghost')+'" data-sa="'+i+'">'+esc(x[0])+'</button>'}).join('')+'</div></div>';
+  sheetEl.innerHTML=h;sheetEl.hidden=false;document.body.classList.add('noscroll');const f=sheetEl.querySelector('button');if(f)f.focus()}
+function closeSheet(){sheetEl.hidden=true;sheetEl.innerHTML='';document.body.classList.remove('noscroll')}
+sheetEl.addEventListener('click',e=>{if(e.target===sheetEl){closeSheet();return}const b=e.target.closest('[data-sa]');if(!b)return;const f=sheetActs[b.dataset.sa];closeSheet();if(f)f()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheetEl.hidden)closeSheet()});
+const howKey='tcc-how1',seenHow=()=>{try{return !!localStorage.getItem(howKey)}catch(e){return true}};
+function showHow(){sheet({t:L('howT'),list:[L('how1'),L('how2'),L('how3')],btns:[[L('gotIt'),()=>{try{localStorage.setItem(howKey,'1')}catch(e){}},1]]})}
+function fixNow(id){const s=db.shifts.find(x=>x.id===id);if(!s)return;ctab='sched';week=monday(parse(s.date));openLog=id;render();const el=document.getElementById('s-'+id);if(el)el.scrollIntoView({block:'center'});const f=document.getElementById('in-'+id);if(f)setTimeout(()=>{try{f.focus()}catch(e){}},60)}
+function doClock(id,k,b){if(b)b.disabled=true;toast(L('locWait'),20000);
+  getLoc().then(loc=>act('clock',{id,kind:k,loc},'',m=>clockErr(id,k,m)).then(ok=>{if(!ok)return;const s=db.shifts.find(x=>x.id===id);if(!s)return;const pu=k==='in'?s.pin:s.pout;const t=t12(k==='in'?s.inAt:s.outAt);if(pu&&pu.g==='far')toast(L('farSaved',{t,d:miles(pu.d)}),7000);else if(pu&&pu.g==='unknown')toast(L('unkSaved',{t}),7000);else toast(k==='in'?L('clockInOk',{t}):L('clockOutOk',{h:hfmt(hrs(s.inAt,s.outAt))}),4000)}),e=>{document.getElementById('toast').classList.remove('on');clockErr(id,k,e.message)}).finally(()=>{if(b)b.disabled=false})}
+function clockErr(id,k,m){const s=db.shifts.find(x=>x.id===id),canFix=!!(s&&s.date<=today);const fixB=canFix?[[L('fixInstead'),()=>fixNow(id)]]:[];
+  if(m===L('locNo')||/needs your location|turn on location/i.test(m))sheet({t:L('errLocT'),p:L('locNo'),list:[L('errLoc1'),L('errLoc2'),L('errLoc3')],btns:[[L('tryAgain'),()=>doClock(id,k),1]].concat(fixB,[[L('close')]])});
+  else if(/close location/i.test(m))sheet({t:L('errT'),p:m,btns:[[L('tryAgain'),()=>doClock(id,k),1]].concat(fixB,[[L('close')]])});
+  else if(/not set up for your link/i.test(m))sheet({t:L('errPhoneT'),p:es()?L('phoneOther'):m,btns:[[L('close'),null,1]]});
+  else sheet({t:L('errT'),p:m+(canFix?' '+L('errFix'):''),btns:(canFix?[[L('fix'),()=>fixNow(id),1]]:[]).concat([[L('close'),null,!canFix]])})}
+// Prep ticks (Dec 13): the box changes the moment it is tapped and the save runs in the
+// background, several taps in one trip. If the save fails it tries twice more, then puts
+// the list back the way the schedule has it and says so.
+let tickWant={},tickBusy=false,tickTry=0;
+const nowStamp=()=>{const o=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});return o.year+'-'+o.month+'-'+o.day+' '+(o.hour==='24'?'00':o.hour)+':'+o.minute};
+function setTick(r,on){if((r.done==='yes')===on)return;if(on){r.done='yes';r.doneBy=role==='admin'?'Damion':((W(view)||{}).name||(lang==='es'?'T\u00fa':'You'));r.doneAt=nowStamp()}else{r.done='';r.doneBy='';r.doneAt=''}}
+function applyTicks(){for(const id in tickWant){const r=(db.prep||[]).find(x=>x.id===id);if(r)setTick(r,tickWant[id])}}
+function tapTick(id){const r=db.prep.find(x=>x.id===id);if(!r)return;const on=r.done!=='yes';tickWant[id]=on;setTick(r,on);render();sendTicks()}
+async function sendTicks(){
+  if(tickBusy)return;const ids=Object.keys(tickWant);if(!ids.length)return;
+  tickBusy=true;const batch=ids.map(id=>({id,done:tickWant[id]}));let again=true;
+  try{
+    if(fresh)await fresh;
+    const d=await call('tick',TOK,batch);tickTry=0;
+    batch.forEach(b=>{if(tickWant[b.id]===b.done)delete tickWant[b.id]});
+    let changed=false;
+    ((d&&d.prep)||[]).forEach(x=>{if(x.gone){const n=db.prep.length;db.prep=db.prep.filter(y=>y.id!==x.id);changed=changed||db.prep.length!==n;return}
+      const r=db.prep.find(y=>y.id===x.id);if(!r||x.id in tickWant)return;
+      if(r.done!==x.done||r.doneBy!==x.doneBy||r.doneAt!==x.doneAt){r.done=x.done;r.doneBy=x.doneBy;r.doneAt=x.doneAt;changed=true}});
+    if(changed&&!formOpen())render();
+  }catch(e){
+    tickTry++;
+    if(tickTry<3){again=false;setTimeout(()=>{tickBusy=false;sendTicks()},1500*tickTry);return}
+    tickTry=0;batch.forEach(b=>{if(tickWant[b.id]===b.done)delete tickWant[b.id]});
+    toast(role==='crew'&&lang==='es'?'No se guard\u00f3. Revisa tu se\u00f1al y toca otra vez.':'That tick did not save. Check your signal and tap it again.',6000);
+    load(true);
+  }finally{if(again){tickBusy=false;if(Object.keys(tickWant).length)sendTicks()}}
+}
+// Speed (Dec 13): the last numbers this phone saw are kept here, shown at once while
+// the live ones load, and replaced as soon as they arrive. Kept 12 hours at most.
+const CACHE_V=1,cacheKey=()=>TOK.k?'tcc-hub-owner':TOK.c?'tcc-hub-c-'+TOK.c:'';
+let fresh=null;
+function saveCache(d){const k=cacheKey();if(!k)return;try{localStorage.setItem(k,JSON.stringify({v:CACHE_V,at:Date.now(),d:d}))}catch(e){}}
+function readCache(){const k=cacheKey();if(!k)return null;try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&c.v===CACHE_V&&c.d&&Date.now()-c.at>=0&&Date.now()-c.at<12*3600000)return c}catch(e){}return null}
+function dropCache(){const k=cacheKey();if(k)try{localStorage.removeItem(k)}catch(e){}}
+const formOpen=()=>dirty||openLog||openClaim||editId||editCrew||editPrep||newJobForm||fbReply||msgOpen||Object.keys(replyTo).length||emailEdit||denyId;
+function got(d,quiet){saveCache(d);const keep=quiet&&formOpen(),wasDirty=dirty;take(d);if(keep)dirty=wasDirty;else render()}
+function load(quiet){
+  return call('load',TOK).then(d=>got(d,quiet)).catch(e=>{if(!quiet)app.innerHTML='<div class="empty">'+esc(errText(e))+'</div>'});
+}
+// Start (or restart) the page for one link. The preview uses this to switch people.
+function devId(){try{let d=localStorage.getItem('tcc-dev');if(!/^[A-Za-z0-9]{24}$/.test(d||'')){const a=new Uint8Array(24),abc='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';(window.crypto||window.msCrypto).getRandomValues(a);d=[...a].map(x=>abc[x%abc.length]).join('');localStorage.setItem('tcc-dev',d)}return d}catch(e){return ''}}
+function getLoc(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error(L('locNo')));navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),()=>rej(new Error(L('locNo'))),{enableHighAccuracy:true,timeout:20000,maximumAge:0})})}
+function punchChips(s){let h='';[['In',s.pin],['Out',s.pout]].forEach(([k,x])=>{if(!x||typeof x!=='object')return;const cls=x.g==='near'?'ok':'due';h+='<span class="chip '+cls+'">'+k+' '+t12(x.t)+': '+(x.g==='near'?'at the meet spot':x.g==='far'?miles(x.d)+' from the meet spot':'meet spot not on the map')+'</span>'});return h}
+function start(tok){TOK={k:tok.k||'',c:tok.c||'',j:tok.j?1:0};if(TOK.c)TOK.d=devId();if(window.CREW_PAGE)TOK.u=window.CREW_PAGE;sent='';if(TOK.j&&!TOK.k&&!TOK.c){role='join';view='join';if(window.onCrewHubData)window.onCrewHubData({});joinView();return Promise.resolve()}tab='grid';ctab='today';week=monday(parse(today));openLog=openClaim=editId=editCrew=null;picks=[];fresh=null;
+  const c=readCache();
+  if(!c){app.innerHTML='<div class="empty">Loading your schedule</div>';return load()}
+  // Show the saved numbers now, with the clock moved on to the real time, then load the live ones.
+  take(c.d);nowBase+=Math.floor((Date.now()-c.at)/60000);render();toast(L('pullNow'),20000);
+  fresh=call('load',TOK).then(d=>{got(d,true);toast(L('pullDone'),1200)}).catch(e=>{const m=errText(e);if(/reach the schedule|Could not reach/i.test(String(e&&e.message))){toast(m,6000);return}dropCache();app.innerHTML='<div class="empty">'+esc(m)+'</div>'}).finally(()=>{fresh=null});
+  return fresh}
+window.crewHubStart=start;
+// Fresh numbers when someone comes back to the page later, unless they are typing.
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&role&&role!=='join'&&!busy&&!dirty&&!openLog&&!openClaim&&!editId&&!editCrew&&!editPrep&&!newJobForm&&!fbReply&&!msgOpen&&!Object.keys(replyTo).length&&!emailEdit&&Date.now()-loadedAt>60000)load(true)});
+app.addEventListener('input',()=>{dirty=true});
+// Pull down from the top of the page to load fresh numbers.
+(function(){
+  const bar=document.createElement('div');bar.className='pull';bar.setAttribute('aria-live','polite');document.body.appendChild(bar);
+  const NEED=70,MAX=110;let y0=null,dy=0,going=false;
+  const top=()=>(window.scrollY||document.documentElement.scrollTop||0)<=0;
+  const show=(t,h)=>{bar.textContent=t;bar.style.height=h+'px';bar.classList.toggle('on',h>0)};
+  const formOpen=()=>dirty||openLog||openClaim||editId||editCrew||editPrep||newJobForm||fbReply||denyId;
+  document.addEventListener('touchstart',e=>{if(going||!role||role==='join'||e.touches.length!==1||!top()){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
+  document.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0||!top()){show('',0);return}const h=Math.min(MAX,dy*0.5);show(L(h>=NEED?'pullGo':'pullDown'),h)},{passive:true});
+  const end=()=>{if(y0==null)return;const h=Math.min(MAX,dy*0.5);y0=null;dy=0;
+    if(h<NEED){show('',0);return}
+    if(busy){show('',0);return}
+    if(formOpen()){show('',0);toast(L('pullBusy'),4000);return}
+    going=true;show(L('pullNow'),44);
+    load(true).then(()=>toast(L('pullDone'),1800)).finally(()=>{going=false;show('',0)})};
+  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',()=>{y0=null;dy=0;if(!going)show('',0)},{passive:true});
+})();
+
+function pay(w,all){
+  const list=all.filter(s=>live(s)&&!db.fastBy[s.id]);
+  const sched=list.reduce((t,s)=>t+hrs(s.start,s.end),0);
+  const logged=list.filter(isLogged).reduce((t,s)=>t+hrs(s.inAt,s.outAt),0);
+  if(w.pay==='flat'){const any=list.length>0;return{sched,logged,exp:any?w.rate:0,earn:any&&list.some(isLogged)?w.rate:0,missing:list.filter(s=>s.date<=today&&!isLogged(s)).length}}
+  return{sched,logged,exp:sched*w.rate,earn:logged*w.rate,missing:list.filter(s=>s.date<=today&&!isLogged(s)).length};
+}
+const nav=()=>'<div class="weeknav"><button type="button" data-act="wk" data-n="-7" aria-label="'+L('prevWk')+'">&#8249;</button><h2>'+weekLabel(week)+'</h2><button type="button" data-act="wk" data-n="7" aria-label="'+L('nextWk')+'">&#8250;</button></div>'+(ymd(week)!==ymd(monday(parse(today)))?'<div class="row" style="justify-content:center;margin:-8px 0 14px"><button class="btn small ghost" type="button" data-act="thisweek">'+L('thisWk')+'</button></div>':'');
+const paidLine=p=>p?(p.amount!=null?money(p.amount):'')+(p.at?' on '+esc(dayName(p.at.slice(0,10))):''):'';
+
+function shiftCard(s,forCrew){
+  const open=isOpen(s),req=s.status==='requested',ns=s.status==='noshow';
+  const w=open?{name:'Open spot',pay:'flat',rate:0}:(W(s.wid)||{name:'Removed',pay:'hourly',rate:0}),h=hrs(s.start,s.end),lh=hrs(s.inAt,s.outAt),logged=isLogged(s),cx=s.status==='canceled';
+  const amt=cx||ns||open||w.pay==='flat'?'':money((logged?lh:h)*w.rate);
+  const future=startM(s)>nowM();
+  const fp=db.fastBy[s.id],isPaid=!!db.paid[wkKey(s.wid,s.date)]||!!(fp&&fp.state==='paid');
+  let status='';
+  if(cx)status='<span class="chip bad">'+(forCrew?L('canceled'):'Canceled')+'</span>';
+  else if(open)status=future?'<span class="chip due">Open spot. Crew can claim it until it starts</span>':'<span class="chip bad">Nobody took this spot</span>';
+  else if(req)status='<span class="chip due">'+(forCrew?L('waiting'):'Claimed by '+esc(w.name)+'. Waiting for your OK')+'</span>';
+  else if(ns)status='<span class="chip bad">'+(forCrew?L('noShowChip'):'No show. 2 strikes')+'</span>';
+  else if(logged){
+    status='<span class="chip ok">'+L('loggedChip',{a:t12(s.inAt),b:t12(s.outAt),h:hfmt(lh)})+'</span>';
+    if(!forCrew&&Math.abs(lh-h)>1)status+='<span class="chip due">'+(lh>h?'Over':'Under')+' schedule by '+hfmt(Math.abs(Math.round((lh-h)*100)/100))+'</span>';
+    if(!forCrew&&/ crew$/.test(s.loggedAt))status+='<span class="chip">Logged by crew</span>';
+  }
+  else if(s.inAt&&s.outAt&&s.chk==='check')status='<span class="chip due">'+(forCrew?esc(L('waitOk')):'Hours wait for your OK')+'</span>';
+  else if(s.date<=today)status='<span class="chip due">'+(forCrew?L('notLogged'):'Hours not logged yet')+'</span>';
+  else status='<span class="chip">'+(forCrew?L('upcoming'):'Upcoming')+'</span>';
+  status+=gasChip(s);
+  {const q=askOf(s);if(q)status+='<span class="chip due">'+(forCrew?esc(L('askWait',{a:t12(q.a),b:t12(q.b)})):'Asked for '+t12(q.a)+' to '+t12(q.b)+', waits for your OK')+'</span>'}
+  if(!forCrew&&(s.pin||s.pout))status+=punchChips(s);
+  if(fp)status+=fastChip(fp,forCrew);
+  if(!forCrew&&s.claimedAt&&!s.status)status+=s.sq==='yes'?'<span class="chip ok">In Square</span>':'<span class="chip due">Board shift, not in Square yet</span>';
+  if(!forCrew&&!cx){const ld=db.leads[jk(s.date,s.event)];if(ld)status+='<span class="chip'+(ld.phone?'':' due')+'">Contact: '+esc(ld.name)+(ld.phone?'':', no number')+'</span>'}
+  if(!cx&&!open&&!req&&s.confirmed)status+='<span class="chip ok">'+(forCrew?esc(L('confChip')):'Confirmation sent '+esc(whenAt(s.confirmed)))+'</span>';
+  if(!forCrew&&s.dropped&&open)status+='<span class="chip">'+esc(s.dropped)+'</span>';
+  let btns='',denyH='';
+  if(forCrew&&live(s)&&s.date<=today&&!isPaid)btns='<button class="btn small '+(logged?'ghost':'gold')+'" type="button" data-act="openlog" data-id="'+esc(s.id)+'">'+(logged?L('fix'):L('log'))+'</button>';
+  if(forCrew&&s.claimedAt&&(req||!s.status)&&future)btns+='<button class="btn small ghost" type="button" data-act="drop" data-id="'+esc(s.id)+'">'+L('drop')+'</button>';
+  if(!forCrew){
+    btns='';
+    if(req&&denyId===s.id)denyH='<div class="denybox"><p class="hint" style="margin:0 0 8px">Why are you declining? They see this on their page.</p><div class="chips">'+DENY_PICKS.map(t=>'<button class="chip pick" type="button" data-act="denypick" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('')+'</div><input type="text" id="deny-why" data-keep maxlength="200" aria-label="Reason" placeholder="Or type your own reason" value="'+esc(msgDraft['deny-why']||'')+'"><div class="row" style="margin:8px 0 0"><button class="btn small gold" type="button" data-act="denygo" data-id="'+esc(s.id)+'">Decline</button><button class="btn small ghost" type="button" data-act="denyback">Back</button></div></div>';
+    else if(req)btns+='<button class="btn small gold" type="button" data-act="approve" data-id="'+esc(s.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="decline" data-id="'+esc(s.id)+'">Decline</button>';
+    if(live(s)&&!req&&s.wid&&future)btns+='<button class="btn small ghost" type="button" data-act="confirm" data-id="'+esc(s.id)+'">'+(s.confirmed?'Email again':'Email confirmation')+'</button>';
+    btns+='<button class="btn small ghost" type="button" data-act="edit" data-id="'+esc(s.id)+'">'+(open?'Edit or fill':'Edit')+'</button>';
+    if(live(s))btns+='<button class="btn small ghost" type="button" data-act="openlog" data-id="'+esc(s.id)+'">'+(logged?'Fix hours':'Enter hours')+'</button>';
+    if(live(s)&&s.claimedAt)btns+='<button class="btn small ghost" type="button" data-act="insq" data-id="'+esc(s.id)+'">'+(s.sq==='yes'?'Not in Square':'I added it to Square')+'</button>';
+    if(live(s)&&future)btns+='<button class="btn small ghost" type="button" data-act="late" data-id="'+esc(s.id)+'">They canceled late</button>';
+    if((live(s)&&s.date<=today)||ns)btns+='<button class="btn small ghost" type="button" data-act="noshow" data-id="'+esc(s.id)+'">'+(ns?'Undo no show':'No show')+'</button>';
+    if(!req)btns+='<button class="btn small ghost" type="button" data-act="cancel" data-id="'+esc(s.id)+'">'+(cx?'Bring back':'Cancel shift')+'</button>';
+    btns+='<button class="btn small ghost" type="button" data-act="del" data-id="'+esc(s.id)+'">Delete</button>';
+    if(!cx){const it=prepFor(jk(s.date,s.event)),nn=notesFor(jk(s.date,s.event)).length;btns+='<button class="btn small ghost" type="button" data-act="gojob" data-d="'+esc(s.date)+'" data-ti="'+esc(s.event)+'">Prep and notes'+(it.length?' '+it.filter(r=>r.done==='yes').length+'/'+it.length:'')+(nn?' · '+nn+' note'+(nn>1?'s':''):'')+'</button>'}
+  }
+  let form=denyH;
+  if(openLog===s.id){
+    const id=esc(s.id);
+    form='<form class="log" data-id="'+id+'"><p class="hint full">'+(forCrew?L('logHint2'):'Enter the times they really started and finished.')+'</p><div><label for="in-'+id+'">'+L('clockIn')+'</label><input type="time" id="in-'+id+'" value="'+esc(s.inAt||s.start)+'" required></div><div><label for="out-'+id+'">'+L('clockOut')+'</label><input type="time" id="out-'+id+'" value="'+esc(s.outAt||s.end)+'" required></div>'+(forCrew?'<div class="full"><label for="why-'+id+'">'+esc(L('whyL'))+'</label><input type="text" id="why-'+id+'" maxlength="120"></div>':'')+'<div class="row full" style="margin:0"><button class="btn" type="submit">'+L('save')+'</button><button class="btn ghost" type="button" data-act="closelog">'+L('cancel')+'</button>'+(!forCrew&&logged?'<button class="btn ghost" type="button" data-act="clearhours" data-id="'+id+'">Clear hours</button>':'')+'</div></form>';
+  }
+  if(forCrew&&s.wid&&s.wid===view&&!s.status){const ld=db.leads[jk(s.date,s.event)];if(ld)form+=pocBox(ld)}
+  const timeLine=forCrew?L('arrive',{a:t12(s.start),b:t12(s.end)})+' · '+hfmt(h):esc(w.name)+' · '+t12(s.start)+' to '+t12(s.end)+' · '+hfmt(h);
+  return '<div class="shift'+(cx||ns?' off':'')+'" id="s-'+esc(s.id)+'"><div class="top"><div><h3>'+esc(s.event)+'</h3><div class="meta">'+timeLine+'</div>'+(s.place?'<div class="meta">'+esc(s.place)+' '+maps(s.place)+'</div>':'')+(s.note?'<div class="note">'+esc(s.note)+'</div>':'')+'</div><div class="amt">'+amt+'</div></div><div class="row">'+status+btns+'</div>'+form+(forCrew&&(live(s)||req)?jobBox(s.date,s.event,true):'')+'</div>';
+}
+function byDay(list,forCrew){
+  if(!list.length)return '<div class="empty">'+(forCrew?L('none'):'No shifts this week. Add one above.')+'</div>';
+  list.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  let out='',lastD='';
+  const cap=x=>x.replace(/^./,c=>c.toUpperCase());
+  for(const s of list){if(s.date!==lastD){const x=parse(s.date),now=s.date===today;out+='<div class="day'+(now?' now':'')+'" role="heading" aria-level="3" aria-label="'+esc(dayName(s.date))+'"><span class="dnum">'+x.getDate()+'</span><span class="dtx"><b>'+esc(cap(L('day')[x.getDay()]))+'</b><small>'+esc(cap(L('mon')[x.getMonth()]))+' '+x.getFullYear()+'</small></span>'+(now?'<span class="dtoday">'+esc(cap(L('today')))+'</span>':'')+'</div>';lastD=s.date}out+=shiftCard(s,forCrew)}
+  return out;
+}
+const ICON={today:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',open:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',pay:'<rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/>',msgs:'<path d="M4 5h16v11H8l-4 4z"/>'};
+const offList=w=>String((w&&w.off)||'').split(/[\s,]+/).filter(Boolean);
+function heroCard(s){
+  const today1=s.date===today,gas=+s.gas>0;
+  let h='<div class="hero"><div class="lbl">'+(today1?L('today').replace(/^./,c=>c.toUpperCase()):esc(L('next')))+'</div><h2>'+esc(s.event)+'</h2><div class="when">'+(today1?'':esc(dayName(s.date))+' · ')+t12(s.start)+' '+L('toT')+' '+t12(s.end)+'</div>';
+  const rows=[];
+  if(s.place)rows.push([L('meet'),esc(s.place)]);
+  if(gas)rows.push([L('gasL'),'<span class="gold">'+esc(L('gas',{a:'$'+(+s.gas)}))+'</span>']);
+  if(s.note)rows.push(['',esc(s.note)]);
+  if(rows.length)h+='<ul class="rows">'+rows.map(r=>'<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>').join('')+'</ul>';
+  let acts='';
+  if(s.place&&!/^the event$/i.test(s.place.trim()))acts+='<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(s.place)+'" target="_blank" rel="noopener">'+L('where')+'</a>';
+  const paid=!!db.paid[wkKey(s.wid,s.date)]||!!(db.fastBy[s.id]&&db.fastBy[s.id].state==='paid');
+  const canIn=live(s)&&today1&&!s.inAt&&!paid,canOut=live(s)&&s.inAt&&!s.outAt&&!paid&&s.date>=ymd(addDays(parse(today),-1));
+  let big='';
+  if(canIn)big='<button class="btn solid big" type="button" data-act="clock" data-k="in" data-id="'+esc(s.id)+'">'+L('clockIn1')+'</button>';
+  else if(canOut)big='<button class="btn solid big" type="button" data-act="clock" data-k="out" data-id="'+esc(s.id)+'">'+L('clockOut1')+'</button>';
+  else acts+='<button class="btn" type="button" data-act="goto" data-d="'+esc(s.date)+'" data-id="'+esc(s.id)+'">'+L('details')+'</button>';
+  if(s.inAt&&!s.outAt)h+='<div class="status on"><b>'+esc(L('stOn',{t:t12(s.inAt)}))+'</b>'+(canOut?'<span>'+esc(L('stOn2'))+'</span>':'')+'</div>';
+  else if(s.inAt&&s.outAt)h+='<div class="status done"><b>'+esc(L('stDone',{a:t12(s.inAt),b:t12(s.outAt)}))+'</b></div>';
+  else if(canIn)h+='<div class="status"><b>'+esc(L('stIn'))+'</b></div>';
+  h+=big+'<div class="acts">'+acts+'</div>';
+  const help=[];
+  if(canIn||canOut)help.push('<button class="linkbtn" type="button" data-act="howto">'+esc(L('howT'))+'</button>');
+  if(live(s)&&s.date<=today&&!paid&&(s.inAt||canIn))help.push('<button class="linkbtn" type="button" data-act="fixnow" data-id="'+esc(s.id)+'">'+esc(L('fix'))+'</button>');
+  if(help.length)h+='<div class="help">'+help.join('')+'</div>';
+  return h+'</div>';
+}
+function weekStrip(mine,w){
+  const st=monday(parse(today)),off=offList(w);let h='<div class="sec2">'+esc(L('thisWk2'))+'</div><div class="strip">';
+  for(let i=0;i<7;i++){const d=ymd(addDays(st,i)),dd=addDays(st,i),on=mine.some(s=>s.date===d&&live(s)),o=off.includes(d);
+    h+='<button type="button" class="'+(on?'on':'')+(o?' off':'')+(d===today?' now':'')+'" data-act="goday" data-d="'+d+'">'+esc(L('day')[dd.getDay()].slice(0,3))+'<b>'+dd.getDate()+'</b></button>'}
+  return h+'</div>';
+}
+function offBox(w){
+  const mine=(db.offAsks||[]).filter(a=>a.crewId===w.id).sort((a,b)=>a.date.localeCompare(b.date)),off=offList(w).filter(d=>d>=today);
+  let h='<h2 class="sec">'+esc(L('offH'))+'</h2>';
+  if(off.length)h+='<p class="hint">'+esc(L('offMine',{d:off.map(dayName).join(', ')}))+'</p>';
+  h+=mine.filter(a=>a.date>=today&&!(a.status==='ok'&&off.includes(a.date))).map(a=>'<div class="line"><b>'+esc(dayName(a.date))+'</b><span class="chip'+(a.status==='ok'?' ok':a.status==='no'?' bad':' due')+'">'+esc(L('offSt_'+a.status)||a.status)+'</span>'+(a.why?'<span class="hint">'+esc(a.why)+'</span>':'')+'</div>').join('');
+  h+='<form class="form" id="offform"><h3 class="full">'+esc(L('offAsk'))+'</h3><div><label for="off-d">'+esc(L('offDay'))+'</label><input type="date" id="off-d" data-keep required min="'+today+'" value="'+esc(kv('off-d',''))+'"></div><div class="full"><label for="off-w">'+esc(L('offWhy'))+'</label><input id="off-w" data-keep maxlength="200" value="'+esc(kv('off-w',''))+'"></div><p class="hint full">'+esc(L('offHint'))+'</p><div class="row full" style="margin:0"><button class="btn gold" type="submit">'+esc(L('offSend'))+'</button></div></form>';
+  return h;
+}
+function crewView(){
+  const w=W(view),mine=db.shifts.filter(s=>s.wid===w.id),list=mine.filter(s=>inWeek(s,week)),p=pay(w,list),pd=db.paid[w.id+'|'+ymd(week)];
+  const rateLine=w.pay==='flat'?L('rateF',{r:money(w.rate)}):L('rateH',{r:money(w.rate)});
+  const next=mine.filter(s=>live(s)&&(s.date>=today||(s.inAt&&!s.outAt&&s.date>=ymd(addDays(parse(today),-1))))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))[0];
+  const todo=mine.filter(s=>live(s)&&s.date<=today&&!isLogged(s)&&!(s.inAt&&s.date===today)&&!db.paid[wkKey(s.wid,s.date)]&&!(db.fastBy[s.id]&&db.fastBy[s.id].state==='paid')).sort((a,b)=>a.date.localeCompare(b.date));
+  const openN=db.shifts.filter(s=>isOpen(s)&&startM(s)>nowM()).length;
+  const newN=postsSorted().filter(isNewMsg).length+db.msgs.filter(m=>m.kind==='reply'&&m.fromId==='owner'&&isNewMsg(m)).length;
+  let h='<div class="phead"><p class="hello">'+esc(L('hi',{n:w.name}))+'</p><div class="langs" role="group" aria-label="Language"><button type="button" data-act="lang" data-l="en" aria-pressed="'+(lang==='en')+'">EN</button><button type="button" data-act="lang" data-l="es" aria-pressed="'+(lang==='es')+'">ES</button></div></div>';
+  if(ctab==='today'){
+    h+=emailBox(w)+confBox(mine)+denyBox();
+    if(w.phone==='other')h+='<p class="hint">'+esc(L('phoneOther'))+'</p>';
+    if(todo.length)h+='<button type="button" class="alert" data-act="fixnow" data-d="'+esc(todo[0].date)+'" data-id="'+esc(todo[0].id)+'">'+(todo.length===1?L('toLog1'):L('toLogN',{n:todo.length}))+'</button>';
+    if(newN)h+='<button type="button" class="alert" data-act="ctab" data-t="msgs">'+esc(L(newN===1?'newMsgs':'newMsgsN',{n:newN}))+'</button>';
+    if(openN&&!(db.board||{}).back)h+='<button type="button" class="alert" data-act="ctab" data-t="open">'+esc(L(openN===1?'openSp1':'openSpN',{n:openN}))+'</button>';
+    if(next){h+=heroCard(next);const ld=db.leads[jk(next.date,next.event)];if(ld&&!next.status)h+=pocBox(ld);h+=jobBox(next.date,next.event,true)}
+    else h+='<div class="empty">'+L('noShift')+'</div>';
+    h+=weekStrip(mine,w);
+    const later=mine.filter(s=>live(s)&&s.date>=today&&(!next||s.id!==next.id)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).slice(0,3);
+    if(later.length)h+='<div class="sec2">'+esc(L('tSched'))+'</div>'+later.map(s=>'<button type="button" class="mini" data-act="goto" data-d="'+esc(s.date)+'" data-id="'+esc(s.id)+'"><b>'+esc(s.event)+'</b><span>'+esc(dayName(s.date))+' · '+t12(s.start)+' '+L('toT')+' '+t12(s.end)+'</span></button>').join('');
+  }else if(ctab==='sched'){
+    h+=nav()+byDay(list,true)+offBox(w);
+  }else if(ctab==='open'){
+    h+=(w.email?'':emailBox(w))+boardBox();
+  }else if(ctab==='pay'){
+    h+=nav()+'<div class="money"><div><div class="lab">'+L('exp')+'</div><div class="big">'+money(p.exp)+'</div><div class="sub">'+L('sched',{h:hfmt(p.sched)})+'</div></div><div><div class="lab">'+L('earn')+'</div><div class="big">'+money(p.earn)+'</div><div class="sub">'+L('logged',{h:hfmt(p.logged)})+'</div></div>'+(pd?'<div class="paid">'+L('paid',{a:pd.amount!=null?money(pd.amount):''}).replace('  ',' ')+'</div>':'')+'</div>';
+    h+='<p class="hint">'+rateLine+'. '+L('weekHint')+(list.some(s=>db.fastBy[s.id])?' '+L('fastNote'):'')+'</p>';
+    const fl=(db.fast||[]).filter(f=>f.crewId===w.id).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+    if(fl.length)h+=fl.map(f=>{const s=db.shifts.find(x=>x.id===f.id);return '<div class="line"><b>'+esc(f.event||(s?s.event:''))+'</b><span class="hint">'+esc(dayName(f.date))+'</span>'+fastChip(f,true)+'</div>'}).join('');
+  }else{
+    h+=msgBox(w)+fbBox();
+    h+='<p class="hint">'+L('home')+(w.email&&!emailEdit?' '+esc(L('emailNow',{e:w.email}))+' <button class="linkbtn" type="button" data-act="emailedit">'+L('emailChange')+'</button>':'')+'</p>';
+  }
+  const tabs=[['today',L('tToday'),0],['sched',L('tSched'),0],['open',L('tOpen'),openN],['pay',L('tPay'),0],['msgs',L('tMsgs'),newN]];
+  h+='<nav class="btabs" role="tablist" aria-label="Sections">'+tabs.map(t=>'<button type="button" role="tab" data-act="ctab" data-t="'+t[0]+'" aria-selected="'+(ctab===t[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[t[0]]+'</svg><span>'+esc(t[1])+'</span>'+(t[2]?'<i class="badge">'+t[2]+'</i>':'')+'</button>').join('')+'</nav>';
+  document.body.classList.add('crew');
+  app.innerHTML=h;
+  if(ctab==='today'&&app.querySelector('.hero [data-act=clock]')&&!seenHow()&&sheetEl.hidden)setTimeout(()=>{if(sheetEl.hidden&&!seenHow())showHow()},400);
+}
+// Point of contact (Dec 13): one per event. Crew see the name and number on their shift once he OKs them.
+function leadFields(e,pool){
+  const cur=e?db.leads[jk(e.date,e.event)]:null,sel=cur?(cur.crewId||'other'):'keep';
+  const people=db.workers.filter(w=>w.active||(cur&&cur.crewId===w.id));
+  const opt=(v,t)=>'<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(t)+'</option>';
+  return '<div class="full"><label for="f-lead">Point of contact for this event</label><select id="f-lead">'+opt('keep',cur?'Keep '+cur.name:'Don\u2019t change')+opt('none','No one')+people.map(w=>opt(w.id,w.name)).join('')+opt('other','Someone else (type below)')+'</select><p class="hint">Same for everyone at this event. Crew see this name and number on their shift once you OK them, so they call this person, not you.</p></div>'+
+    '<div><label for="f-ln">Contact name</label><input id="f-ln" maxlength="40" value="'+esc(cur?cur.name:'')+'"></div>'+
+    '<div><label for="f-lp">Contact phone</label><input id="f-lp" type="tel" inputmode="tel" maxlength="20" placeholder="(832) 555-0100" value="'+esc(cur?cur.phone:'')+'"></div>';
+}
+const signupPhone=id=>{const a=(db.signups||[]).find(x=>x.crewId===id&&x.phone);return a?a.phone:''};
+const telOf=p=>String(p||'').replace(/[^\d+]/g,'');
+function pocBox(l){
+  if(l.self)return '<div class="poc"><span class="lab">'+esc(L('poc'))+'</span><p class="note">'+esc(L('pocSelf'))+'</p></div>';
+  return '<div class="poc"><span class="lab">'+esc(L('poc'))+'</span><p class="note"><b>'+esc(l.name)+'</b>'+(l.phone?' · '+esc(l.phone):'')+'</p>'+(l.phone?'<p class="hint" style="margin:0 0 8px">'+esc(L('pocHint'))+'</p><div class="row" style="margin:0"><a class="btn small gold" href="tel:'+esc(telOf(l.phone))+'">'+esc(L('call'))+'</a><a class="btn small ghost" href="sms:'+esc(telOf(l.phone))+'">'+esc(L('textMsg'))+'</a></div>':'')+'</div>';
+}
+function confBox(mine){
+  return mine.filter(s=>s.wid===view&&live(s)&&!s.status&&s.confirmed&&s.seenConf!=='yes'&&!confSeen[s.id]&&startM(s)>nowM()).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(s=>'<div class="denynote confnote"><b>'+esc(L('confH'))+'</b><div class="meta">'+esc(s.event)+' · '+esc(dayName(s.date))+' · '+t12(s.start)+' '+L('toT')+' '+t12(s.end)+'</div>'+(s.place?'<div class="meta">'+esc(s.place)+'</div>':'')+'<button class="btn small ghost" type="button" data-act="okconf" data-id="'+esc(s.id)+'">'+esc(L('confOk'))+'</button></div>').join('');
+}
+function denyBox(){
+  return (db.declines||[]).map(d=>'<div class="denynote"><b>'+esc(L('denyH'))+'</b><div class="meta">'+esc(d.event)+' · '+esc(dayName(d.date))+' · '+t12(d.start)+' '+L('toT')+' '+t12(d.end)+'</div><p class="note">'+(d.reason?esc(L('denyWhy'))+': '+esc(d.reason):esc(L('denyNo')))+'</p><button class="btn small ghost" type="button" data-act="okdeny" data-id="'+esc(d.id)+'">'+esc(L('denyOk'))+'</button></div>').join('');
+}
+function openCard(s){
+  const id=esc(s.id),h=hrs(s.start,s.end);
+  let form='';
+  if(openClaim===s.id)form='<form class="log claim" data-id="'+id+'"><label class="commit full"><input type="checkbox" id="ok-'+id+'"> <span>'+L('commit')+'</span></label><div class="row full" style="margin:0"><button class="btn gold" type="submit">'+L('send')+'</button><button class="btn ghost" type="button" data-act="closeclaim">'+L('cancel')+'</button></div></form>';
+  return '<div class="shift" id="s-'+id+'"><div class="top"><div><h3>'+esc(s.event)+'</h3><div class="meta">'+esc(dayName(s.date))+'</div><div class="meta">'+L('arrive',{a:t12(s.start),b:t12(s.end)})+' · '+hfmt(h)+'</div>'+(s.place?'<div class="meta">'+esc(s.place)+' '+maps(s.place)+'</div>':'')+(s.note?'<div class="note">'+esc(s.note)+'</div>':'')+'</div></div><div class="row">'+gasChip(s)+(openClaim===s.id?'':'<button class="btn small gold" type="button" data-act="claim" data-id="'+id+'">'+L('claim')+'</button>')+'</div>'+form+'</div>';
+}
+function boardBox(){
+  const b=db.board||{},open=db.shifts.filter(isOpen).sort((a,c)=>(a.date+a.start).localeCompare(c.date+c.start));
+  const fmtD=x=>esc(dayName(x));
+  let h='<h2 class="sec">'+L('openH')+'</h2>';
+  if(b.back)h+='<div class="alert">'+L('off',{d:fmtD(b.back)})+'</div>';
+  else{h+='<p class="hint">'+(b.flat?L('openHintAll'):L('openHint',{n:b.cap||4}))+(b.points?' '+L('lateSee'):'')+'</p>';if(b.fast&&today<=b.fast.to)h+='<p class="fastline">'+(b.points?L('fastNeed'):b.flat?L('fastFlat',{n:b.fast.flatShifts||5,a:money(b.fast.flatExtra||120),d:fmtD(b.fast.to)}):L('fastBoard',{d:fmtD(b.fast.to)}))+'</p>';h+=open.length?open.map(openCard).join(''):'<div class="empty">'+L('openNone')+'</div>'}
+  const rs=WORDS[es()?'es':'en'].rs;
+  h+='<div class="strikes"><b>'+(b.points?L('strikes',{n:b.points}):L('zero'))+'</b>'+(b.strikes||[]).map(k=>'<div class="hint">'+L('strikeLine',{r:esc(rs[k.reason]||k.reason),d:fmtD(k.date),e:fmtD(k.ends)})+'</div>').join('')+'<div class="hint">'+L('rules')+'</div></div>';
+  return h;
+}
+const pickBtns=(id,opts,vals,multi)=>'<input type="hidden" id="'+id+'" value="'+esc(vals.join(','))+'"><div class="picks" role="group">'+opts.map(o=>'<button type="button" class="pick" data-act="pick" data-f="'+id+'" data-v="'+esc(o[0])+'"'+(multi?' data-multi="1"':'')+' aria-pressed="'+vals.includes(o[0])+'">'+esc(o[1])+'</button>').join('')+'</div>';
+
+// ---------- Prep lists, notes and feedback ----------
+const norm=t=>String(t||'').toLowerCase().replace(/\s+/g,' ').trim();
+const jk=(d,t)=>d+'|'+norm(t);
+const prepFor=k=>db.prep.filter(r=>r.job===k).sort((a,b)=>(+a.sort||0)-(+b.sort||0));
+const notesFor=k=>db.notes.filter(n=>n.job===k).sort((a,b)=>a.at.localeCompare(b.at));
+const whenAt=s=>{const m=String(s||'').match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/);if(!m)return'';return(m[1]===today?L('today'):dayName(m[1]))+' '+t12(m[2])};
+function jobBox(date,title,forCrew){
+  const k=jk(date,title),items=prepFor(k),notes=notesFor(k),done=items.filter(r=>r.done==='yes').length;
+  const op=openPart&&openPart.k===k?openPart.p:'';
+  const a=' data-d="'+esc(date)+'" data-ti="'+esc(title)+'"';
+  let h='<div class="jobbox"><div class="row">'+
+    '<button class="btn small '+(op==='prep'?'':'ghost')+'" type="button" data-act="jobpart" data-p="prep"'+a+' aria-expanded="'+(op==='prep')+'">'+(items.length?L('prepN',{a:done,b:items.length}):L('prep'))+'</button>'+
+    '<button class="btn small '+(op==='notes'?'':'ghost')+'" type="button" data-act="jobpart" data-p="notes"'+a+' aria-expanded="'+(op==='notes')+'">'+(notes.length?L('notesN',{n:notes.length}):L('notes'))+'</button>'+
+    (items.length?'<span class="prog" aria-hidden="true"><i style="width:'+Math.round(done/items.length*100)+'%"></i></span>':'')+'</div>';
+  if(op==='prep')h+=editPrep===k&&!forCrew?prepEditor(date,title,items):prepList(date,title,items,forCrew);
+  if(op==='notes')h+=noteList(date,title,notes,forCrew);
+  return h+'</div>';
+}
+function prepList(date,title,items,forCrew){
+  const a=' data-d="'+esc(date)+'" data-ti="'+esc(title)+'"';
+  let h='<div class="panel">';
+  if(!items.length)h+='<p class="hint">'+(forCrew?L('noPrep'):'No prep list yet. Tap Edit list to add what to prep, how much and by when.')+'</p>';
+  else h+='<p class="hint" style="margin:0 0 6px">'+L('prepHint')+'</p>'+items.map(r=>{const on=r.done==='yes';return '<button type="button" class="tick'+(on?' on':'')+'" role="checkbox" aria-checked="'+on+'" data-act="tick" data-id="'+esc(r.id)+'"><span class="box" aria-hidden="true">'+(on?'&#10003;':'')+'</span><span class="what"><b>'+esc(r.item)+'</b>'+(r.qty?'<span>'+esc(r.qty)+'</span>':'')+(r.by?'<span class="by">'+L('by',{t:esc(r.by)})+'</span>':'')+(on?'<span class="who">'+L('doneBy',{n:esc(r.doneBy||''),t:esc(whenAt(r.doneAt))})+'</span>':'')+'</span></button>'}).join('');
+  if(!forCrew)h+='<div class="row"><button class="btn small gold" type="button" data-act="editprep"'+a+'>'+(items.length?'Edit list':'Make the list')+'</button></div>';
+  return h+'</div>';
+}
+const prow=r=>'<div class="prow" data-id="'+esc(r.id||'')+'"><input class="pi" maxlength="120" placeholder="What to prep" aria-label="What to prep" value="'+esc(r.item||'')+'"><input class="pq" maxlength="80" placeholder="How much" aria-label="How much" value="'+esc(r.qty||'')+'"><input class="pb" maxlength="60" placeholder="By when" aria-label="By when" value="'+esc(r.by||'')+'"><button class="btn small ghost" type="button" data-act="prowdel" aria-label="Remove this line">Remove</button></div>';
+function prepEditor(date,title,items){
+  return '<form class="panel prepform" data-d="'+esc(date)+'" data-ti="'+esc(title)+'"><p class="hint" style="margin:0 0 8px">One line per task: what to prep, how much, and by when. Ticks stay on lines you keep.</p><div class="prows">'+(items.length?items:[{},{},{}]).map(prow).join('')+'</div>'+
+    '<div class="row"><button class="btn small ghost" type="button" data-act="prowadd">Add a line</button></div><div class="row"><button class="btn" type="submit">Save list</button><button class="btn ghost" type="button" data-act="closeprep">Cancel</button></div></form>';
+}
+function noteList(date,title,notes,forCrew){
+  const a=' data-d="'+esc(date)+'" data-ti="'+esc(title)+'"',k=jk(date,title);
+  let h='<div class="panel">';
+  h+=notes.length?notes.map(n=>'<div class="msg'+(n.owner?' boss':'')+(n.mine?' mine':'')+'"><div class="hint" style="margin:0">'+esc(n.owner?'Damion':n.from)+' · '+esc(whenAt(n.at))+'</div>'+(n.text?'<p>'+esc(n.text)+'</p>':'')+(n.photo?(photos[n.id]?'<img src="'+esc(photos[n.id])+'" alt="'+esc(L('photoAlt',{n:n.owner?'Damion':n.from}))+'">':'<button class="btn small ghost" type="button" data-act="seephoto" data-id="'+esc(n.id)+'">'+L('seePhoto')+'</button>'):'')+(!forCrew?'<div class="row" style="margin-top:6px"><button class="btn small ghost" type="button" data-act="delnote" data-id="'+esc(n.id)+'">Delete</button></div>':'')+'</div>').join(''):'<p class="hint">'+(forCrew?L('noNotes'):'No notes yet. Write instructions here. Everyone on this job sees them and can reply.')+'</p>';
+  const pic=pendingPic[k];
+  h+='<form class="noteform"'+a+'><label class="hint" for="nt-'+esc(k)+'">'+(forCrew?L('writeNote'):'Note for everyone on this job')+'</label><textarea id="nt-'+esc(k)+'" rows="3" maxlength="1000">'+esc(noteDraft[k]||'')+'</textarea>'+
+    (pic?'<div class="thumb"><img src="'+esc(pic)+'" alt=""><button class="btn small ghost" type="button" data-act="droppic"'+a+'>'+L('removePhoto')+'</button></div>':'')+
+    '<div class="row"><label class="btn small ghost filebtn">'+L('addPhoto')+'<input type="file" accept="image/*" class="picin"'+a+'></label><button class="btn small gold" type="submit">'+L('sendNote')+'</button></div></form>';
+  return h+'</div>';
+}
+async function shrink(file){
+  const src=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(L('badPhoto')));i.src=src});
+    let max=1000,q=0.72,out='';
+    for(let n=0;n<7;n++){const sc=Math.min(1,max/Math.max(img.naturalWidth||1,img.naturalHeight||1)),c=document.createElement('canvas');c.width=Math.max(1,Math.round((img.naturalWidth||1)*sc));c.height=Math.max(1,Math.round((img.naturalHeight||1)*sc));c.getContext('2d').drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<=130000)return out;max=Math.round(max*0.8);q=Math.max(0.45,q-0.07)}
+    if(out.length<=135000)return out;throw new Error(L('badPhoto'));
+  }finally{URL.revokeObjectURL(src)}
+}
+// Crew: the feedback box under their schedule
+const FBK={shift:'fbShift',app:'fbApp'};
+// ---------- Messages (Dec 13) ----------
+const seenKey=d=>'tcc-msg-seen-'+(d.role==='admin'?'owner':d.me);
+const isNewMsg=m=>!!seenBase&&m.at>seenBase||seenBase===''&&!!m.at;
+function markSeen(list){const top=list.reduce((a,m)=>m.at>a?m.at:a,'');if(!top)return;try{const k=seenKey({role,me:view}),was=localStorage.getItem(k)||'';if(top>was)localStorage.setItem(k,top)}catch(e){}}
+const postsSorted=()=>db.msgs.filter(m=>m.kind==='post').sort((a,b)=>(b.pin==='yes')-(a.pin==='yes')||b.at.localeCompare(a.at));
+const msgTextHtml=t=>'<p class="msgtext">'+esc(t)+'</p>';
+const clearDraft=(...ids)=>ids.forEach(k=>{delete msgDraft[k];const el=document.getElementById(k);if(el){if(el.type==='checkbox')el.checked=false;else el.value=''}});
+const kv=(id,dflt)=>msgDraft[id]!=null?msgDraft[id]:dflt;
+function emailBox(w){
+  if(w.email&&!emailEdit)return '';
+  return '<form class="form emailform" id="emailform"><h3 class="full">'+esc(L('emailH'))+'</h3><p class="hint full">'+esc(L('emailHint'))+'</p><div class="full"><label for="me-e">'+esc(L('emailLab'))+'</label><input id="me-e" data-keep type="email" inputmode="email" autocomplete="email" maxlength="80" required placeholder="name@gmail.com" value="'+esc(kv('me-e',w.email||''))+'"></div><div class="row full"><button class="btn gold" type="submit">'+esc(L('emailSave'))+'</button>'+(w.email?'<button class="btn ghost" type="button" data-act="emailedit">'+esc(L('cancel'))+'</button>':'')+'</div></form>';
+}
+function replyForm(postId,to,label){
+  const fid='rp-'+postId+(to?'-'+to:'');
+  return '<form class="replyform" data-id="'+esc(postId)+'"'+(to?' data-to="'+esc(to)+'"':'')+'><label class="hint" for="'+esc(fid)+'">'+esc(label)+'</label><textarea id="'+esc(fid)+'" data-keep rows="3" maxlength="1000">'+esc(kv(fid,''))+'</textarea><div class="row"><button class="btn small gold" type="submit">'+(role==='admin'?'Send reply':esc(L('msgSend')))+'</button><button class="btn small ghost" type="button" data-act="replyclose">'+(role==='admin'?'Cancel':esc(L('cancel')))+'</button></div></form>';
+}
+function msgBox(w){
+  const posts=postsSorted(),mine=db.msgs.filter(m=>m.kind==='reply');
+  markSeen(posts.concat(mine.filter(m=>m.fromId==='owner')));
+  let h='<div class="msgs"><div class="day">'+esc(L('msgH'))+'</div>';
+  if(!posts.length)return h+'<p class="hint">'+esc(L('msgNone'))+'</p></div>';
+  const shown=msgAll?posts:posts.slice(0,3);
+  h+=shown.map(m=>{const id=esc(m.id),rs=mine.filter(r=>r.postId===m.id).sort((a,b)=>a.at.localeCompare(b.at));
+    const fresh=isNewMsg(m)||rs.some(r=>r.fromId==='owner'&&isNewMsg(r));
+    let c='<div class="shift msgpost'+(m.pin==='yes'?' pinned':'')+'" id="m-'+id+'"><div class="chips" style="margin:0">'+(fresh?'<span class="chip due">'+esc(L('msgNew'))+'</span>':'')+(m.pin==='yes'?'<span class="chip">'+esc(L('msgPin'))+'</span>':'')+'<span class="chip">Damion · '+esc(whenAt(m.at))+'</span></div>'+msgTextHtml(m.text);
+    c+=rs.map(r=>'<div class="msg'+(r.fromId==='owner'?' boss':' mine')+'"><div class="hint" style="margin:0">'+esc(r.fromId==='owner'?L('msgDamion'):L('msgYou'))+' · '+esc(whenAt(r.at))+'</div>'+msgTextHtml(r.text)+'</div>').join('');
+    c+=msgOpen===m.id?replyForm(m.id,'',L('msgReplyLab')):'<div class="row"><button class="btn small ghost" type="button" data-act="replyopen" data-id="'+id+'">'+esc(L('msgReply'))+'</button></div>';
+    return c+'</div>'}).join('');
+  if(posts.length>3)h+='<div class="row"><button class="btn small ghost" type="button" data-act="msgall">'+esc(msgAll?L('msgFew'):L('msgAll',{n:posts.length}))+'</button></div>';
+  return h+'</div>';
+}
+const newReplies=()=>db.msgs.filter(m=>m.kind==='reply'&&m.fromId!=='owner'&&isNewMsg(m)).length;
+function msgTab(){
+  const posts=postsSorted(),reps=db.msgs.filter(m=>m.kind==='reply'),mail=db.mail||{},act=db.workers.filter(w=>w.active),noMail=act.filter(w=>!w.email);
+  markSeen(reps.filter(r=>r.fromId!=='owner'));
+  let h='<form class="form" id="postform"><h3 class="full">Message to the crew</h3><p class="hint full">It shows at the top of every crew link. Crew can reply, and only you see their replies.</p>'+
+    '<div class="full"><label for="pm-t">Message</label><textarea id="pm-t" data-keep rows="4" maxlength="1000" placeholder="Schedule change, reminder, news">'+esc(kv('pm-t',''))+'</textarea></div>'+
+    '<label class="commit full"><input type="checkbox" id="pm-pin" data-keep'+(kv('pm-pin',false)?' checked':'')+'> <span>Pin it to the top</span></label>'+
+    '<label class="commit full"><input type="checkbox" id="pm-mail" data-keep'+(kv('pm-mail',false)?' checked':'')+(mail.toMail?'':' disabled')+'> <span>Also email it to the crew ('+(mail.toMail||0)+(mail.toMail===1?' person has':' people have')+' an email)</span></label>'+
+    '<p class="hint full">'+(mail.left>=0?'Google lets this account send '+mail.left+' more emails today. ':'')+'Nothing is emailed unless you tick that box.'+(noMail.length?' No email yet: '+esc(noMail.map(w=>w.name).join(', '))+'. They are asked for one when they open their link.':'')+'</p>'+
+    '<div class="row full"><button class="btn" type="submit">Post</button></div></form>';
+  h+='<div class="day">Your messages ('+posts.length+')</div>';
+  if(!posts.length)return h+'<div class="empty">No messages yet. Your first post shows on every crew link.</div>';
+  h+=posts.map(m=>{const id=esc(m.id),rs=reps.filter(r=>r.postId===m.id).sort((a,b)=>a.at.localeCompare(b.at));
+    let c='<div class="shift msgpost'+(m.pin==='yes'?' pinned':'')+'" id="m-'+id+'"><div class="chips" style="margin:0">'+(m.pin==='yes'?'<span class="chip">Pinned</span>':'')+'<span class="chip">'+esc(whenAt(m.at))+'</span>'+(m.mailed?'<span class="chip ok">Emailed to '+esc(m.mailed.split(' to ')[1]||'')+'</span>':'')+'</div>'+msgTextHtml(m.text);
+    c+=rs.map(r=>{const who=r.fromId==='owner'?W(r.to):W(r.fromId),nm=who?who.name:(r.from||'Removed');const k=r.fromId==='owner'?'':r.fromId;
+      return '<div class="msg'+(r.fromId==='owner'?' boss':'')+'"><div class="hint" style="margin:0">'+(isNewMsg(r)&&r.fromId!=='owner'?'<span class="chip due">New</span> ':'')+esc(r.fromId==='owner'?'You to '+nm:nm)+' · '+esc(whenAt(r.at))+'</div>'+msgTextHtml(r.text)+
+      (k&&W(k)?(replyTo[m.id]===k?replyForm(m.id,k,'Reply only '+nm+' sees'):'<div class="row" style="margin-top:6px"><button class="btn small ghost" type="button" data-act="ownreply" data-id="'+id+'" data-to="'+esc(k)+'">Answer '+esc(nm)+'</button></div>'):'')+'</div>'}).join('');
+    if(!rs.length)c+='<p class="hint">No replies yet.</p>';
+    c+='<div class="row"><button class="btn small ghost" type="button" data-act="pinpost" data-id="'+id+'">'+(m.pin==='yes'?'Unpin':'Pin to top')+'</button><button class="btn small ghost" type="button" data-act="delpost" data-id="'+id+'">Delete</button></div>';
+    return c+'</div>'}).join('');
+  return h;
+}
+function mailSpotsBox(){
+  const n=nowM(),fresh=db.shifts.filter(s=>isOpen(s)&&!s.mailed&&startM(s)>n),mail=db.mail||{};
+  if(!fresh.length)return '<p class="hint">Every open spot has been emailed to the crew. New spots you add show up here.</p>';
+  return '<div class="row" style="margin:0 0 6px"><button class="btn small gold" type="button" data-act="mailspots">Email the crew about '+fresh.length+' new spot'+(fresh.length>1?'s':'')+'</button></div><p class="hint">Each person gets only the spots they can claim right now: driver spots go to drivers, and crew with strikes get them a day later. '+(mail.toMail||0)+(mail.toMail===1?' person has':' people have')+' an email.'+(mail.left>=0?' Google lets this account send '+mail.left+' more emails today.':'')+' Nothing goes out until you tap.</p>';
+}
+function fbBox(){
+  const mine=db.shifts.filter(s=>s.wid===view&&(live(s)||s.status==='requested')&&dn(s.date)>=dn(today)-14).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  const seen={},jobs=[];mine.forEach(s=>{const k=jk(s.date,s.event);if(!seen[k]){seen[k]=1;jobs.push(s)}});
+  const kind=fbKind||'shift';
+  let h='<h2 class="sec">'+L('fbH')+'</h2><p class="hint">'+L('fbHint')+'</p><form class="form" id="fbform">'+
+    '<div class="full"><span class="lab">'+L('fbKind')+'</span>'+pickBtns('fb-k',[['shift',L('fbShift')],['app',L('fbApp')]],[kind],false)+'</div>';
+  h+='<div class="full" id="fb-jw"'+(kind==='shift'?'':' hidden')+'><label for="fb-j">'+L('fbWhich')+'</label><select id="fb-j"><option value="">'+L('fbNoJob')+'</option>'+jobs.map((s,i)=>'<option value="'+i+'">'+esc(dayName(s.date)+', '+s.event)+'</option>').join('')+'</select></div>';
+  h+='<div class="full"><label for="fb-t" id="fb-tl">'+(kind==='shift'?L('fbWhat'):L('fbIdea'))+'</label><textarea id="fb-t" rows="3" maxlength="1000"></textarea></div><div class="row full"><button class="btn" type="submit">'+L('fbSend')+'</button></div></form>';
+  fbJobs=jobs;
+  const list=db.fb.slice().sort((a,b)=>b.at.localeCompare(a.at));
+  if(list.length)h+='<div class="day">'+L('fbMine')+'</div>'+list.map(f=>'<div class="shift"><div class="meta" style="margin:0">'+esc(L(FBK[f.kind]||'fbApp'))+(f.title?' · '+esc(f.title):'')+' · '+esc(whenAt(f.at))+'</div><p class="note">'+esc(f.text)+'</p><div class="row"><span class="chip'+(f.status==='done'?' ok':f.status==='approved'?' due':'')+'">'+L('fbSt_'+(f.status||'new'))+'</span></div>'+(f.reply?'<div class="msg boss"><div class="hint" style="margin:0">Damion</div><p>'+esc(f.reply)+'</p></div>':'')+'</div>').join('');
+  return h;
+}
+// Owner: the Jobs tab
+function jobsTab(){
+  const from=dn(today)-(showOld?60:7),map={};
+  const touch=(d,t)=>{if(!d||!t||dn(d)<from)return null;const k=jk(d,t);if(!map[k])map[k]={k,date:d,title:t,crew:[],open:0};return map[k]};
+  db.shifts.filter(s=>s.status!=='canceled').forEach(s=>{const j=touch(s.date,s.event);if(!j)return;if(isOpen(s))j.open++;else if(live(s)||s.status==='requested'){const w=W(s.wid);if(w&&!j.crew.includes(w.name))j.crew.push(w.name)}});
+  db.prep.forEach(r=>{const d=r.job.split('|')[0];touch(d,r.title)});
+  db.notes.forEach(n=>{const d=n.job.split('|')[0];touch(d,n.title)});
+  if(newJob)touch(newJob.date,newJob.title);
+  const jobs=Object.values(map).sort((a,b)=>(a.date+a.title).localeCompare(b.date+b.title));
+  let h='<p class="hint" style="margin:0 0 12px">Each job has one prep list and one notes thread. Everyone on the job sees them on their own link, ticks items as they finish, and can reply with a photo. You get an email when crew write. A job is the event name and date from the Schedule tab.</p>';
+  h+=newJobForm?'<form class="form" id="newjob"><h3>Start a list for a job</h3><div><label for="nj-d">Date</label><input type="date" id="nj-d" required value="'+esc(today)+'"></div><div class="full"><label for="nj-t">Event name</label><input id="nj-t" required maxlength="120" list="evlist" placeholder="Same name as on the Schedule tab"></div><p class="hint full">Use the same event name you put on the shifts, so the crew on those shifts see it.</p><div class="row full"><button class="btn" type="submit">Start list</button><button class="btn ghost" type="button" data-act="closenewjob">Cancel</button></div></form>':'<div class="row" style="margin:0 0 12px"><button class="btn small gold" type="button" data-act="newjob">Start a list for a job</button></div>';
+  let lastD='';
+  h+=jobs.length?jobs.map(j=>{let c='';if(j.date!==lastD){c+='<div class="day">'+dayName(j.date)+(j.date===today?' · today':'')+'</div>';lastD=j.date}
+    return c+'<div class="shift" id="j-'+esc(j.k)+'"><h3>'+esc(j.title)+'</h3><div class="meta">'+(j.crew.length?esc(j.crew.join(', ')):'No crew on it yet')+(j.open?' · '+j.open+' open spot'+(j.open>1?'s':''):'')+'</div>'+jobBox(j.date,j.title,false)+'</div>'}).join(''):'<div class="empty">No jobs yet. Add shifts on the Schedule tab, or start a list above.</div>';
+  h+='<div class="row"><button class="btn small ghost" type="button" data-act="oldjobs">'+(showOld?'Hide older jobs':'Show older jobs')+'</button></div>';
+  return h;
+}
+// Owner: the Feedback tab
+function fbTab(){
+  const kind={shift:'Shift issue',app:'App issue or idea'},sort=l=>l.sort((a,b)=>b.at.localeCompare(a.at));
+  const fresh=sort(db.fb.filter(f=>f.status==='new')),ok=sort(db.fb.filter(f=>f.status==='approved')),closed=sort(db.fb.filter(f=>f.status==='done'||f.status==='declined'));
+  let h='<p class="hint" style="margin:0 0 12px">Crew send shift issues and app ideas from their link, and you get an email for each one. Nothing in the app changes on its own. Approve fix saves your yes, then ask Claude in your chat to make the approved fixes. Your reply shows on their page.</p>';
+  h+='<form class="form" id="ownfb"><h3>Add your own</h3><div class="full">'+pickBtns('of-k',[['app','App issue or idea'],['shift','Shift issue']],['app'],false)+'</div><div class="full"><label for="of-t">What should change?</label><textarea id="of-t" rows="2" maxlength="1000"></textarea></div><div class="row full"><button class="btn" type="submit">Save</button></div></form>';
+  const card=f=>{const id=esc(f.id);let c='<div class="shift'+(f.status==='declined'?' off':'')+'"><div class="chips" style="margin:0"><span class="chip'+(f.kind==='shift'?' due':'')+'">'+kind[f.kind]+'</span><span class="chip">'+esc(f.from)+' · '+esc(whenAt(f.at))+'</span>'+(f.title?'<span class="chip">'+esc(f.title)+'</span>':'')+'</div><p class="note" style="font-size:16px">'+esc(f.text)+'</p>';
+    if(f.reply)c+='<div class="msg boss"><div class="hint" style="margin:0">Your reply'+(f.repliedAt?' · '+esc(whenAt(f.repliedAt)):'')+'</div><p>'+esc(f.reply)+'</p></div>';
+    c+='<div class="row">';
+    if(f.status==='new')c+='<button class="btn small gold" type="button" data-act="fbset" data-s="approved" data-id="'+id+'">Approve fix</button><button class="btn small ghost" type="button" data-act="fbset" data-s="declined" data-id="'+id+'">Decline</button>';
+    if(f.status==='approved')c+='<button class="btn small gold" type="button" data-act="fbset" data-s="done" data-id="'+id+'">Mark fixed</button>';
+    if(f.status!=='new')c+='<button class="btn small ghost" type="button" data-act="fbset" data-s="new" data-id="'+id+'">Move back to new</button>';
+    c+='<button class="btn small ghost" type="button" data-act="fbreply" data-id="'+id+'">'+(f.reply?'Change reply':'Reply')+'</button></div>';
+    if(fbReply===f.id)c+='<form class="form fbreply" data-id="'+id+'" style="margin:10px 0 0"><div class="full"><label for="fr-'+id+'">Reply they will see</label><textarea id="fr-'+id+'" rows="2" maxlength="400">'+esc(f.reply)+'</textarea></div><div class="row full"><button class="btn small" type="submit">Save reply</button><button class="btn small ghost" type="button" data-act="fbreply" data-id="'+id+'">Cancel</button></div></form>';
+    return c+'</div>'};
+  h+='<div class="day">New ('+fresh.length+')</div>'+(fresh.length?fresh.map(card).join(''):'<div class="empty">Nothing new.</div>');
+  h+='<div class="day">Approved, waiting for the fix ('+ok.length+')</div>'+(ok.length?ok.map(card).join(''):'<div class="empty">No approved fixes waiting.</div>');
+  if(closed.length)h+='<div class="day">Fixed or declined ('+closed.length+')</div>'+closed.map(card).join('');
+  return h;
+}
+
+function weekTab(){
+  let te=0,tr=0,ts=0,tl=0;
+  const shown=db.workers.filter(w=>db.shifts.some(s=>s.wid===w.id&&inWeek(s,week)&&live(s))||db.paid[w.id+'|'+ymd(week)]);
+  const rows=shown.map(w=>{const list=db.shifts.filter(s=>s.wid===w.id&&inWeek(s,week)),p=pay(w,list),k=w.id+'|'+ymd(week),pd=db.paid[k];te+=p.exp;tr+=p.earn;ts+=p.sched;tl+=p.logged;
+    let note=(w.pay==='flat'?'Flat '+money(w.rate):money(w.rate)+'/hr')+(p.missing?' · '+p.missing+' not logged':'')+(w.active?'':' · removed');
+    let payCell;
+    if(pd){const changed=pd.amount!=null&&Math.abs(pd.amount-p.earn)>0.004;payCell='<span class="chip ok">Paid '+paidLine(pd)+'</span>'+(changed?'<span class="chip due">Now shows '+money(p.earn)+'. Hours changed after you paid.</span>':'')+'<button class="btn small ghost" type="button" data-act="paid" data-k="'+esc(k)+'" data-amt="'+p.earn+'">Undo paid</button>'}
+    else payCell='<button class="btn small gold" type="button" data-act="paid" data-k="'+esc(k)+'" data-amt="'+p.earn+'"'+(p.missing?' data-warn="'+p.missing+'"':'')+'>Mark paid '+money(p.earn)+'</button>'+(p.missing&&url&&w.active&&!PREVIEW?'<a class="btn small ghost" href="'+esc(smsLink(w,'remind'))+'">Text a reminder</a>':'')+(p.missing&&PREVIEW?'<button class="btn small ghost" type="button" data-act="preview">Text a reminder</button>':'');
+    return '<tr><td><b>'+esc(w.name)+'</b><br><span class="hint">'+note+'</span></td><td class="n">'+hfmt(p.sched)+'</td><td class="n">'+hfmt(p.logged)+'</td><td class="n">'+money(p.exp)+'</td><td class="n"><b>'+money(p.earn)+'</b></td><td><div class="row" style="margin:0">'+payCell+'</div></td></tr>'}).join('');
+  let h=fastBox();
+  h+='<div class="tot"><div><span>Expected payout</span><b>'+money(te)+'</b></div><div><span>From logged hours</span><b>'+money(tr)+'</b></div><div><span>Hours scheduled</span><b>'+(Math.round(ts*100)/100)+'</b></div><div><span>Hours logged</span><b>'+(Math.round(tl*100)/100)+'</b></div></div>';
+  h+=shown.length?'<div class="scroll"><table class="stack"><thead><tr><th>Crew</th><th class="n">Scheduled</th><th class="n">Logged</th><th class="n">Expected</th><th class="n">Earned</th><th>Pay</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="hint">Earned uses the hours they logged. Canceled shifts count for nothing. Board shifts on fast pay are left out here. Fix hours on the Schedule tab before you pay. Mark paid saves the amount, so you can see later what you paid.</p>':'<div class="empty">'+(db.workers.some(w=>w.active)?'No shifts this week.':'No crew yet. Add your first person on the Crew tab.')+'</div>';
+  return h;
+}
+function fastBox(){
+  const b=db.board||{},fl=db.fast||[],on=b.fast&&today<=b.fast.to;
+  if(!fl.length&&!on)return '';
+  const d=x=>esc(dayName(x)),ready=fl.filter(f=>f.state==='ready'),wait=fl.filter(f=>f.state==='hours'),done=fl.filter(f=>f.state==='paid');
+  const line=f=>esc(f.name)+' · '+esc(f.event)+' · '+d(f.date);
+  const amt=f=>(f.flat?'Extra shift past '+((b.fast&&b.fast.flatShifts)||5)+' this week, flat '+money(f.rate)+(f.gas?' + '+money(f.gas)+' gas':''):money(f.total)+(f.gas?' ('+money(f.pay)+' pay + '+money(f.gas)+' gas)':''))+(f.hours?' · '+hfmt(f.hours):'');
+  let h='<h2 class="sec">Fast pay</h2><p class="hint">Board shifts claimed by crew with zero strikes are paid within 2 days of the shift, once hours are logged.'+(b.fast?' Trial '+d(b.fast.from)+' to '+d(b.fast.to)+'.':'')+' Nothing pays by itself. Pay in Square or Zelle, then tap how you paid.</p>';
+  if(!fl.length)return h+'<div class="empty">No board shifts on fast pay yet.</div>';
+  h+=ready.map(f=>{const late=f.dueBy<today,id=esc(f.id);return '<div class="shift"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">'+amt(f)+'</div></div><div class="amt">'+money(f.total)+'</div></div><div class="row"><span class="chip '+(late?'bad':'due')+'">'+(late?'Past due, was due ':'Due by ')+d(f.dueBy)+'</span><button class="btn small gold" type="button" data-act="fastpay" data-id="'+id+'" data-how="Square">Paid in Square</button><button class="btn small ghost" type="button" data-act="fastpay" data-id="'+id+'" data-how="Zelle">Paid by Zelle</button></div></div>'}).join('');
+  if(wait.length)h+='<div class="day">Waiting on hours ('+wait.length+')</div>'+wait.map(f=>'<div class="shift"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">Due by '+d(f.dueBy)+' once hours are logged</div></div></div></div>').join('');
+  if(done.length)h+='<div class="day">Paid ('+done.length+')</div>'+done.map(f=>'<div class="shift off"><div class="top"><div><h3>'+line(f)+'</h3><div class="meta">'+money(f.total)+(f.how?' by '+esc(f.how):'')+(f.paidAt?' on '+d(f.paidAt.slice(0,10)):'')+'</div></div></div><div class="row"><button class="btn small ghost" type="button" data-act="fastundo" data-id="'+esc(f.id)+'">Undo paid</button></div></div>').join('');
+  return h;
+}
+function schedTab(){
+  const e=editId?db.shifts.find(s=>s.id===editId):null;
+  const pool=db.workers.filter(w=>w.active||(e&&e.wid===w.id));
+  let h='';
+  if(!pool.length&&!(e&&!e.wid))h+='<div class="empty">Add your crew on the Crew tab first, then come back to add shifts.</div>';
+  else{
+    if(e)picks=e.wid?[e.wid]:[];else if(!picks.length&&pool.length===1)picks=[pool[0].id];
+    const dflt=last.date&&inWeek({date:last.date},week)?last.date:(ymd(week)<=today&&today<=ymd(addDays(week,6))?today:ymd(week));
+    h+='<form class="form" id="shiftform"><h3>'+(e?'Edit shift':'Add a shift')+'</h3>'+
+    '<div class="full"><span class="lab" id="f-w-lab">'+(e?'Crew member':'Crew members (tap everyone working this event)')+'</span>'+pickBtns('f-w',pool.map(w=>[w.id,w.name]),picks,!e)+'</div>'+
+    '<div class="full"><label for="f-ev">Event</label><input id="f-ev" required maxlength="120" list="evlist" placeholder="Office lunch, Galleria" value="'+esc(e?e.event:(last.event||''))+'"></div>'+
+    '<div><label for="f-d">Date</label><input type="date" id="f-d" required value="'+esc(e?e.date:dflt)+'"></div>'+
+    '<div><label for="f-ss">Service starts</label><input type="time" id="f-ss" value=""></div>'+
+    '<div><label for="f-se">Service ends</label><input type="time" id="f-se" value=""></div>'+
+    '<p class="hint full">Fill in service times and crew times fill in for you: arrive 1 hour before, done 30 minutes after. You can still change them.</p>'+
+    '<div><label for="f-s">Crew arrives</label><input type="time" id="f-s" required value="'+esc(e?e.start:(last.start||'10:00'))+'"></div>'+
+    '<div><label for="f-e">Crew done</label><input type="time" id="f-e" required value="'+esc(e?e.end:(last.end||'14:00'))+'"></div>'+
+    '<div class="full"><label for="f-p">Where to meet</label><input id="f-p" maxlength="120" placeholder="Event address" value="'+esc(e?e.place:(last.place||''))+'"><div class="picks"><button type="button" class="pick" data-act="place" data-v="'+esc(YARD)+'">The yard</button><button type="button" class="pick" data-act="place" data-v="The event">The event</button></div></div>'+
+    '<div><label for="f-o">'+(e?'Open spot':'Open spots for crew to claim')+'</label>'+(e?'<p class="hint">'+(e.wid?'Filled':'Open until you pick someone above')+'</p>':'<input id="f-o" type="number" inputmode="numeric" min="0" max="10" step="1" value="0">')+'</div>'+
+    '<div><label for="f-g">Gas in dollars</label><input id="f-g" type="number" inputmode="numeric" min="0" max="200" step="1" placeholder="0" value="'+esc(e?e.gas:'')+'"><div class="picks">'+['0','10','20','30'].map(g=>'<button type="button" class="pick" data-act="gas" data-v="'+g+'">$'+g+'</button>').join('')+'</div></div>'+
+    '<label class="commit full"><input type="checkbox" id="f-dr"'+(e&&e.driver==='yes'?' checked':'')+'> <span>Needs a driver (only crew marked as drivers can claim it)</span></label>'+
+     '<label class="commit full"><input type="checkbox" id="f-conf"'+(e?'':' checked')+'> <span>Email a confirmation to anyone newly put on this shift (their page shows it too)</span></label>'+
+     '<label class="commit full"><input type="checkbox" id="f-b"'+(e&&e.badge==='yes'?' checked':'')+'> <span>Needs their name for a badge (you get an email when someone claims it)</span></label>'+
+    '<p class="hint full">Gas: $0 inside Beltway 8 and the north side (meet at the yard), $10 out to Hwy 99, $20 past 99, $30 over an hour. Crew see times, meet spot and gas on open spots, never pay.</p>'+
+    '<div class="full"><label for="f-n">Note for crew</label><input id="f-n" maxlength="300" placeholder="Optional. Any language is fine." value="'+esc(e?e.note:'')+'"></div>'+leadFields(e,pool)+
+    '<div class="row full"><button class="btn" type="submit">'+(e?'Save changes':'Add shift')+'</button>'+(e?'<button class="btn ghost" type="button" data-act="canceledit">Cancel</button>':'')+'</div></form>';
+  }
+  const wk=db.shifts.filter(s=>inWeek(s,week));
+  if(wk.some(live))h+='<div class="row" style="margin:0 0 6px"><button class="btn small ghost" type="button" data-act="copyweek">Copy this week as text</button></div><div id="app-copy"></div>';
+  h+=byDay(wk,false);
+  return h;
+}
+function crewTab(){
+  const active=db.workers.filter(w=>w.active),gone=db.workers.filter(w=>!w.active);
+  const c=editCrew?W(editCrew):null;
+  let h='<form class="form" id="crewform"><h3>'+(c?'Edit '+esc(c.name):'Add crew')+'</h3><div><label for="c-n">Name</label><input id="c-n" required maxlength="40" placeholder="First name" value="'+esc(c?c.name:'')+'"></div><div><span class="lab">Pay</span>'+pickBtns('c-t',[['hourly','Hourly'],['flat','Flat per week']],[c?c.pay:'hourly'],false)+'</div><div><span class="lab">Gas pay on far jobs</span>'+pickBtns('c-g',[['','Yes'],['no','No']],[c?c.gas:''],false)+'</div><div><span class="lab">Can take driver shifts</span>'+pickBtns('c-dr',[['yes','Yes'],['','No']],[c?c.driver:''],false)+'</div><div><label for="c-r">Rate in dollars</label><input id="c-r" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="16" value="'+(c?esc(c.rate):'')+'"></div><div class="full"><label for="c-e">Email</label><input id="c-e" type="email" inputmode="email" maxlength="80" placeholder="name@gmail.com" value="'+(c?esc(c.email):'')+'"><p class="hint">Shift alerts and your messages go here. Leave it blank and they are asked for it when they open their link.</p></div>'+'<div class="full"><label for="c-off">Days off</label><input id="c-off" maxlength="400" placeholder="2026-12-18 2026-12-28" value="'+(c?esc(c.off):'')+'"><p class="hint">Dates they cannot work, with a space between them. Open spots on those days are hidden from them and they cannot claim them.</p></div>'+'<p class="hint full">Flat per week counts once for any week they have at least one shift, so add a shift for each week they work.</p>'+(c?'<p class="hint full">A new rate changes the numbers for every week you have not marked paid. Paid weeks keep the amount you paid.</p>':'')+'<div class="row full"><button class="btn" type="submit">'+(c?'Save changes':'Add')+'</button>'+(c?'<button class="btn ghost" type="button" data-act="canceledcrew">Cancel</button>':'')+'</div></form>';
+  h+=active.map(w=>'<div class="shift"><div class="person"><div><h3>'+esc(w.name)+'</h3><div class="meta">'+(w.pay==='flat'?'Flat '+money(w.rate)+' a week':money(w.rate)+' an hour')+(w.gas==='no'?' · no gas pay':'')+(w.driver==='yes'?' · driver':'')+'</div>'+(w.off?'<div class="meta">Off: '+esc(w.off.split(' ').map(x=>dayName(x)).join(', '))+'</div>':'')+'<div class="meta">'+(w.email?esc(w.email):'<span class="chip due">No email yet</span>')+'</div><div class="meta">Personal code <span class="code">'+esc(w.code)+'</span></div><div class="meta">'+(w.devN?'Clock in locked to '+w.devN+' phone'+(w.devN>1?'s':''):'Clock in locks to the first phone they use')+'</div></div></div><div class="row"><button class="btn small gold" type="button" data-act="copy" data-id="'+esc(w.id)+'">Copy their link</button>'+(url&&!PREVIEW?'<a class="btn small ghost" href="'+esc(smsLink(w,'link'))+'">Text their link</a>':'<button class="btn small ghost" type="button" data-act="preview">Text their link</button>')+'<button class="btn small ghost" type="button" data-act="editcrew" data-id="'+esc(w.id)+'">Edit</button><button class="btn small ghost" type="button" data-act="newcode" data-id="'+esc(w.id)+'">New link</button>'+(w.devN?'<button class="btn small ghost" type="button" data-act="okphone" data-reset="1" data-id="'+esc(w.id)+'">Reset phone lock</button>':'')+'<button class="btn small ghost" type="button" data-act="rmw" data-id="'+esc(w.id)+'">Remove</button></div><div id="link-'+esc(w.id)+'"></div></div>').join('')||'<div class="empty">No crew yet. Add your first person above.</div>';
+  if(gone.length)h+='<div class="day">Removed</div>'+gone.map(w=>'<div class="shift off"><div class="person"><div><h3>'+esc(w.name)+'</h3><div class="meta">Link turned off. Past shifts are kept.</div></div><div class="row" style="margin:0"><button class="btn small ghost" type="button" data-act="rmw" data-id="'+esc(w.id)+'">Bring back</button></div></div></div>').join('');
+  h+='<p class="hint">Each person gets their own private link. It only opens their shifts and pay, nobody else’s. If someone loses their link, copy it again. If it got passed around, tap New link and their old one stops working. Remove someone and their link stops working, and their past shifts stay in your records.</p>';
+  h+='<p class="hint">Someone helping you with the schedule can use your owner link from the Settings tab of the Sheet. It shows everyone’s pay, so share it only with someone you trust.</p>';
+  return h;
+}
+function boardTab(){
+  const n=nowM(),fut=s=>startM(s)>n,sort=l=>l.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  const wait=sort(db.shifts.filter(s=>s.status==='requested'));
+  const notSq=sort(db.shifts.filter(s=>live(s)&&s.claimedAt&&s.sq!=='yes'&&fut(s)));
+  const open=sort(db.shifts.filter(s=>isOpen(s)&&fut(s)));
+  let h='<p class="hint" style="margin:0 0 12px">Crew claim open spots here. You OK each claim, then copy it into Square. Spots stay open until the shift starts. To fill one yourself, tap Edit or fill. Up to '+(db.board.cap||4)+' shifts a week per person, except flat pay crew, who have no limit. Crew with no strikes see new spots a day early.</p>';
+  h+='<div class="day">Claims waiting for your OK ('+wait.length+')</div>'+(wait.length?wait.map(s=>shiftCard(s,false)).join(''):'<div class="empty">No claims waiting.</div>');
+  if(notSq.length)h+='<div class="day">Approved, not in Square yet ('+notSq.length+')</div>'+notSq.map(s=>shiftCard(s,false)).join('');
+  h+='<div class="day">Open spots ('+open.length+')</div>'+mailSpotsBox()+(open.length?byDay(open,false):'<div class="empty">No open spots. Add some on the Schedule tab.</div>');
+  const rows=db.workers.filter(w=>w.active).map(w=>{const x=db.standing[w.id]||{points:0,back:''};return '<tr><td><b>'+esc(w.name)+'</b></td><td class="n">'+x.points+'</td><td>'+(x.back?'<span class="chip bad">Off the board until '+esc(dayName(x.back))+'</span>':x.points?'Sees new spots a day late':'<span class="chip ok">Sees new spots first</span>')+'</td></tr>'}).join('');
+  h+='<div class="day">Strikes</div><div class="scroll"><table class="stack"><thead><tr><th>Crew</th><th class="n">Points</th><th>Board</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  const recent=db.strikes.filter(k=>dn(today)-dn(k.date)<60).sort((a,b)=>b.date.localeCompare(a.date));
+  h+=recent.map(k=>{const w=W(k.crewId);return '<div class="shift'+(k.excused==='yes'?' off':'')+'"><div class="top"><div><h3>'+esc(w?w.name:'Removed')+': '+esc(k.reason)+'</h3><div class="meta">'+esc(dayName(k.date))+' · '+esc(k.points)+(k.points==='1'?' point':' points')+(k.excused==='yes'?' · excused':'')+'</div></div></div><div class="row"><button class="btn small ghost" type="button" data-act="excuse" data-id="'+esc(k.id)+'">'+(k.excused==='yes'?'Count it again':'Excuse it')+'</button></div></div>'}).join('');
+  h+='<p class="hint">Late cancel inside 48 hours is 1 point, a no show is 2. 3 points in 60 days takes someone off the board for 2 weeks. No fines. A spot claimed inside 48 hours can be dropped free for 2 hours.</p>';
+  return h;
+}
+
+const joinLink=()=>url+'?join=1';
+function joinTab(){
+  const sort=l=>l.sort((a,b)=>b.at.localeCompare(a.at));
+  const fresh=sort(db.signups.filter(a=>a.status==='new')),passed=sort(db.signups.filter(a=>a.status==='passed')),added=sort(db.signups.filter(a=>a.status==='added'));
+  const smsJoin='sms:?&body='+encodeURIComponent('Here is the link to sign up to work events with Texas Catering Co. It takes about a minute: '+joinLink());
+  let h='<div class="shift"><h3>Your sign-up link</h3><div class="meta">Send it to anyone who wants to work events. They fill out a short form in English or Spanish, and you get an email for each one. A sign-up gives them no access until you tap Add to crew.</div><div class="row">'+
+    '<button class="btn small gold" type="button" data-act="copyjoin">Copy sign-up link</button>'+(url&&!PREVIEW?'<a class="btn small ghost" href="'+esc(smsJoin)+'">Text sign-up link</a>':'<button class="btn small ghost" type="button" data-act="preview">Text sign-up link</button>')+'</div><div id="join-link"></div></div>';
+  const card=a=>{const ed=editJoin===a.id,lg={en:'English',es:'Spanish',both:'English and Spanish'}[a.lang]||'';
+    let c='<div class="shift'+(a.status==='new'?'':' off')+'"><div class="top"><div><h3>'+esc(a.name)+'</h3><div class="meta">Signed up '+esc(dayName(a.at.slice(0,10)))+(lg?' · '+esc(lg):'')+'</div></div></div>'+
+      '<div class="meta"><a href="tel:'+esc(a.phone.replace(/\D/g,''))+'">'+esc(a.phone)+'</a>'+(a.email?' · '+esc(a.email):'')+'</div>'+
+      '<div class="chips"><span class="chip">'+(a.car==='yes'?'Has a car':'No car')+'</span>'+(a.foodCard==='yes'?'<span class="chip ok">Food handler card</span>':a.foodCard==='no'?'<span class="chip">No food handler card</span>':'')+'<span class="chip">'+esc(a.days||'No days picked')+'</span></div>'+
+      (a.about?'<p class="note">'+esc(a.about)+'</p>':'');
+    if(a.status==='added'){const w=W(a.crewId);c+='<div class="meta">On the crew'+(w?' as '+esc(w.name):'')+'. Copy their link on the Crew tab.</div></div>';return c}
+    if(ed){c+='<form class="form" id="hireform" data-id="'+esc(a.id)+'"><div><label for="h-n">Name on the crew list</label><input id="h-n" required maxlength="40" value="'+esc(a.name)+'"></div><div><span class="lab">Pay</span>'+pickBtns('h-t',[['hourly','Hourly'],['flat','Flat per week']],['hourly'],false)+'</div><div><span class="lab">Gas pay on far jobs</span>'+pickBtns('h-g',[['','Yes'],['no','No']],[''],false)+'</div><div><span class="lab">Can take driver shifts</span>'+pickBtns('h-dr',[['yes','Yes'],['','No']],[''],false)+'</div><div><label for="h-r">Rate in dollars</label><input id="h-r" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="16"></div><div class="row full"><button class="btn" type="submit">Add to crew</button><button class="btn ghost" type="button" data-act="closehire">Cancel</button></div></form></div>';return c}
+    c+='<div class="row">'+(a.status==='new'?'<button class="btn small gold" type="button" data-act="hire" data-id="'+esc(a.id)+'">Add to crew</button><button class="btn small ghost" type="button" data-act="pass" data-id="'+esc(a.id)+'">Pass</button>':'<button class="btn small ghost" type="button" data-act="pass" data-id="'+esc(a.id)+'">Undo pass</button>')+'</div></div>';
+    return c};
+  h+='<div class="day">New sign-ups ('+fresh.length+')</div>'+(fresh.length?fresh.map(card).join(''):'<div class="empty">No new sign-ups. Send your sign-up link to people you want to hire.</div>');
+  if(added.length)h+='<div class="day">Added to crew ('+added.length+')</div>'+added.map(card).join('');
+  if(passed.length)h+='<div class="day">Passed ('+passed.length+')</div>'+passed.map(card).join('');
+  h+='<p class="hint">Pass keeps their sign-up here and sends them nothing. If the same phone number signs up again while waiting, it updates their sign-up instead of adding a second one.</p>';
+  return h;
+}
+// Owner week grid (new look): people down the side, days across. Tap a shift to edit it, tap + to add one.
+function gridTab(){
+  const days=[...Array(7)].map((_,i)=>ymd(addDays(week,i)));
+  const wk=db.shifts.filter(s=>inWeek(s,week));
+  const todayN=new Set(db.shifts.filter(s=>s.date===today&&live(s)).map(s=>s.wid)).size;
+  const openW=wk.filter(s=>isOpen(s)&&startM(s)>nowM()).length,waits=db.shifts.filter(s=>s.status==='requested'),asks=(db.offAsks||[]).filter(a=>a.status==='new'&&a.date>=today);
+  let h='<div class="kpis"><div class="kpi"><span>Working today</span><b>'+todayN+'</b></div><div class="kpi'+(openW?' alert':'')+'"><span>Open spots this week</span><b>'+openW+'</b></div><div class="kpi"><span>Claims waiting</span><b>'+waits.length+'</b></div><div class="kpi"><span>Shifts this week</span><b>'+wk.filter(live).length+'</b></div></div>';
+  const hrsChk=db.shifts.filter(s=>live(s)&&s.wid&&((s.inAt&&s.outAt&&s.chk==='check')||askOf(s))),phones=db.workers.filter(w=>w.active&&w.newDev);
+  if(waits.length||asks.length||hrsChk.length||phones.length){
+    h+='<div class="needs">';
+    if(hrsChk.length)h+='<div class="box"><h3>Hours to check</h3>'+hrsChk.sort((a,b)=>a.date.localeCompare(b.date)).map(s=>{const w=W(s.wid)||{name:'?'},q=askOf(s);const what=q?'They typed '+t12(q.a)+' to '+t12(q.b)+(q.why?': '+esc(q.why):''):'Clocked '+t12(s.inAt)+' to '+t12(s.outAt)+' ('+hfmt(hrs(s.inAt,s.outAt))+')';return '<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">'+esc(s.event)+' · '+esc(dayName(s.date))+' · scheduled '+t12(s.start)+' to '+t12(s.end)+'</span><span class="hint">'+what+'</span>'+(q?'':punchChips(s))+'</div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="okhours" data-ok="1" data-w="'+(q?'ask':'')+'" data-id="'+esc(s.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="okhours" data-w="'+(q?'ask':'')+'" data-id="'+esc(s.id)+'">Say no</button></div></div>'}).join('')+'<p class="hint">Say no, then use Fix hours on the shift to put the right times.</p></div>';
+    if(phones.length)h+='<div class="box"><h3>New phone requests</h3>'+phones.map(w=>'<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">Tried to clock in on a new phone '+esc(whenAt(w.newDev))+'. OK it only if they told you they got a new phone.</span></div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="okphone" data-ok="1" data-id="'+esc(w.id)+'">OK this phone</button><button class="btn small ghost" type="button" data-act="okphone" data-id="'+esc(w.id)+'">Say no</button></div></div>').join('')+'</div>';
+    if(waits.length)h+='<div class="box"><h3>Claims waiting for your OK</h3>'+waits.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(s=>{const w=W(s.wid)||{name:'?'};return '<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">'+esc(s.event)+' · '+esc(dayName(s.date))+' · '+t12(s.start)+' to '+t12(s.end)+'</span></div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="approve" data-id="'+esc(s.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="decline" data-go="board" data-id="'+esc(s.id)+'">Decline</button></div></div>'}).join('')+'</div>';
+    if(asks.length)h+='<div class="box"><h3>Day off requests</h3>'+asks.sort((a,b)=>a.date.localeCompare(b.date)).map(a=>{const w=W(a.crewId)||{name:'?'},clash=db.shifts.filter(s=>s.wid===a.crewId&&s.date===a.date&&live(s));return '<div class="line"><div><b>'+esc(w.name)+'</b><span class="hint">'+esc(dayName(a.date))+(a.why?' · '+esc(a.why):'')+'</span>'+(clash.length?'<span class="chip due">Has a shift that day: '+esc(clash.map(s=>s.event).join(', '))+'</span>':'')+'</div><div class="row" style="margin:0"><button class="btn small gold" type="button" data-act="offans" data-ok="1" data-id="'+esc(a.id)+'">Approve</button><button class="btn small ghost" type="button" data-act="offans" data-id="'+esc(a.id)+'">Say no</button></div></div>'}).join('')+'</div>';
+    h+='</div>';
+  }
+  const people=db.workers.filter(w=>w.active||wk.some(s=>s.wid===w.id)).sort((a,b)=>(wk.some(s=>s.wid===b.id)-wk.some(s=>s.wid===a.id))||a.name.localeCompare(b.name));
+  const chip=s=>{const req=s.status==='requested',cx=s.status==='canceled'||s.status==='noshow',op=isOpen(s);
+    return '<button type="button" class="gs'+(req?' req':'')+(cx?' cx':'')+(op?' op':'')+(isLogged(s)?' done':'')+'" data-act="edit" data-id="'+esc(s.id)+'"><b>'+esc(s.event)+'</b>'+t12(s.start).replace(':00','')+' to '+t12(s.end).replace(':00','')+(req?'<i>Claim, needs OK</i>':cx?'<i>'+(s.status==='noshow'?'No show':'Canceled')+'</i>':'')+'</button>'};
+  const head='<tr><th scope="col">Crew</th>'+days.map(d=>{const x=parse(d);return '<th scope="col"'+(d===today?' class="now"':'')+'>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()]+'<b>'+x.getDate()+'</b></th>'}).join('')+'</tr>';
+  const body=people.map(w=>{const off=offList(w),hrsW=wk.filter(s=>s.wid===w.id&&live(s)).reduce((t,s)=>t+hrs(s.start,s.end),0);
+    return '<tr><th scope="row">'+esc(w.name)+'<small>'+(Math.round(hrsW*10)/10)+' hrs'+(w.driver==='yes'?' · driver':'')+'</small></th>'+days.map(d=>{const c=wk.filter(s=>s.wid===w.id&&s.date===d).sort((a,b)=>a.start.localeCompare(b.start));
+      return '<td'+(d===today?' class="now"':'')+'>'+(off.includes(d)?'<span class="gs offd">Off</span>':'')+c.map(chip).join('')+(w.active?'<button type="button" class="gadd" data-act="gridadd" data-w="'+esc(w.id)+'" data-d="'+d+'" aria-label="Add a shift for '+esc(w.name)+' on '+esc(dayName(d))+'">+</button>':'')+'</td>'}).join('')+'</tr>'}).join('');
+  const openRow='<tr class="openrow"><th scope="row">Open spots<small>crew can claim</small></th>'+days.map(d=>'<td'+(d===today?' class="now"':'')+'>'+wk.filter(s=>isOpen(s)&&s.date===d).sort((a,b)=>a.start.localeCompare(b.start)).map(chip).join('')+'<button type="button" class="gadd" data-act="gridadd" data-w="" data-d="'+d+'" aria-label="Add an open spot on '+esc(dayName(d))+'">+</button></td>').join('')+'</tr>';
+  h+='<div class="gridwrap"><table class="g"><thead>'+head+'</thead><tbody>'+body+openRow+'</tbody></table></div>';
+  h+='<p class="hint"><span class="key k1"></span> Scheduled <span class="key k2"></span> Claim waiting for your OK <span class="key k3"></span> Open spot <span class="key k4"></span> Day off. Tap a shift to change it, or tap + to add one.</p>';
+  const tl=db.shifts.filter(s=>s.date===today&&(live(s)||isOpen(s))).sort((a,b)=>a.start.localeCompare(b.start));
+  h+='<h2 class="sec">Today</h2>'+(tl.length?tl.map(s=>'<div class="line"><div><b>'+esc(isOpen(s)?'Open spot':(W(s.wid)||{}).name||'')+'</b><span class="hint">'+esc(s.event)+' · '+t12(s.start)+' to '+t12(s.end)+'</span></div>'+(s.inAt?'<span class="chip ok">'+(s.outAt?'Done '+t12(s.inAt)+' to '+t12(s.outAt):'Clocked in '+t12(s.inAt))+'</span>':isOpen(s)?'<span class="chip due">Nobody yet</span>':'<span class="chip">Not clocked in</span>')+'</div>').join(''):'<p class="hint">Nobody is on the schedule today.</p>');
+  return h;
+}
+function adminView(){
+  const waitN=db.shifts.filter(s=>s.status==='requested').length;
+  const newN=db.signups.filter(a=>a.status==='new').length,fbN=db.fb.filter(f=>f.status==='new').length;
+  const nr=newReplies();
+  const tabs=[['grid','Week'],['week','Pay'],['sched','Schedule'],['msg','Messages'+(nr?' ('+nr+')':'')],['board','Open board'+(waitN?' ('+waitN+')':'')],['jobs','Jobs'],['crew','Crew'],['join','Sign-ups'+(newN?' ('+newN+')':'')],['fb','Feedback'+(fbN?' ('+fbN+')':'')]];
+  let h='<div class="tabs" role="tablist">'+tabs.map(t=>'<button type="button" role="tab" data-act="tab" data-t="'+t[0]+'" aria-selected="'+(tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
+  if(tab==='week'||tab==='sched'||tab==='grid')h+=nav();
+  h+=tab==='grid'?gridTab():tab==='week'?weekTab():tab==='sched'?schedTab():tab==='board'?boardTab():tab==='join'?joinTab():tab==='jobs'?jobsTab():tab==='fb'?fbTab():tab==='msg'?msgTab():crewTab();
+  const evs=[...new Set(db.shifts.map(s=>s.event).concat(db.prep.map(r=>r.title),db.notes.map(n=>n.title)).filter(Boolean))].slice(0,200);
+  h+='<datalist id="evlist">'+evs.map(v=>'<option value="'+esc(v)+'">').join('')+'</datalist>';
+  document.body.classList.remove('crew');
+  app.innerHTML=h;
+}
+function render(){keepDrafts();dirty=false;view==='join'?joinView():view==='admin'?adminView():crewView()}
+
+const linkFor=w=>url+'?c='+encodeURIComponent(w.code);
+function smsLink(w,kind){
+  const body=kind==='remind'?'Hi '+w.name+', please log your hours for this week in your Texas Catering Co. crew link: '+linkFor(w):'Hi '+w.name+', here is your Texas Catering Co. crew link. It shows your schedule, your hours and your pay. Please keep it to yourself: '+linkFor(w);
+  return 'sms:?&body='+encodeURIComponent(body);
+}
+function showText(id,label,text){
+  const box=document.getElementById(id);if(!box)return;
+  box.innerHTML='<label class="hint" for="'+id+'-t">'+esc(label)+'</label><textarea id="'+id+'-t" readonly rows="'+Math.min(12,text.split('\n').length+1)+'">'+esc(text)+'</textarea>';
+  const i=box.querySelector('textarea');i.focus();i.select();
+}
+function copy(text,done,boxId,label){
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast(done),()=>showText(boxId,label,text));else showText(boxId,label,text);
+}
+function weekText(){
+  const list=db.shifts.filter(s=>inWeek(s,week)&&(live(s)||isOpen(s))).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  let out='Texas Catering Co. schedule, '+weekLabel(week),lastD='';
+  for(const s of list){if(s.date!==lastD){out+='\n\n'+dayName(s.date);lastD=s.date}const w=W(s.wid);out+='\n'+(isOpen(s)?'Open spot':w?w.name:'Removed')+': '+s.event+', '+t12(s.start)+' to '+t12(s.end)+(s.place?', '+s.place:'')}
+  return out;
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;if(busy&&a!=='tick')return;
+  if(b.tagName==='A')return;
+  if(a==='wk'){week=addDays(week,+b.dataset.n);openLog=null}
+  if(a==='thisweek'){week=monday(parse(today));openLog=null}
+  if(a==='tab'){tab=b.dataset.t;editId=null;editCrew=null;openLog=null}
+  if(a==='ctab'){if(ctab==='msgs'){try{seenBase=localStorage.getItem(seenKey({role,me:view}))||seenBase}catch(x){}}ctab=b.dataset.t;openLog=null;openClaim=null;if(ctab==='sched'||ctab==='pay')week=monday(parse(today));keepDrafts();render();window.scrollTo({top:0});return}
+  if(a==='goday'){ctab='sched';week=monday(parse(b.dataset.d));render();const el=app.querySelector('.day');window.scrollTo({top:0});return}
+  if(a==='clock'){if(busy)return;doClock(id,b.dataset.k,b);return}
+  if(a==='fixnow'){fixNow(id);return}
+  if(a==='howto'){showHow();return}
+  if(a==='okhours'){act('okHours',{id,ok:!!b.dataset.ok,what:b.dataset.w||''},b.dataset.ok?'Approved. Those hours count now.':'Saved. Those hours do not count.');return}
+  if(a==='okphone'){act('okPhone',{id,ok:!!b.dataset.ok,reset:!!b.dataset.reset},b.dataset.reset?'Phone lock reset. The next phone they clock in on gets locked in.':b.dataset.ok?'New phone OK. They can clock in on it now.':'Saved. That phone stays blocked.');return}
+  if(a==='offans'){act('answerOff',{id,ok:!!b.dataset.ok},b.dataset.ok?'Approved. That day is now off for them.':'Saved. They will see your answer.');return}
+  if(a==='gridadd'){editId=null;tab='sched';picks=b.dataset.w?[b.dataset.w]:[];last={date:b.dataset.d,start:last.start||'10:00',end:last.end||'14:00',event:'',place:''};week=monday(parse(b.dataset.d));render();window.scrollTo({top:0});if(!b.dataset.w){const o=document.getElementById('f-o');if(o){o.value=1;o.focus()}}return}
+  if(a==='lang'){lang=b.dataset.l;try{localStorage.setItem('tcc-crew-lang',lang)}catch(x){}document.documentElement.lang=lang;document.getElementById('sub').textContent=L('sub')}
+  if(a==='goto'){if(role==='crew')ctab='sched';week=monday(parse(b.dataset.d));render();const el=document.getElementById('s-'+id);if(el)el.scrollIntoView({block:'center'});return}
+  if(a==='openlog')openLog=openLog===id?null:id;
+  if(a==='closelog')openLog=null;
+  if(a==='clearhours'){if(b.dataset.sure){openLog=null;act('clearHours',{id},'Hours cleared')}else{b.dataset.sure=1;b.textContent='Tap again to clear'}return}
+  if(a==='edit'){const es=db.shifts.find(x=>x.id===id);editId=id;picks=[];tab='sched';if(es)week=monday(parse(es.date));openLog=null;window.scrollTo({top:0})}
+  if(a==='canceledit'){editId=null;picks=[]}
+  if(a==='editcrew'){editCrew=id;window.scrollTo({top:0})}
+  if(a==='canceledcrew')editCrew=null;
+  if(a==='pick'){
+    const f=b.dataset.f,hid=document.getElementById(f);let vals=hid.value?hid.value.split(','):[];const v=b.dataset.v;
+    if(b.dataset.multi)vals=vals.includes(v)?vals.filter(x=>x!==v):[...vals,v];else vals=[v];
+    hid.value=vals.join(',');if(f==='f-w')picks=vals;
+    if(f==='fb-k'){fbKind=vals[0];const jw=document.getElementById('fb-jw'),tl=document.getElementById('fb-tl');if(jw)jw.hidden=fbKind!=='shift';if(tl)tl.textContent=fbKind==='shift'?L('fbWhat'):L('fbIdea')}
+    b.parentNode.querySelectorAll('.pick').forEach(x=>x.setAttribute('aria-pressed',String(vals.includes(x.dataset.v))));dirty=true;return;
+  }
+  if(a==='place'){const i=document.getElementById('f-p');i.value=b.dataset.v;dirty=true;return}
+  if(a==='gas'){const i=document.getElementById('f-g');i.value=b.dataset.v;dirty=true;return}
+  if(a==='hire'){editJoin=id}
+  if(a==='closehire')editJoin=null;
+  if(a==='pass'){act('passSignup',{id},'Saved');return}
+  if(a==='copyjoin'){if(PREVIEW){toast('In the preview there is no real link yet. Your real app copies it here.',4000);return}
+    if(!url){toast('Open the owner page from your web app link once, then try again',4000);return}
+    copy(joinLink(),'Sign-up link copied','join-link','Sign-up link');return}
+  if(a==='jobpart'){const k=jk(b.dataset.d,b.dataset.ti),p=b.dataset.p;openPart=openPart&&openPart.k===k&&openPart.p===p?null:{k,p};if(editPrep&&editPrep!==k)editPrep=null}
+  if(a==='tick'){tapTick(id);return}
+  if(a==='editprep'){editPrep=jk(b.dataset.d,b.dataset.ti);openPart={k:editPrep,p:'prep'}}
+  if(a==='closeprep')editPrep=null;
+  if(a==='prowadd'){const box=b.closest('form').querySelector('.prows');box.insertAdjacentHTML('beforeend',prow({}));box.lastElementChild.querySelector('input').focus();dirty=true;return}
+  if(a==='prowdel'){b.closest('.prow').remove();dirty=true;return}
+  if(a==='seephoto'){call('photo',TOK,id).then(r=>{photos[id]=r.src;render()}).catch(x=>toast(errText(x),5000));return}
+  if(a==='delnote'){if(b.dataset.sure){act('delNote',{id},'Note deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete'}return}
+  if(a==='droppic'){delete pendingPic[jk(b.dataset.d,b.dataset.ti)]}
+  if(a==='newjob')newJobForm=true;
+  if(a==='closenewjob')newJobForm=false;
+  if(a==='oldjobs')showOld=!showOld;
+  if(a==='gojob'){const k=jk(b.dataset.d,b.dataset.ti);tab='jobs';newJob={date:b.dataset.d,title:b.dataset.ti};openPart={k,p:'prep'};editId=null;render();const el=document.getElementById('j-'+k);if(el)el.scrollIntoView({block:'start'});return}
+  if(a==='fbset'){act('fbSet',{id,status:b.dataset.s},'Saved');return}
+  if(a==='fbreply')fbReply=fbReply===id?null:id;
+  if(a==='replyopen'){msgOpen=msgOpen===id?null:id}
+  if(a==='replyclose'){const f=b.closest('form');if(f){const t=f.querySelector('textarea');if(t)delete msgDraft[t.id]}msgOpen=null;replyTo={}}
+  if(a==='ownreply'){replyTo={};replyTo[id]=b.dataset.to}
+  if(a==='msgall')msgAll=!msgAll;
+  if(a==='emailedit')emailEdit=!emailEdit;
+  if(a==='pinpost'){act('pinPost',{id},'Saved');return}
+  if(a==='delpost'){if(b.dataset.sure){act('delPost',{id},'Message deleted')}else{b.dataset.sure=1;b.textContent='Tap again to delete it and its replies'}return}
+  if(a==='mailspots'){if(b.dataset.sure){act('mailSpots',{},'Emailed')}else{b.dataset.sure=1;b.textContent='Tap again to send the emails'}return}
+  if(a==='claim'){openClaim=id}
+  if(a==='closeclaim')openClaim=null;
+  if(a==='drop'){const s=db.shifts.find(x=>x.id===id);if(!s)return;const cost=dropCost(s);if(b.dataset.sure){act('drop',{id,ok:!!cost},L('dropped'))}else{b.dataset.sure=1;b.textContent=cost?L('dropLate'):L('dropFree')}return}
+  if(a==='approve'){act('approve',{id},'Approved. Add it to Square next.');return}
+  if(a==='decline'){denyId=id;delete msgDraft['deny-why'];if(b.dataset.go){tab=b.dataset.go;window.scrollTo({top:0})}}
+  if(a==='denyback'){denyId=null;delete msgDraft['deny-why']}
+  if(a==='denypick'){const t=document.getElementById('deny-why');if(t){t.value=b.dataset.t;msgDraft['deny-why']=t.value}return}
+  if(a==='denygo'){const t=document.getElementById('deny-why'),why=t?t.value.trim():'';act('decline',{id,reason:why},why?'Declined. They will see your reason.':'Declined. The spot is open again.').then(ok=>{if(ok){denyId=null;delete msgDraft['deny-why'];render()}});return}
+  if(a==='confirm'){act('confirm',{id},'Confirmation sent');return}
+  if(a==='okconf'){confSeen[id]=1;const x=db.shifts.find(z=>z.id===id);if(x)x.seenConf='yes';render();call('act',TOK,'seenConfirm',{id}).catch(()=>{});return}
+  if(a==='okdeny'){denySeen[id]=1;db.declines=(db.declines||[]).filter(x=>x.id!==id);render();call('act',TOK,'seenDecline',{id}).catch(()=>{});return}
+  if(a==='insq'){act('inSquare',{id},'Saved');return}
+  if(a==='fastpay'){if(b.dataset.sure){act('fastPaid',{id,how:b.dataset.how},'Marked paid')}else{b.dataset.sure=1;b.textContent='Tap again once it is sent'}return}
+  if(a==='fastundo'){if(b.dataset.sure){act('fastPaid',{id,undo:true},'Marked not paid')}else{b.dataset.sure=1;b.textContent='Tap again to undo'}return}
+  if(a==='late'){if(b.dataset.sure){act('lateCancel',{id},'1 strike added. The spot is open again.')}else{b.dataset.sure=1;b.textContent='1 strike and back on the board. Tap again'}return}
+  if(a==='noshow'){const s=db.shifts.find(x=>x.id===id);if(s&&s.status==='noshow'){act('noShow',{id},'No show undone. Strike excused.');return}if(b.dataset.sure){act('noShow',{id},'Marked no show. 2 strikes.')}else{b.dataset.sure=1;b.textContent='2 strikes. Tap again'}return}
+  if(a==='excuse'){act('excuse',{id},'Saved');return}
+  if(a==='del'){if(b.dataset.sure){act('delShift',{id},'Shift deleted')}else{const s=db.shifts.find(x=>x.id===id);b.dataset.sure=1;b.textContent=s&&isLogged(s)?'Has logged hours. Tap again to delete':'Tap again to delete'}return}
+  if(a==='cancel'){const s=db.shifts.find(x=>x.id===id);if(s&&s.status==='canceled'){act('cancelShift',{id},'Shift is back on')}else if(b.dataset.sure){act('cancelShift',{id},'Shift canceled. Their page now says not to come.')}else{b.dataset.sure=1;b.textContent='Tap again to cancel'}return}
+  if(a==='paid'){const k=b.dataset.k;if(db.paid[k]){act('togglePaid',{key:k},'Marked not paid');return}
+    if(b.dataset.warn&&!b.dataset.sure){b.dataset.sure=1;b.textContent=b.dataset.warn+' not logged. Tap again to pay '+money(+b.dataset.amt);return}
+    act('togglePaid',{key:k,amount:+b.dataset.amt},'Marked paid');return}
+  if(a==='rmw'){const w=W(id);if(w&&!w.active){act('removeCrew',{id},w.name+' is back. Same link as before.');return}if(b.dataset.sure){act('removeCrew',{id},'Removed. Their link is off.')}else{b.dataset.sure=1;b.textContent='Tap again to remove'}return}
+  if(a==='newcode'){if(b.dataset.sure){act('newCode',{id},'New link made. Send it to them. The old one is off.')}else{b.dataset.sure=1;b.textContent='Old link stops. Tap again'}return}
+  if(a==='preview'){toast('In the preview this does nothing. In your real app it opens a text with their link.',4000);return}
+  if(a==='copy'){
+    const w=W(id);if(!w)return;
+    if(PREVIEW){toast('In the preview there is no real link yet. Your real app copies it here.',4000);return}
+    if(!url){toast('Open the owner page from your web app link once, then try again',4000);return}
+    copy(linkFor(w),'Link for '+w.name+' copied','link-'+id,'Their link');return;
+  }
+  if(a==='copyweek'){copy(weekText(),'Week copied. Paste it in a text.','app-copy','This week');return}
+  keepDrafts();render();
+});
+function keepDrafts(){app.querySelectorAll('[data-keep]').forEach(t=>{msgDraft[t.id]=t.type==='checkbox'?t.checked:t.value});app.querySelectorAll('.noteform').forEach(f=>{const t=f.querySelector('textarea');if(t)noteDraft[jk(f.dataset.d,f.dataset.ti)]=t.value})}
+app.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.classList.contains('picin')&&t.files&&t.files[0]){const k=jk(t.dataset.d,t.dataset.ti);keepDrafts();toast(role==='crew'&&lang==='es'?'Preparando foto':'Getting photo ready',8000);
+    shrink(t.files[0]).then(u=>{pendingPic[k]=u;toast(role==='crew'&&lang==='es'?'Foto lista':'Photo ready');render()}).catch(x=>{t.value='';toast(errText(x),5000)});return}
+  if(t.id==='f-lead'){const n=document.getElementById('f-ln'),ph=document.getElementById('f-lp'),w=W(t.value);
+    if(w){n.value=w.name;ph.value=signupPhone(w.id)}else if(t.value==='none'){n.value='';ph.value=''}else if(t.value==='other'){n.value='';ph.value='';n.focus()}return}
+  if(t.id==='f-ss'&&t.value){document.getElementById('f-s').value=fromMins(mins(t.value)-60)}
+  if(t.id==='f-se'&&t.value){document.getElementById('f-e').value=fromMins(mins(t.value)+30)}
+});
+app.addEventListener('submit',e=>{
+  e.preventDefault();if(busy)return;const f=e.target;
+  if(f.id==='joinform'){const v=k=>document.getElementById(k).value.trim();
+    const p={name:v('j-n'),phone:v('j-p'),email:v('j-e'),lang:v('j-l'),car:v('j-c'),foodCard:v('j-f'),days:v('j-d'),about:v('j-a'),website:v('j-w')};
+    if(busy)return;busy=true;toast(lang==='es'?'Enviando':'Sending',8000);
+    call('apply',p).then(()=>{sent=p.name.split(' ')[0];busy=false;toast(lang==='es'?'Enviado':'Sent');joinView();window.scrollTo({top:0})}).catch(e=>{busy=false;toast(errText(e),6000)});return}
+  if(f.classList.contains('prepform')){const items=[...f.querySelectorAll('.prow')].map(r=>({id:r.dataset.id||'',item:r.querySelector('.pi').value.trim(),qty:r.querySelector('.pq').value.trim(),by:r.querySelector('.pb').value.trim()})).filter(x=>x.item);
+    act('savePrep',{date:f.dataset.d,title:f.dataset.ti,items},items.length?'Prep list saved':'Prep list cleared').then(ok=>{if(ok){editPrep=null;render()}});return}
+  if(f.classList.contains('noteform')){const k=jk(f.dataset.d,f.dataset.ti),text=f.querySelector('textarea').value.trim(),pic=pendingPic[k]||'';
+    if(!text&&!pic){toast(errText('Write a note or add a photo.'),3000);return}
+    const ta=f.querySelector('textarea');ta.value='';delete noteDraft[k];
+    act('addNote',{date:f.dataset.d,title:f.dataset.ti,text,photo:pic},L('noteSent')).then(ok=>{if(ok){delete pendingPic[k];render()}else{ta.value=text;noteDraft[k]=text}});return}
+  if(f.id==='fbform'){const text=document.getElementById('fb-t').value.trim(),kind=fbKind||'shift',sel=document.getElementById('fb-j'),j=kind==='shift'&&sel&&sel.value!==''?fbJobs[+sel.value]:null;
+    if(text.length<3){toast(errText('Tell us what happened.'),3000);return}
+    act('feedback',{kind,text,date:j?j.date:'',title:j?j.event:''},L('fbSent'));return}
+  if(f.id==='ownfb'){const text=document.getElementById('of-t').value.trim();if(text.length<3){toast('Write a few words first',3000);return}
+    act('feedback',{kind:document.getElementById('of-k').value||'app',text},'Saved');return}
+  if(f.classList.contains('fbreply')){const id=f.dataset.id;act('fbSet',{id,reply:f.querySelector('textarea').value.trim()},'Reply saved').then(ok=>{if(ok){fbReply=null;render()}});return}
+  if(f.id==='newjob'){const d=document.getElementById('nj-d').value,t=document.getElementById('nj-t').value.trim();if(!d||!t){toast('Add the date and event name',3000);return}
+    newJob={date:d,title:t};newJobForm=false;const k=jk(d,t);editPrep=k;openPart={k,p:'prep'};render();const el=document.getElementById('j-'+k);if(el)el.scrollIntoView({block:'start'});return}
+  if(f.id==='hireform'){const n=document.getElementById('h-n').value.trim(),r=document.getElementById('h-r').value;if(!n||r===''){toast('Add a name and a rate',3000);return}
+    act('hire',{id:f.dataset.id,name:n,pay:document.getElementById('h-t').value,gas:document.getElementById('h-g').value,driver:document.getElementById('h-dr').value,rate:r},n+' added. Copy their link on the Crew tab.').then(ok=>{if(ok){editJoin=null;render()}});return}
+  if(f.classList.contains('claim')){const box=f.querySelector('input[type=checkbox]');if(!box.checked){toast(L('tick'),3000);box.focus();return}
+    const id=f.dataset.id;act('claim',{id,commit:true},L('claimed')).then(ok=>{if(ok)openClaim=null;render()});return}
+  if(f.classList.contains('log')){const p={id:f.dataset.id,in:f.querySelector('[id^=in-]').value,out:f.querySelector('[id^=out-]').value};
+    if(!p.in||!p.out)return;const wy=f.querySelector('[id^=why-]');if(wy)p.why=wy.value.trim();openLog=null;act(role==='admin'?'setHours':'logHours',p,role==='admin'?L('saved',{h:hfmt(hrs(p.in,p.out))}):L('askSent'));return}
+  if(f.id==='shiftform'){const v=k=>document.getElementById(k).value.trim();
+    const ids=v('f-w').split(',').filter(x=>W(x)),oEl=document.getElementById('f-o'),openN=oEl?Math.max(0,Math.min(10,Math.floor(+oEl.value||0))):0;
+    const ed=editId?db.shifts.find(x=>x.id===editId):null;
+    if(!ids.length&&!openN&&!(ed&&!ed.wid)){toast('Tap a crew member or add open spots',3000);return}
+    const rec={id:editId||'',crewIds:ids,crewId:ids[0]||'',open:openN,gas:v('f-g'),badge:document.getElementById('f-b').checked,driver:document.getElementById('f-dr').checked,confirm:document.getElementById('f-conf').checked,date:v('f-d'),start:v('f-s'),end:v('f-e'),event:v('f-ev'),place:v('f-p'),note:v('f-n')};
+    const ld=v('f-lead');if(ld&&ld!=='keep'){rec.lead=ld;rec.leadName=v('f-ln');rec.leadPhone=v('f-lp')}
+    const cnt=ids.length+openN;
+    if(!rec.date||!rec.start||!rec.end){toast('Add the date and crew times',3000);return}
+    const was=editId;
+    act('saveShift',rec,was?'Shift updated':(cnt>1?cnt+' shifts added'+(openN?', '+openN+' open':'')+', one per person':openN?'Open spot added':'Shift added')).then(ok=>{
+      if(!ok)return;
+      editId=null;if(!was){picks=[];last={date:rec.date,start:rec.start,end:rec.end,event:'',place:''}}week=monday(parse(rec.date));render();
+    });return}
+  if(f.id==='offform'){const d=document.getElementById('off-d').value,why=document.getElementById('off-w').value.trim();if(!d){toast(errText('Pick a day.'),3000);return}
+    act('askOff',{date:d,why},L('offSent')).then(ok=>{if(ok){clearDraft('off-d','off-w');render()}});return}
+  if(f.id==='emailform'){const e=document.getElementById('me-e').value.trim();if(!e){toast(errText('Add your email.'),3000);return}
+    act('myEmail',{email:e},L('emailSaved')).then(ok=>{if(ok){clearDraft('me-e');emailEdit=false;render()}});return}
+  if(f.classList.contains('replyform')){const t=f.querySelector('textarea'),text=t.value.trim();if(!text){toast(errText('Write your reply first.'),3000);return}
+    const to=f.dataset.to||'';act('reply',{postId:f.dataset.id,text,to},role==='admin'?'Reply saved':L('msgSent')).then(ok=>{if(ok){clearDraft(t.id);msgOpen=null;replyTo={};render()}});return}
+  if(f.id==='postform'){const text=document.getElementById('pm-t').value.trim(),pin=document.getElementById('pm-pin').checked,mail=document.getElementById('pm-mail').checked;
+    if(text.length<2){toast('Write the message first',3000);return}
+    const btn=f.querySelector('button[type=submit]');if(mail&&!btn.dataset.sure){btn.dataset.sure=1;btn.textContent='Tap again to post and email '+((db.mail||{}).toMail||0)+' people';return}
+    act('post',{text,pin,mail},'Posted').then(ok=>{if(ok){clearDraft('pm-t','pm-pin','pm-mail');render()}});return}
+  if(f.id==='crewform'){const n=document.getElementById('c-n').value.trim(),r=document.getElementById('c-r').value;if(!n||r==='')return;const was=editCrew;
+    act('saveCrew',{id:was||'',name:n,pay:document.getElementById('c-t').value,gas:document.getElementById('c-g').value,driver:document.getElementById('c-dr').value,email:document.getElementById('c-e').value.trim(),off:document.getElementById('c-off').value.trim(),rate:r},was?'Saved':n+' added. Copy their link below.').then(ok=>{if(ok){editCrew=null;render()}});return}
+});
+start(TOK);
+}
+</script>
+<p style="text-align:center;font-size:11px;opacity:.45;margin:28px 0 18px">Version 202612162258</p>
+</body>
+</html>
